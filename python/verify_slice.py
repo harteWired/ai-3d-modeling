@@ -6,6 +6,7 @@ not from the slicer's report.
   python -I python/verify_slice.py coupons <file>   # glass-coupon leg gaps from the toolpaths
   python -I python/verify_slice.py mount   <file>   # where support actually landed
   python -I python/verify_slice.py legs    <file>   # clip legs printed solid
+  python -I python/verify_slice.py slot    <file>   # BOSE MOUNT: no support inside the glass slots (exit 0/1)
 """
 import sys, re, zipfile, math
 import numpy as np
@@ -147,5 +148,37 @@ def machine_check(path):
     print("MACHINE CONFIG:", "ACCEPTABLE FOR A REAL PRINTER" if ok else "NOT ACCEPTABLE: do not print")
     sys.exit(0 if ok else 1)
 
+def slot_check(path):
+    """BOSE MOUNT: support must NOT fill the glass slots. Frame CALIBRATED from the part's own toolpaths (a
+    3MF-bbox offset was ~2 mm wrong in Y and manufactured 'support inside the leg' readings). Only the
+    clip segments' x-span is examined (tree branches legitimately cross the free air between segments),
+    and lead-in / straight-wall / rib / ceiling bands are reported separately. Exit 1 if any support is in a slot."""
+    z = zipfile.ZipFile(path); g = z.read('Metadata/plate_1.gcode').decode('utf-8', 'replace'); parts, zs = layers(g)
+    zoff = -104.4                                            # model z = print z - 104.4 (part bottom on the bed)
+    k10 = int(np.argmin([abs(v + zoff + 10.0) for v in zs])) + 1
+    part = [s for s in segs_by_feature(parts[k10]) if s[0] and 'upport' not in s[0] and s[0] != 'Skirt']
+    P = np.array([[s[1], s[2], s[3], s[4]] for s in part]).reshape(-1, 2)
+    cx = (P[:, 0].min() + P[:, 0].max()) / 2; cy = (P[:, 1].min() + P[:, 1].max()) / 2
+    ext = (P[:, 0].max() - P[:, 0].min() + 0.42, P[:, 1].max() - P[:, 1].min() + 0.42)
+    print(f"calibration @ model z=-10: part extents x {ext[0]:.3f} (design 209.8), y {ext[1]:.3f} (design 13.15)")
+    total = 0
+    for name, zlo, zhi, face in (("lead-in", -20.0, -18.6, None), ("rib band", -17.0, -15.0, 3.125),
+                                 ("straight walls", -14.6, -0.5, 3.375), ("under the ceiling", -0.5, 0.0, 3.375)):
+        lo, hi, n = 9.0, -9.0, 0
+        for k in range(1, len(parts)):
+            mz = zs[k - 1] + zoff
+            if not (zlo < mz < zhi): continue
+            for f, x0, y0, x1, y1, w in segs_by_feature(parts[k]):
+                if not f or 'upport' not in f or not (80.4 <= abs((x0 + x1) / 2 - cx) <= 104.4): continue
+                a, b = y0 - cy, y1 - cy
+                if max(a, b) + w / 2 > -3.375 and min(a, b) - w / 2 < 3.375:
+                    lo = min(lo, min(a, b) - w / 2); hi = max(hi, max(a, b) + w / 2); n += 1
+        total += n
+        gap = f", gap to fit face {min(lo + face, face - hi):+.3f} mm" if (n and face) else ""
+        print(f"   {'FAIL' if n else 'PASS'}  support in the slot, {name:17s} (z {zlo}..{zhi}): {n} segs{gap}")
+    print("GLASS SLOTS:", "CLEAN" if total == 0 else f"SUPPORT INSIDE ({total} segs): do not print")
+    sys.exit(0 if total == 0 else 1)
+
+
 if __name__ == '__main__':
-    {'coupons': coupons, 'mount': mount, 'layers': layer_profile, 'legs': legs_solid, 'machine': machine_check}[sys.argv[1]](sys.argv[2])
+    {'coupons': coupons, 'mount': mount, 'layers': layer_profile, 'legs': legs_solid, 'machine': machine_check, 'slot': slot_check}[sys.argv[1]](sys.argv[2])
