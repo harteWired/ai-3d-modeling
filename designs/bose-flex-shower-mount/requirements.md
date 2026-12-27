@@ -98,11 +98,15 @@ the corner relief can't eat the leg root.
 
 ## Material
 
-- **Real part: PETG (or ASA).** Wet, warm, soapy and UV-adjacent: PETG tolerates humidity and
-  hot-water splash and is less brittle than PLA in a sprung clip. ASA if the bathroom gets real sun.
-- **PLA only for the fit coupon.** PLA is stiffer, so a coupon that's snug in PLA will be slightly
-  easier in PETG. Re-check one PETG coupon before the full print if the PLA pick was borderline
-  (see the test-print plan).
+- **First print: PLA** (Matt's call, WM#5991). The mount hooks over the top of the door, high above the
+  spray, so it won't be soaked. A bonus: the coupons and the part are now the **same material**, so the
+  coupon fit carries straight over to the real part.
+- ⚠ **Watch for creep.** PLA creeps under sustained load in warm, humid air, and the grip ribs hold a
+  constant small interference (0.10 mm default). Over weeks they may relax and the clip may start to
+  rattle. It **cannot drop**: the weight hangs on the bridge over the glass top edge, and the bumper
+  takes the tipping moment. So the failure mode is "looser", not "falls". Fix: re-print at the
+  next-tighter coupon value, or switch material.
+- **Upgrade: PETG (or ASA)** for steam, durability or creep resistance. ASA if the room gets real sun.
 
 ## Deliverables
 
