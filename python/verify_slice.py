@@ -176,8 +176,23 @@ def slot_check(path):
         total += n
         gap = f", gap to fit face {min(lo + face, face - hi):+.3f} mm" if (n and face) else ""
         print(f"   {'FAIL' if n else 'PASS'}  support in the slot, {name:17s} (z {zlo}..{zhi}): {n} segs{gap}")
-    print("GLASS SLOTS:", "CLEAN" if total == 0 else f"SUPPORT INSIDE ({total} segs): do not print")
-    sys.exit(0 if total == 0 else 1)
+    # POSITIVE requirement: the outside-leg TIPS still get support (a blocker that also removed it would
+    # leave two clip legs printing into air, and "no support in the slot" alone would PASS that).
+    tips = {}
+    for k in range(1, len(parts)):
+        mz = zs[k - 1] + zoff
+        if not (-21.0 < mz < -20.0): continue
+        for f, x0, y0, x1, y1, w in segs_by_feature(parts[k]):
+            if not f or 'upport' not in f: continue
+            mx = (x0 + x1) / 2 - cx; my = (y0 + y1) / 2 - cy
+            if 80.4 <= abs(mx) <= 104.4 and -6.4 <= my <= -3.6:
+                tips[np.sign(mx)] = tips.get(np.sign(mx), 0) + 1
+    tip_ok = tips.get(-1.0, 0) > 0 and tips.get(1.0, 0) > 0
+    print(f"   {'PASS' if tip_ok else 'FAIL'}  support UNDER the outside-leg tips (z -21..-20): -X {tips.get(-1.0, 0)} segs, +X {tips.get(1.0, 0)} segs")
+    ok = total == 0 and tip_ok
+    print("GLASS SLOTS:", ("CLEAN, leg tips supported" if ok else
+          (f"SUPPORT INSIDE ({total} segs)" if total else "") + ("" if tip_ok else " LEG TIPS UNSUPPORTED") + ": do not print"))
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == '__main__':
