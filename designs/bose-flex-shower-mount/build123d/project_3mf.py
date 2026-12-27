@@ -54,6 +54,10 @@ def blockers(p: MountParams, z_lift: float) -> trimesh.Trimesh:
 
 
 def main():
+    """--settings-from <bambu.3mf>: embed that project's Metadata/project_settings.config. A 3MF that
+    declares BambuStudio:3mfVersion but lacks project settings segfaulted the headless CLI (exit 139, no
+    log); Bambu's own split-file projects (which carry the settings) load fine."""
+    settings_src = sys.argv[sys.argv.index("--settings-from") + 1] if "--settings-from" in sys.argv else None
     p = MountParams()
     out = Path(__file__).resolve().parent / "output" / "print"
     part = trimesh.load(out / "bose-flex-shower-mount-PRINT-upright.stl")
@@ -81,10 +85,16 @@ def main():
              f'  <item objectid="3" p:UUID="{U("item")}" transform="1 0 0 0 1 0 0 0 1 {tx:.6f} {ty:.6f} 0" printable="1"/>\n'
              ' </build>\n</model>\n')
     ident = "1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"
+    def part_xml(pid, subtype, name, m):
+        return (f'    <part id="{pid}" subtype="{subtype}">\n      <metadata key="name" value="{name}"/>\n'
+                f'      <metadata key="matrix" value="{ident}"/>\n      <metadata key="source_file" value="{name}.stl"/>\n'
+                f'      <metadata key="source_object_id" value="0"/>\n      <metadata key="source_volume_id" value="{pid - 1}"/>\n'
+                '      <metadata key="source_offset_x" value="0"/>\n      <metadata key="source_offset_y" value="0"/>\n      <metadata key="source_offset_z" value="0"/>\n'
+                f'      <mesh_stat face_count="{len(m.faces)}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>\n    </part>\n')
     settings = ('<?xml version="1.0" encoding="UTF-8"?>\n<config>\n  <object id="3">\n'
                 '    <metadata key="name" value="bose-flex-shower-mount"/>\n    <metadata key="extruder" value="1"/>\n'
-                f'    <part id="1" subtype="normal_part">\n      <metadata key="name" value="mount"/>\n      <metadata key="matrix" value="{ident}"/>\n    </part>\n'
-                f'    <part id="2" subtype="support_blocker">\n      <metadata key="name" value="glass-slot support blockers"/>\n      <metadata key="matrix" value="{ident}"/>\n    </part>\n'
+                f'    <metadata face_count="{len(part.faces) + len(blk.faces)}"/>\n'
+                + part_xml(1, "normal_part", "mount", part) + part_xml(2, "support_blocker", "glass-slot-support-blockers", blk) +
                 '  </object>\n  <plate>\n    <metadata key="plater_id" value="1"/>\n    <metadata key="plater_name" value=""/>\n    <metadata key="locked" value="false"/>\n'
                 '    <model_instance>\n      <metadata key="object_id" value="3"/>\n      <metadata key="instance_id" value="0"/>\n      <metadata key="identify_id" value="1"/>\n    </model_instance>\n'
                 '  </plate>\n  <assemble>\n  </assemble>\n</config>\n')
@@ -99,7 +109,9 @@ def main():
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in (("[Content_Types].xml", ctypes), ("_rels/.rels", rels), ("3D/3dmodel.model", model),
                            ("3D/_rels/3dmodel.model.rels", mrels), ("3D/Objects/object_1.model", objects),
-                           ("Metadata/model_settings.config", settings)):
+                           ("Metadata/model_settings.config", settings)) + (
+                           (("Metadata/project_settings.config", zipfile.ZipFile(settings_src).read("Metadata/project_settings.config").decode()),)
+                           if settings_src else ()):
             zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(zi, data)
     print(f"wrote {dst.name}: part {len(part.faces)} tris, blockers {len(blk.faces)} tris, "
