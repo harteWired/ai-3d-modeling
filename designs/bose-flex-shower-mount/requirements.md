@@ -1,17 +1,16 @@
 # Bose SoundLink Flex — frameless shower-glass mount (WM#5978)
 
-One printed part. A glass clip slides down over the exposed top edge of a frameless glass shower
-door, and a speaker holder hangs off it. The holder reuses the speaker grip from
-**"Bose Soundlink Flex Bracket" by nwei** on Printables (model 565426, **CC BY-NC**, see
-`ATTRIBUTION.md`). The grip is integrated, not reinvented.
+One printed part. Two short glass-clip segments slide down over the exposed top edge of a frameless
+glass shower door. A backplate hangs down the inside face of the glass, and two mirrored END CRADLES
+hold the speaker, which **drops in from the top and lifts out**. The cradles are modelled from the
+speaker's **published dimensions**, so no third-party geometry is used (see `CREDITS.md`).
 
 ## Inputs
 
 | Item | Value | Source |
 |---|---|---|
 | Glass thickness | **6.35 mm (1/4") — PARAMETRIC** `glass_thickness` | Matt (default; he measures the real pane) |
-| Speaker envelope | 201 W × 91 H × 53 D mm, 0.54–0.60 kg | Bose spec + retailer listings (they differ by ±1 mm and ~60 g; envelope rounded UP) |
-| Speaker grip | slide-in mirrored L/R end brackets | Printables 565426 (geometry from the STLs) |
+| Speaker | **original SoundLink Flex (2021)**, ~200 W × 91 H × 53 D mm, ~0.6 kg | Bose + retailer listings, which vary (200–203 × 89–91 × 45–53), so every dim is PARAMETRIC. Matt to confirm his generation and measure |
 | Printer | Bambu X1C, 0.4 nozzle | repo default |
 
 ## Parametric knobs (`GlassClipParams` in `build123d/glass_clip.py`)
@@ -27,6 +26,21 @@ door, and a speaker holder hangs off it. The holder reuses the speaker grip from
 | `leg_depth_outside` / `_inside` | 20 / (extends into the speaker backplate) | grip length down the glass |
 | `lead_in` | 1.2 | 45° entry chamfer so it starts square and slides on |
 | `corner_relief` | 0.6 | relief at the inner top corners, so the glass's seamed arris can't stop it seating flat |
+
+### Speaker cradle and mount knobs (`MountParams` in `build123d/bose_flex_shower_mount.py`)
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `speaker_width` / `_height` / `_depth` | 200 / 91 / 53 | measure the real speaker |
+| `speaker_corner_radius` | 8 | cavity corner radius. Keep it **≤ the speaker's real radius**: larger, and the speaker rides up on the fillets; smaller just leaves a corner gap |
+| `speaker_fit` | 1.0 | clearance all round (drop-in; soft silicone body) |
+| `cradle_length` | 22 | how far each cradle reaches over a speaker end (the grille stays clear) |
+| `cradle_height` | 40 | how far the cradle rises up the speaker (must be < its height, to lift out) |
+| `end_rim` | 6 | rim around the end window (the utility loop passes through; drains) |
+| `speaker_top_drop` | 10 | speaker top below the glass top edge |
+| `clip_segment_width` | 30 | the two glass-clip segments (two short ones tolerate real-glass straightness) |
+| `slot_width` / `slot_rib` | 8 / 6 | backplate drain/lightening slots, 45° peaked tops |
+| `bumper_from_bottom` | 8 | the rounded bumper rib that rests the backplate on the glass |
 
 Guards in code (`check_params`): walls ≥ MIN_WALL; free gap > 0; **rib gap may not squeeze the glass
 by more than 0.5 mm** (crack-risk bound on a thin tempered pane); the rib can't overlap the lead-in;
@@ -44,10 +58,20 @@ the corner relief can't eat the leg root.
   edge and rounded rib lines), never a printed corner. The interference is small (0.10 mm default)
   and taken up by leg flex. The squeeze bound is enforced in code. Use the coupon before the full
   print.
-- **Load:** about 0.6 kg hanging about 30 mm off the glass plane. The moment is resisted by the
-  ~20 mm leg couple, giving roughly 0.6·9.81·30/20 ≈ 9 N at a leg tip. That's trivial for PETG at a
-  3.2 mm leg. (No strain analysis is needed at this load; it can be added if the speaker sits further
-  out.)
+- **Load path:** about 0.6 kg with its centre of mass about 34 mm into the shower from the glass
+  centreline (backplate 3.2 + fit 1 + half the 53 mm depth, plus half the gap). The weight hangs on
+  the clip segments: the bridge bears on the glass top edge, in compression and distributed. The
+  overturning moment (≈ 0.6 × 9.81 × 0.034 ≈ 0.20 N·m) rotates the BOTTOM of the backplate into the
+  glass, where the **rounded bumper rib** takes it over a ~97 mm lever: about **2 N**, as a line
+  contact on the glass face. That's trivial for PETG and harmless to tempered glass. No strain
+  analysis is needed at this load.
+- **Print UPRIGHT, as installed.** The cradle floors are flat on the bed, walls and lips print
+  vertical, and the 6.75 mm channel ceiling is a short bridge. Every window and slot has a **45°
+  peaked top**, so there are no flat ceilings. ⚠ The only overhangs are the **two outside clip legs**
+  (their tips hang 85 mm above the bed): enable **tree supports**, limited to those two tips.
+  (`geometry_analyze.py`'s bridge check passed the original 43 mm and 134 mm flat window ceilings,
+  because it measured the plate thickness. The peaked tops are the fix, and a flat-ceiling scan
+  confirms none remain.)
 - **Placement on the door:** keep the clip's footprint clear of the top pivot/hinge clamp and any
   header or stop. Check the door's swing: nothing protrudes more than the 3.2 mm outside leg on the
   outside face.
@@ -64,7 +88,9 @@ the corner relief can't eat the leg root.
 
 - `build123d/glass_clip.py`: the shared clip profile (one code path for coupon and mount)
 - `build123d/glass_clip_coupon.py`: 3 fit coupons (0.30 / 0.40 / 0.50), labelled
-- `build123d/bose_flex_shower_mount.py`: the full integrated part (**pending the bracket STLs**)
+- `build123d/bose_flex_shower_mount.py`: the full integrated part
+- `build123d/speaker_proxy.py`: the nominal speaker envelope, for renders and checks only
+- `geometry-tests/bose-flex-shower-mount.json`: 44 locked checks on the glass slot AND the speaker cradle
 - `geometry-tests/bose-glass-coupon.json`: locked fit tests (discriminating: 0.30/0.50 FAIL them)
 - `test-prints/glass-fit-coupon.md`: the coupon print plan
 - render(s), STEP + STL

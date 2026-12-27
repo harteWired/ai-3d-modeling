@@ -1,0 +1,22 @@
+{
+  "name": "bose-flex-shower-mount",
+  "description": "Frameless shower-glass mount for a Bose SoundLink Flex: two parametric U-channel clips over the door's top edge, a backplate down the inside face, and mirrored drop-in end cradles modelled from the speaker's published dimensions.",
+  "modelingBackend": "build123d",
+  "model": "build123d/bose_flex_shower_mount.py",
+  "lockedTests": ["geometry-tests/bose-flex-shower-mount.json", "geometry-tests/bose-glass-coupon.json"],
+  "material": "PETG (or ASA) for the real part; PLA only for the fit coupons",
+  "printOrientation": "upright as installed; tree supports ONLY under the two outside clip-leg tips",
+  "dimensions": {"x": 208.4, "y": 71.35, "z": 108.0},
+  "watertight": true,
+  "maxDimensions": {"x": 256, "y": 256, "z": 256},
+  "params": {
+    "glass_thickness": 6.35, "fit_clearance": 0.40, "grip_rib": 0.25, "rib_radius": 1.2,
+    "leg_thickness": 3.2, "bridge_thickness": 3.0, "leg_depth": 20, "lead_in": 1.2, "corner_relief": 0.6,
+    "speaker": "original SoundLink Flex (2021), published approx dims; all parametric",
+    "speaker_width": 200, "speaker_height": 91, "speaker_depth": 53, "speaker_corner_radius": 8, "speaker_fit": 1.0,
+    "cradle_length": 22, "cradle_height": 40, "end_rim": 6, "speaker_top_drop": 10,
+    "clip_segment_width": 30, "slot_width": 8, "slot_rib": 6, "bumper_from_bottom": 8
+  },
+  "testPrints": ["test-prints/glass-fit-coupon.md"],
+  "credits": "CREDITS.md (idea-only courtesy credit; no third-party geometry)"
+}

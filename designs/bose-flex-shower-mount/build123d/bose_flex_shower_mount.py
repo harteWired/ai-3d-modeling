@@ -1,0 +1,192 @@
+"""Bose SoundLink Flex — frameless shower-glass mount (WM#5978). One printed part.
+
+Two short GLASS-CLIP segments hook over the door's top edge (shared profile: glass_clip.py). A
+BACKPLATE hangs down the inside face of the glass, and two mirrored END CRADLES on it hold the
+speaker by its ends. The speaker DROPS IN FROM THE TOP and lifts out: in a wet shower, gravity in an
+open-top cradle beats any slide fit. Designed from the speaker's published dimensions (all
+parametric); it uses no geometry from any third-party file.
+
+Frame (same as glass_clip.py): X along the glass top edge (centred), Y across the glass (+Y = inside
+the shower), Z up, glass top edge at z = 0.
+
+Design notes:
+  * Speaker upright, back against the backplate, grille facing +Y (into the shower).
+  * End cradles grip only the ENDS (front lips `cradle_length` long), so the grille is unobstructed.
+  * Cavity corner radius defaults SMALL: if the cavity rounding exceeded the speaker's real corner
+    radius the speaker would ride up on the fillets; a smaller one just leaves a corner gap.
+  * End walls are RIMS around a window, so the Flex's utility loop passes through wherever it sits
+    and water drains. The floors have drain slots. Nothing holds standing water.
+  * The speaker's weight sits on +Y, so the part tends to rotate its bottom INTO the glass. A rounded
+    BUMPER RIB low on the backplate makes that a defined soft line contact over a long lever.
+  * Print UPRIGHT as installed: cradle floors flat on the bed, walls and lips vertical, the 6.75 mm
+    channel ceiling bridges. Only the short outside legs of the clip need (tree) support.
+"""
+import sys
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))   # repo root (b123d)
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # glass_clip
+
+from build123d import Box, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude
+from b123d.common import MIN_FLOOR_CEIL, MIN_WALL, export_part, require
+from glass_clip import GlassClipParams, glass_clip
+
+
+@dataclass(frozen=True)
+class MountParams:
+    clip: GlassClipParams = field(default_factory=GlassClipParams)
+    # --- speaker (ORIGINAL SoundLink Flex, 2021): published ~200 x 91 x 53; sources vary ---
+    speaker_width: float = 200.0         # X, end to end
+    speaker_height: float = 91.0         # Z
+    speaker_depth: float = 53.0          # Y, back to grille
+    speaker_corner_radius: float = 8.0   # cavity corner radius: keep <= the speaker's real radius
+    speaker_fit: float = 1.0             # mm clearance all round (drop-in; soft silicone body)
+    # --- cradles ---
+    wall: float = 3.2                    # cradle walls / lips / end rims
+    floor: float = 3.0                   # cradle floor under the speaker
+    cradle_length: float = 22.0          # how far each cradle reaches over the speaker's end (X)
+    cradle_height: float = 40.0          # how far the cradle rises up the speaker (Z), from its bottom
+    end_rim: float = 6.0                 # end-wall rim width around the loop/drain window
+    drain_width: float = 6.0             # floor drain slot (Y)
+    # --- placement ---
+    speaker_top_drop: float = 10.0       # speaker top this far below the glass top edge
+    clip_segment_width: float = 30.0     # each of the two glass-clip segments (X)
+    backplate_thickness: float = 3.2
+    bumper_from_bottom: float = 8.0      # bumper rib centre above the backplate bottom
+    window_margin: float = 12.0          # backplate slot field inset
+    slot_width: float = 8.0              # backplate drain/lightening slots (45 deg peaked tops)
+    slot_rib: float = 6.0                # material between slots
+
+    # derived
+    @property
+    def cav_w(self): return self.speaker_width + 2 * self.speaker_fit
+    @property
+    def cav_d(self): return self.speaker_depth + 2 * self.speaker_fit
+    @property
+    def cav_h(self): return self.speaker_height + 2 * self.speaker_fit
+    @property
+    def overall_x(self): return self.cav_w + 2 * self.wall
+    @property
+    def back_y(self):                    # glass-facing face of the backplate (= the clip's inner face)
+        return self.clip.gap / 2
+    @property
+    def cav_y0(self): return self.back_y + self.backplate_thickness
+    @property
+    def cav_z0(self): return -self.speaker_top_drop - self.speaker_height - self.speaker_fit
+    @property
+    def z_min(self): return self.cav_z0 - self.floor
+
+
+def peaked(width: float, height: float):
+    """2D window with a 45 deg PEAKED top: prints without support. A flat-topped window in an upright
+    plate is a horizontal ceiling bridging its full width (measured: 43 mm and 134 mm here, and
+    geometry_analyze's bridge check passed both, because it measured the plate thickness instead).
+    Local frame: x = across, y = up, base at y = 0."""
+    require(height >= width / 2 + 0.5, f"window {width:.1f} wide needs >= {width / 2 + 0.5:.1f} height for a 45 deg peak")
+    return Polygon((-width / 2, 0), (width / 2, 0), (width / 2, height - width / 2), (0, height),
+                   (-width / 2, height - width / 2), align=None)
+
+
+def check(p: MountParams) -> None:
+    require(p.wall >= MIN_WALL and p.backplate_thickness >= MIN_WALL, "walls < MIN_WALL")
+    require(p.floor >= MIN_FLOOR_CEIL, "floor < MIN_FLOOR_CEIL")
+    require(p.speaker_corner_radius * 2 < min(p.cav_d, p.cav_h), "speaker corner radius too large")
+    require(p.cradle_height < p.speaker_height, "cradle taller than the speaker: it could not be lifted out")
+    require(p.cradle_height > p.speaker_corner_radius + 5, "cradle too shallow to retain the speaker")
+    require(p.end_rim * 2 < min(p.cav_d, p.cradle_height), "end window would vanish")
+    require(p.drain_width < p.cav_d - 2 * p.speaker_corner_radius, "drain slot wider than the flat floor")
+    require(2 * p.cradle_length + 2 * p.window_margin < p.cav_w, "cradles overlap the backplate window")
+    require(p.clip_segment_width <= p.cradle_length + p.wall + 20, "clip segment far wider than the cradle below it")
+    require(p.speaker_top_drop >= 0, "speaker would sit above the glass top edge")
+
+
+def build(p: MountParams):
+    check(p)
+    c = p.clip
+    t_b = p.backplate_thickness
+    # ---- backplate: hangs down the inside face of the glass ----
+    # Its top stops just BELOW the clip's inner-corner relief, so it never refills it. (Re-cutting the
+    # relief after the union put a cylinder coincident with the clip's own relief face: OCCT returned an
+    # INVALID solid whose volume ROSE on a subtraction.) The clip segments supply the inside leg above.
+    bp_top = -(c.corner_relief + 0.2)
+    bp_h = bp_top - p.z_min
+    backplate = Pos(0, p.back_y + t_b / 2, p.z_min + bp_h / 2) * Box(p.overall_x, t_b, bp_h)
+    # drain + lightening SLOTS between the cradles: vertical, 45 deg peaked tops (support-free)
+    field_w = p.cav_w - 2 * p.cradle_length - 2 * p.window_margin
+    z_top = -c.leg_depth_outside - p.window_margin
+    z_bot = p.cav_z0 + p.window_margin
+    pitch = p.slot_width + p.slot_rib
+    n = int((field_w + p.slot_rib) // pitch)
+    if n >= 1 and z_top - z_bot > p.slot_width:
+        x0 = -(n * pitch - p.slot_rib) / 2 + p.slot_width / 2
+        slots = None
+        for i in range(n):
+            # 2D placement is Pos(x, y): a 3-arg Pos(x, 0, z) puts z OUT OF the sketch plane, which
+            # moved every slot beside the plate, so it cut NOTHING and raised no error (caught by render).
+            sl = Pos(x0 + i * pitch, z_bot) * peaked(p.slot_width, z_top - z_bot)
+            slots = sl if slots is None else slots + sl
+        cut = Pos(0, p.back_y + t_b / 2, 0) * extrude(Plane.XZ * slots, t_b + 2, both=True)
+        backplate = backplate - cut
+    # bumper rib (rounded, glass side, full width): defined soft contact that takes the moment
+    bz = p.z_min + p.bumper_from_bottom
+    # Its surface stands fit_clearance/2 proud of the plate's glass face, i.e. nominally just
+    # touching the glass (the plate face itself sits fit_clearance/2 off it). The rest overlaps the plate.
+    bump = c.fit_clearance / 2
+    bumper = Pos(0, p.back_y - bump + c.rib_radius, bz) * Rot(0, 90, 0) * Cylinder(c.rib_radius, p.overall_x)
+
+    # ---- end cradles ----
+    cav_yc = p.cav_y0 + p.cav_d / 2
+    cradles = None
+    for sx in (-1, 1):
+        x_end_out = sx * (p.cav_w / 2 + p.wall)
+        x_in = sx * (p.cav_w / 2 - p.cradle_length)
+        L = abs(x_end_out - x_in)
+        xc = (x_end_out + x_in) / 2
+        z_top = p.cav_z0 + p.cradle_height
+        blk_h = z_top - p.z_min
+        outer = Pos(xc, (p.back_y + p.cav_y0 + p.cav_d + p.wall) / 2, p.z_min + blk_h / 2) * Box(
+            L, p.cav_y0 + p.cav_d + p.wall - p.back_y, blk_h)
+        cradles = outer if cradles is None else cradles + outer
+    # speaker cavity (rounded rect in YZ, open to the top), full speaker length
+    cav = Pos(0, cav_yc, 0) * Rot(0, 90, 0) * extrude(
+        Plane.XY * RectangleRounded(p.cav_h, p.cav_d, p.speaker_corner_radius), p.cav_w / 2, both=True)
+    # Rot(0,90,0) maps sketch X -> -Z, sketch Y -> Y, normal -> X: RectangleRounded(height, depth)
+    # lands as (Z = height, Y = depth), extruded both ways along X, centred on X = 0.
+    cav = Pos(0, 0, p.cav_z0 + p.cav_h / 2) * cav
+    # open top: above mid-height the cavity is a straight box up and out (the cradle stops well below)
+    above = Pos(0, cav_yc, p.cav_z0 + p.cav_h / 2 + 200) * Box(p.cav_w, p.cav_d, 400)
+    cavity = cav + above
+    # end windows (utility-loop pass-through + drain): rim of end_rim all round, 45 deg PEAKED top
+    ew = None
+    for sx in (-1, 1):
+        x = sx * (p.cav_w / 2 + p.wall / 2)
+        win2d = Pos(cav_yc, p.cav_z0 + p.end_rim) * peaked(p.cav_d - 2 * p.end_rim, p.cradle_height - 2 * p.end_rim)
+        w = Pos(x, 0, 0) * extrude(Plane.YZ * win2d, p.wall + 2, both=True)
+        ew = w if ew is None else ew + w
+    # floor drain slots
+    drains = None
+    for sx in (-1, 1):
+        x = sx * (p.cav_w / 2 - p.cradle_length / 2)
+        d = Pos(x, cav_yc, p.z_min + p.floor / 2) * Box(p.cradle_length - 6, p.drain_width, p.floor + 2)
+        drains = d if drains is None else drains + d
+    cradles = cradles - cavity - ew - drains
+
+    # ---- glass clip segments above each cradle ----
+    clip_p = replace(c, leg_depth_inside=c.leg_depth_outside)
+    clips = None
+    for sx in (-1, 1):
+        x = sx * (p.overall_x / 2 - p.clip_segment_width / 2)
+        seg = Pos(x, 0, 0) * glass_clip(clip_p, p.clip_segment_width)
+        clips = seg if clips is None else clips + seg
+
+    part = backplate + bumper + cradles + clips
+    return part.clean()
+
+
+if __name__ == "__main__":
+    p = MountParams()
+    part = build(p)
+    out = Path(__file__).resolve().parent / "output"
+    export_part(part, out, "bose-flex-shower-mount")
+    print(f"overall X {p.overall_x:.2f}  cavity {p.cav_w:.1f} x {p.cav_d:.1f} x {p.cav_h:.1f}  z_min {p.z_min:.2f}")

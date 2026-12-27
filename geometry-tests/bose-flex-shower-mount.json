@@ -1,0 +1,423 @@
+{
+  "design": "bose-flex-shower-mount",
+  "provenance": "WM#5978 parameters, NOT model output. GLASS: glass_thickness 6.35 + fit_clearance 0.40 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20; clip segments 30 mm at the ends (centres x = +/-(208.4/2 - 15) = +/-89.2). SPEAKER (original SoundLink Flex, published ~200 x 91 x 53) + speaker_fit 1.0 -> cavity 202 x 55 x 93; backplate 3.2 behind it -> cavity back face y = 3.375 + 3.2 = 6.575, front face y = 61.575; speaker top 10 below the glass edge -> cavity floor z = -10 - 91 - 1 = -102; floor 3 -> part bottom z = -105; cradle_height 40 -> cradle top z = -62; wall 3.2 -> overall x = 202 + 6.4 = 208.4, y from -6.575 to 64.775 = 71.35, z from -105 to +3 = 108. Bumper rib low on the backplate reaches the glass face (y = 3.175) at z = -105 + 8 = -97. Fit faces bracketed +/-0.03 (glass) and +/-0.075 (speaker). BACKPLATE SLOTS (added before approval, after a render showed them missing while all 38 checks passed): slot_width 8, slot_rib 6, field = 202 - 2x22 - 2x12 = 134 -> 10 slots, centres -63..+63; z from -102+12 = -90 to -20-12 = -32 with a 45 deg peak (rect to -36); plate mid-thickness y = 3.375 + 1.6 = 4.975.",
+  "checks": [
+    {
+      "id": "watertight",
+      "type": "watertight"
+    },
+    {
+      "id": "bbox.x overall = cavity 202 + 2x3.2",
+      "type": "bbox",
+      "axis": "x",
+      "expect": 208.4,
+      "tol": 0.05
+    },
+    {
+      "id": "bbox.y outside leg to front lip",
+      "type": "bbox",
+      "axis": "y",
+      "expect": 71.35,
+      "tol": 0.05
+    },
+    {
+      "id": "bbox.z cradle floor to bridge top",
+      "type": "bbox",
+      "axis": "z",
+      "expect": 108.0,
+      "tol": 0.05
+    },
+    {
+      "id": "prints upright: flat bottom at z=-105",
+      "type": "bbox_min",
+      "axis": "z",
+      "expect": -105.0,
+      "tol": 0.02
+    },
+    {
+      "id": "GLASS gap outside face: air y=-3.345",
+      "type": "point",
+      "p": [
+        89.2,
+        -3.345,
+        -10
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS gap outside face: leg y=-3.405",
+      "type": "point",
+      "p": [
+        89.2,
+        -3.405,
+        -10
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS gap inside face: air y=+3.345",
+      "type": "point",
+      "p": [
+        89.2,
+        3.345,
+        -10
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS gap inside face: leg y=+3.405",
+      "type": "point",
+      "p": [
+        89.2,
+        3.405,
+        -10
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS rib outside: air y=-3.095",
+      "type": "point",
+      "p": [
+        -89.2,
+        -3.095,
+        -16
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS rib outside: rib y=-3.155",
+      "type": "point",
+      "p": [
+        -89.2,
+        -3.155,
+        -16
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS rib inside: air y=+3.095",
+      "type": "point",
+      "p": [
+        -89.2,
+        3.095,
+        -16
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS rib inside: rib y=+3.155",
+      "type": "point",
+      "p": [
+        -89.2,
+        3.155,
+        -16
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS channel ceiling: open z=-0.1",
+      "type": "point",
+      "p": [
+        89.2,
+        0,
+        -0.1
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS bridge solid z=+0.1",
+      "type": "point",
+      "p": [
+        89.2,
+        0,
+        0.1
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS inside corner relief survives the union",
+      "type": "point",
+      "p": [
+        89.2,
+        3.375,
+        0.3
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS path clear between the segments (mid-door)",
+      "type": "point",
+      "p": [
+        0,
+        0,
+        -5
+      ],
+      "inside": false
+    },
+    {
+      "id": "backplate glass face: air y=3.30 (x=80, z=-50)",
+      "type": "point",
+      "p": [
+        80,
+        3.3,
+        -50
+      ],
+      "inside": false
+    },
+    {
+      "id": "backplate glass face: plate y=3.45 (x=80, z=-50)",
+      "type": "point",
+      "p": [
+        80,
+        3.45,
+        -50
+      ],
+      "inside": true
+    },
+    {
+      "id": "BUMPER reaches the glass face (y=3.25, z=-97)",
+      "type": "point",
+      "p": [
+        0,
+        3.25,
+        -97
+      ],
+      "inside": true
+    },
+    {
+      "id": "BUMPER does not cross into the glass (y=3.10)",
+      "type": "point",
+      "p": [
+        0,
+        3.1,
+        -97
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER end face +X: cavity air x=100.925",
+      "type": "point",
+      "p": [
+        100.925,
+        20,
+        -99
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER end face +X: rim x=101.075",
+      "type": "point",
+      "p": [
+        101.075,
+        20,
+        -99
+      ],
+      "inside": true
+    },
+    {
+      "id": "SPEAKER end face -X: cavity air x=-100.925",
+      "type": "point",
+      "p": [
+        -100.925,
+        20,
+        -99
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER end face -X: rim x=-101.075",
+      "type": "point",
+      "p": [
+        -101.075,
+        20,
+        -99
+      ],
+      "inside": true
+    },
+    {
+      "id": "SPEAKER back face: plate y=6.50",
+      "type": "point",
+      "p": [
+        95,
+        6.5,
+        -80
+      ],
+      "inside": true
+    },
+    {
+      "id": "SPEAKER back face: cavity air y=6.65",
+      "type": "point",
+      "p": [
+        95,
+        6.65,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER front face: cavity air y=61.50",
+      "type": "point",
+      "p": [
+        95,
+        61.5,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER front face: lip y=61.65",
+      "type": "point",
+      "p": [
+        95,
+        61.65,
+        -80
+      ],
+      "inside": true
+    },
+    {
+      "id": "SPEAKER floor: cavity air z=-101.925",
+      "type": "point",
+      "p": [
+        95,
+        20,
+        -101.925
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER floor: solid z=-102.075",
+      "type": "point",
+      "p": [
+        95,
+        20,
+        -102.075
+      ],
+      "inside": true
+    },
+    {
+      "id": "cradle front-lip top: solid z=-62.1",
+      "type": "point",
+      "p": [
+        95,
+        63,
+        -62.1
+      ],
+      "inside": true
+    },
+    {
+      "id": "cradle front-lip top: air z=-61.9",
+      "type": "point",
+      "p": [
+        95,
+        63,
+        -61.9
+      ],
+      "inside": false
+    },
+    {
+      "id": "LIFT-OUT: open above the cradle (x=95, z=-50)",
+      "type": "point",
+      "p": [
+        95,
+        34,
+        -50
+      ],
+      "inside": false
+    },
+    {
+      "id": "GRILLE clear: no lip mid-speaker (x=0, y=63, z=-80)",
+      "type": "point",
+      "p": [
+        0,
+        63,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "END WINDOW open (loop + drain)",
+      "type": "point",
+      "p": [
+        101.5,
+        34.075,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "FLOOR DRAIN open",
+      "type": "point",
+      "p": [
+        90,
+        34.075,
+        -103.5
+      ],
+      "inside": false
+    },
+    {
+      "id": "BACKPLATE slot open (x=-63, z=-60)",
+      "type": "point",
+      "p": [
+        -63,
+        4.975,
+        -60
+      ],
+      "inside": false
+    },
+    {
+      "id": "BACKPLATE slot open (x=+63, z=-60)",
+      "type": "point",
+      "p": [
+        63,
+        4.975,
+        -60
+      ],
+      "inside": false
+    },
+    {
+      "id": "BACKPLATE rib between slots solid (x=-56)",
+      "type": "point",
+      "p": [
+        -56,
+        4.975,
+        -60
+      ],
+      "inside": true
+    },
+    {
+      "id": "BACKPLATE solid above the slot peaks (z=-30)",
+      "type": "point",
+      "p": [
+        -63,
+        4.975,
+        -30
+      ],
+      "inside": true
+    },
+    {
+      "id": "BACKPLATE slot 45deg peak: open at z=-33 on the slot centre",
+      "type": "point",
+      "p": [
+        -63,
+        4.975,
+        -33
+      ],
+      "inside": false
+    },
+    {
+      "id": "BACKPLATE slot 45deg peak: solid at z=-33, 2 mm off centre",
+      "type": "point",
+      "p": [
+        -61,
+        4.975,
+        -33
+      ],
+      "inside": true
+    },
+    {
+      "id": "STEP exact solid agrees with STL",
+      "type": "brep",
+      "rel_tol": 0.005
+    }
+  ]
+}
