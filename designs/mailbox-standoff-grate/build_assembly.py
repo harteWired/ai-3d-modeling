@@ -9,7 +9,7 @@ by a narrow recessed U-channel groove tracing its outline.
 Run each tile via mcp__fusion__execute_code in the MAIN session (modeler-fusion is
 blind). Each call builds ONE tile in a FRESH doc (documents.add) to avoid the 30 s
 timeout from stale-sketch clutter. Export each as tile-<id>.stl to the Windows path
-C:\\Users\\aes\\Documents\\AI\\Claude Code in Container\\projects\\3d-printing\\...
+C:\\Users\\<user>\\Documents\\AI\\Claude Code in Container\\projects\\3d-printing\\...
 which maps to designs/mailbox-standoff-grate/output/ in-container.
 
 Coordinates: REAL assembly coords, mm (×0.1 → cm for the API). Assembly centered at

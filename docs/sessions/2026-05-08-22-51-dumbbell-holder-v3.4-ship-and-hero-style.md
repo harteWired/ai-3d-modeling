@@ -19,7 +19,7 @@ type: session-log
 
 2. **Tried to dispatch modeler-fusion subagent — halted three times** because Claude Code does not propagate MCP servers (`mcp__fusion__*`) into subagent tool registries. Removing the `tools:` allowlist from the agent definition didn't help (subagents don't inherit MCP servers in any configuration we tried). Switched to driving Fusion from the main session.
 
-3. **Bridge debugging** — fusion360-mcp-server v1.27.0 was sending `{"command": ...}` payloads but the current Fusion add-in expects `{"type": "<cmd>", "params": {...}}`. Probed the add-in protocol manually via raw TCP; once the format was figured out, used a small Python helper (`/tmp/fusion_call.py`) to bypass the wedged MCP server entirely. Bridge restoration also required the user to: re-enable the Fusion add-in, fix Windows portproxy rules (Default Switch IP changed 172.28.144.1 → 172.31.144.1 on reboot), and stop the belfry daemon that had taken port 9876.
+3. **Bridge debugging** — fusion360-mcp-server v1.27.0 was sending `{"command": ...}` payloads but the current Fusion add-in expects `{"type": "<cmd>", "params": {...}}`. Probed the add-in protocol manually via raw TCP; once the format was figured out, used a small Python helper (`/tmp/fusion_call.py`) to bypass the wedged MCP server entirely. Bridge restoration also required the user to: re-enable the Fusion add-in, fix Windows portproxy rules (the Hyper-V Default Switch IP changed on reboot), and stop a local message-bus daemon that had taken port 9876.
 
 4. **Built workout-dumbbell-holder iteratively v1 → v3.4** in Fusion via direct add-in protocol:
    - v1: vertical fork U-saddle (shaft perpendicular to rail)
@@ -74,7 +74,7 @@ type: session-log
 - **Fusion's saved-file auto-restore can wipe your in-memory work.** When using a saved Fusion document as a scratch space, separate execute_code operations may restore the saved state between them. Use single atomic execute_code calls or operate on a fresh Untitled document.
 - **Catmull-Clark subsurf is a hammer that breaks every nail.** It rounds all edges, including the orthogonal walls and corners that should stay sharp. Without edge crease tagging it's destructive on blocky CAD geometry. Limited dissolve + auto-smooth is the safe default.
 - **Hero render angle matters more than the render style.** A great preset rendered at the wrong angle hides the interesting features. Always inventory the part's distinctive features before picking the camera direction; pick a position that puts them toward the camera.
-- **belfry on port 9876** — the user's Telegram-to-Claude bridge daemon (separate project) bound the same port the Fusion bridge needs. Took most of an hour to diagnose because the symptoms looked like add-in misbehavior.
+- **A local message-bus daemon on port 9876** — the user's Telegram-to-Claude bridge daemon (separate project) bound the same port the Fusion bridge needs. Took most of an hour to diagnose because the symptoms looked like add-in misbehavior.
 - **Windows portproxy rules go stale on reboot.** Default Switch IP can shift (e.g. 172.28 → 172.31), invalidating port forwards. `fusion-mcp-bridge.ps1 -Port 9876` re-discovers and rebuilds the rules.
 - **Volume estimates from the test-print-planner agent ran low.** Planner estimated 35 cm³ for plug-sleeve-stub; actual is 91 cm³ (flange alone is 44 cm³). Same pattern for fork-plate-sample (planner 25 → actual 61). Future runs should validate the estimate by computing the included features rather than top-down guessing.
 

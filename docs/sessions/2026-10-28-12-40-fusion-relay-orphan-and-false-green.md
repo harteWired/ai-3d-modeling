@@ -1,7 +1,7 @@
 # 2026-10-28 — the Fusion relay orphan, and the false green it was serving
 
-**Trigger:** grimnir-master's orphan sweep found `pid 2327776  python3 -  uid 999`, cwd
-`/opt/fleet/agents/3d-printing`, reparented to PID 1, up 5d5h, **LISTENING on 127.0.0.1:9876 and
+**Trigger:** an orchestration agent's orphan sweep found `pid 2327776  python3 -  uid 999`, cwd
+the agent directory, reparented to PID 1, up 5d5h, **LISTENING on 127.0.0.1:9876 and
 accepting connections**. gm correctly declined to kill it (shared uid ⇒ ownership unprovable from
 the process) and asked whether it was ours and intended.
 
@@ -35,7 +35,7 @@ which is the unexplained `fd 5` in gm's report.
 
 ## Fixed in `scripts/fusion-mcp-wrapper.sh` — fail loud, do not repoint
 
-Deliberately **NOT** repointed at Daedalus `192.168.1.10:9876`. That is the real target, Daedalus
+Deliberately **NOT** repointed at the workstation running Fusion. That is the real target, and the workstation
 is confirm-first, and standing up an outbound relay to it is a **gated action, not a code edit**.
 The default stays dead on purpose; `FUSION_BRIDGE_HOST`/`FUSION_BRIDGE_PORT` let whoever holds
 that approval aim it explicitly (same pattern as `CLI_ANYTHING_OPENSCAD` in gap 4).
@@ -71,7 +71,7 @@ AttributeError: 'Server' object has no attribute 'list_tools'
 ```
 
 `uvx` resolves `fusion360-mcp-server` against a current `mcp` library whose `Server` API no longer
-carries `list_tools`. ⇒ **Even with Fusion running on Daedalus and an approved relay, the MCP
+carries `list_tools`. ⇒ **Even with Fusion running on the workstation and an approved relay, the MCP
 server would not start.** CLAUDE.md gap 1 says the blocker is "Fusion must be started by Matt by
 hand"; that is true and **not sufficient** — there is a second, purely local blocker, and this one
 is measurable here without touching a confirm-first box. It needs a pinned `mcp` version or a

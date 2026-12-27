@@ -25,7 +25,7 @@ The Python MCP server always connects to `localhost:9876`. The wrapper script st
 ## Prerequisites
 
 - `uv` installed in the container — already present (`~/.local/bin/uv`)
-- `host.docker.internal` resolving in the container — already confirmed (`192.168.65.254`)
+- `host.docker.internal` resolving in the container — already confirmed (the Docker Desktop host gateway)
 - Fusion 360 installed on Windows host
 
 ## Step 1 — Install the Fusion 360 add-in (Windows)

@@ -1,7 +1,7 @@
 # 2026-08-08 13:04 EDT — git hygiene and session-log backfill
 
 **Trigger:** forge relayed findings from cu's fleet-wide git-backup inventory
-(wintermute#129). This repo was the largest dirty tree on Grimnir — 84 dirty
+(an internal tracking item). This repo was the largest dirty tree on the build server — 84 dirty
 paths, 79 untracked, ~30 MB. Nothing had been modified by forge or cu.
 
 **Outcome:** 84 dirty paths → 1. Pushed to `main` and to
@@ -91,7 +91,7 @@ em-dashes escaped to `—`). No semantic change beyond the version bump.
 ## Left deliberately undone
 
 **`CLAUDE.md` typechange — the 1 remaining dirty path.** It has been swapped from
-a regular file to a symlink into `/opt/fleet/fleet-runtime-repo/agents/3d-printing/CLAUDE.md`,
+a regular file to a symlink into an internal shared repo,
 matching the fleet governance-symlink pattern. Committing that to a GitHub repo
 would hand clones a broken absolute-path symlink instead of the charter. Flagged
 to Matt rather than decided unilaterally.
@@ -114,14 +114,14 @@ Still Matt's call, and cu's view is the same for the other 21.
 ## Gaps found, reported to cu
 
 - **No commit signing key and no git identity** in this repo. All history is
-  unsigned; the identity (`aes87`) came from a global config that didn't survive
-  the Grimnir migration. Set repo-locally to match history and committed unsigned.
+  unsigned; the identity (`<git-user>`) came from a global config that didn't survive
+  the build server migration. Set repo-locally to match history and committed unsigned.
   Only key present is `remote-ops_ed25519`, not provisioned for commit signing —
   did not repurpose it. The global convention says sign; that is broken here and
   likely fleet-wide.
 
   **Confirmed fleet-wide by cu** (0 GPG secret keys, no SSH pubkeys for uid
-  `fleet`, all signing config unset), already with persona for Matt, raised in
+  `fleet`, all signing config unset), already with the coordinating agent for the owner, raised in
   parallel by atelier and forge. The sharper version, worth knowing before anyone
   tries to fix it: **per-agent signing keys are not achievable on this host while
   every agent runs as uid 999** — any agent can read another's key off disk, so

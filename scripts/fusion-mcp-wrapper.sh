@@ -3,8 +3,8 @@
 # The fusion360-mcp Python server always connects to localhost:9876 (hardcoded in the lib).
 #
 # 2026-10-28: the default target `host.docker.internal` is a Jinn/Docker-era name that does NOT
-# resolve on Grimnir (measured: NXDOMAIN). It is deliberately NOT repointed. The real Fusion
-# bridge target is Daedalus 192.168.1.10:9876 (see CLAUDE.md gap 1); Daedalus is a confirm-first
+# resolve on the build server (measured: NXDOMAIN). It is deliberately NOT repointed. The real Fusion
+# bridge target is the workstation running Fusion (see CLAUDE.md gap 1); the workstation is a confirm-first
 # box, so standing up an outbound relay to it is a GATED action, not a code edit. Whoever holds
 # that approval sets FUSION_BRIDGE_HOST/FUSION_BRIDGE_PORT explicitly; the default stays dead.
 #
@@ -13,7 +13,7 @@
 # probe of 127.0.0.1:9876 therefore SUCCEEDED and proved nothing -- a false green on the one
 # port anyone would test to ask "is the Fusion bridge up?". It also outlived its parent as an
 # orphan still holding the port (measured 2026-10-28: pid 2327776, 5d5h, reparented to PID 1,
-# found by grimnir-master's orphan sweep, not by anything of ours). Unresolvable target now
+# found by an orchestration agent's orphan sweep, not by anything of ours). Unresolvable target now
 # yields ECONNREFUSED -- a true negative -- and no bound socket to inherit.
 
 set -u
