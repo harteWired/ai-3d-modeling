@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1200" width="1280" height="1200" role="img" aria-labelledby="t d">
   <title id="t">AI 3D Modeling Pipeline</title>
-  <desc id="d">A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on Hephaestus, accepted from the printer toolpaths, test-printed, and approved by a human before printing on a Bambu X1 Carbon.</desc>
+  <desc id="d">A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on a Bambu X1 Carbon.</desc>
   <defs>
     <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
     <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
@@ -40,7 +40,7 @@
   <rect width="1280" height="1200" filter="url(#editorialGrain)" opacity="0.6"/>
 
   <text x="640" y="58" text-anchor="middle" class="title">AI 3D Modeling Pipeline</text>
-  <text x="640" y="86" text-anchor="middle" class="subtitle">Two modes · exact CAD · locked-test gate · sliced on Hephaestus</text>
+  <text x="640" y="86" text-anchor="middle" class="subtitle">Two modes · exact CAD · locked-test gate · sliced on the Mac</text>
 
 
   <rect x="40" y="130" width="1200" height="140" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
@@ -49,7 +49,7 @@
   <text x="58" y="174" class="section-desc">Plain-language request to a structured spec · tolerance budget · route selection</text>
 
   <rect x="540" y="186" width="200" height="76" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
-  <text x="640.0" y="208" text-anchor="middle" class="node-type">AGENT · GRIMNIR</text>
+  <text x="640.0" y="208" text-anchor="middle" class="node-type">AGENT · BUILD SERVER</text>
   <text x="640.0" y="230" text-anchor="middle" class="node-title">spec-writer</text>
   <text x="640.0" y="250" text-anchor="middle" class="node-tool">spec.json · requirements.md</text>
   <path d="M 600 262 C 600 300, 240.0 290, 240.0 346" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
@@ -65,18 +65,18 @@
   <text x="58" y="334" class="section-desc">Three routes, one gate</text>
 
   <rect x="70" y="350" width="340" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
-  <text x="240.0" y="372" text-anchor="middle" class="node-type">INTERACTIVE · HEPHAESTUS</text>
+  <text x="240.0" y="372" text-anchor="middle" class="node-type">INTERACTIVE · MAC</text>
   <text x="240.0" y="394" text-anchor="middle" class="node-title">SolidCraft</text>
   <text x="240.0" y="414" text-anchor="middle" class="node-tool">open CAD · MCP server · Claude drives</text>
 
   <rect x="470" y="350" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
   <rect x="476" y="356" width="328" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
-  <text x="640.0" y="372" text-anchor="middle" class="node-type">AUTOMATED · GRIMNIR</text>
+  <text x="640.0" y="372" text-anchor="middle" class="node-type">AUTOMATED · BUILD SERVER</text>
   <text x="640.0" y="394" text-anchor="middle" class="node-title">build123d</text>
   <text x="640.0" y="414" text-anchor="middle" class="node-tool">code-CAD · exact B-rep solids</text>
 
   <rect x="870" y="350" width="340" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
-  <text x="1040.0" y="372" text-anchor="middle" class="node-type-gen">GENERATIVE · HEPHAESTUS</text>
+  <text x="1040.0" y="372" text-anchor="middle" class="node-type-gen">GENERATIVE · MAC</text>
   <text x="1040.0" y="394" text-anchor="middle" class="node-title">Hunyuan3D</text>
   <text x="1040.0" y="414" text-anchor="middle" class="node-tool">local image-to-mesh · MPS</text>
 
@@ -91,7 +91,7 @@
   <text x="640.0" y="534" text-anchor="middle" class="node-tool">OpenSCAD kept for simple parts</text>
 
   <rect x="870" y="470" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
-  <text x="1040.0" y="492" text-anchor="middle" class="node-type-gen">GRIMNIR · MERGE</text>
+  <text x="1040.0" y="492" text-anchor="middle" class="node-type-gen">BUILD SERVER · MERGE</text>
   <text x="1040.0" y="514" text-anchor="middle" class="node-title">mesh_ingest + CAD base</text>
   <text x="1040.0" y="534" text-anchor="middle" class="node-tool">CAD cutters subtracted last</text>
   <line x1="240.0" y1="434" x2="240.0" y2="468" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
@@ -133,12 +133,12 @@
 
   <rect x="290" y="826" width="320" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
   <rect x="296" y="832" width="308" height="72" rx="5" fill="none" stroke="#6fd1b4" stroke-width="1.2" opacity="0.65"/>
-  <text x="450.0" y="848" text-anchor="middle" class="node-type">HEPHAESTUS</text>
+  <text x="450.0" y="848" text-anchor="middle" class="node-type">MAC</text>
   <text x="450.0" y="870" text-anchor="middle" class="node-title">Bambu Studio</text>
   <text x="450.0" y="890" text-anchor="middle" class="node-tool">headless · X1 Carbon 0.4 mm · PLA</text>
 
   <rect x="670" y="826" width="320" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
-  <text x="830.0" y="848" text-anchor="middle" class="node-type">GRIMNIR</text>
+  <text x="830.0" y="848" text-anchor="middle" class="node-type">BUILD SERVER</text>
   <text x="830.0" y="870" text-anchor="middle" class="node-title">toolpath check</text>
   <text x="830.0" y="890" text-anchor="middle" class="node-tool">layers · grams · pocket diameters</text>
   <line x1="610" y1="868" x2="668" y2="868" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
@@ -165,10 +165,10 @@
   <text x="560" y="954" class="arrow-label">accepted</text>
 
   <line x1="90" y1="1140" x2="130" y2="1140" stroke="#e6a562" stroke-width="2"/>
-  <text x="140" y="1144" class="legend">Grimnir (headless Linux)</text>
+  <text x="140" y="1144" class="legend">Build server (headless Linux)</text>
   <line x1="340" y1="1140" x2="380" y2="1140" stroke="#6fd1b4" stroke-width="2"/>
-  <text x="390" y="1144" class="legend">Hephaestus (M4 Max Mac)</text>
+  <text x="390" y="1144" class="legend">Mac (Apple silicon)</text>
   <line x1="610" y1="1140" x2="650" y2="1140" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5"/>
   <text x="660" y="1144" class="legend">Failure loop · purple type marks the generative branch</text>
-  <text x="640" y="1180" text-anchor="middle" class="footnote">Everything runs on Grimnir and Hephaestus. Daedalus is off the pipeline.</text>
+  <text x="640" y="1180" text-anchor="middle" class="footnote">Everything runs on the build server and the Mac. A desktop workstation is off the pipeline.</text>
 </svg>

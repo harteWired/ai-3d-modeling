@@ -4,13 +4,13 @@
 
 Describe a part. Get a printable one: spec'd, modeled as exact geometry, checked against tests the modeler cannot edit, sliced, and handed to you for approval. No CAD skills required.
 
-This is an AI-native modeling pipeline built on [Claude Code](https://docs.anthropic.com/en/docs/claude-code). You own the design intent: dimensions, constraints, how things mate. The AI does the CAD work and iterates until the geometry passes quantitative review. Two routes cover the work: **SolidCraft** for interactive, hands-on design, and **build123d** for repeatable code-CAD. A third branch turns a generated mesh into a printable part without ever trusting it with a hole. Everything runs on two machines, Grimnir (headless Linux) and Hephaestus (an M4 Max Mac).
+This is an AI-native modeling pipeline built on [Claude Code](https://docs.anthropic.com/en/docs/claude-code). You own the design intent: dimensions, constraints, how things mate. The AI does the CAD work and iterates until the geometry passes quantitative review. Two routes cover the work: **SolidCraft** for interactive, hands-on design, and **build123d** for repeatable code-CAD. A third branch turns a generated mesh into a printable part without ever trusting it with a hole. Everything runs on two machines: a headless Linux build server and an Apple-silicon Mac.
 
 **Printer:** Bambu Lab X1 Carbon. 256 × 256 × 256 mm, 0.4 mm nozzle, PLA.
 
 **New here?** The [Getting Started guide](docs/GETTING-STARTED.md) takes you from a fresh clone to your first shipped part.
 
-![AI 3D Modeling Pipeline. A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on Hephaestus, accepted from the printer toolpaths, test-printed, and approved by a human before printing on the X1 Carbon.](docs/images/pipeline.svg)
+![AI 3D Modeling Pipeline. A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on the X1 Carbon.](docs/images/pipeline.svg)
 
 ## Two Modes
 
@@ -22,7 +22,7 @@ The old pipeline had one front door, a CAD application that needed a person to s
 | **Use it for** | One-off complex parts you and Claude co-design | Repeatable parts, mating surfaces, anything a test must guard |
 | **How Claude drives it** | MCP server built into the CAD app | Writes Python; the script is the source of truth |
 | **Output** | STEP, IGES, 3MF, STL, OBJ, glTF, OpenUSD | Exact B-rep solids, STEP and STL |
-| **Runs on** | Hephaestus (pilot) and Grimnir | Grimnir and Hephaestus |
+| **Runs on** | The Mac or the build server | The build server or the Mac |
 
 **SolidCraft** is an open-source parametric CAD application written in Rust, with an MCP server built in. Claude sketches, constrains, extrudes, measures, changes parameters, and exports. Wire it up with one command:
 
@@ -30,7 +30,7 @@ The old pipeline had one front door, a CAD application that needed a person to s
 claude mcp add solidcraft -- solidcraft-cli mcp --allow-path <dir>
 ```
 
-It is early software. Version 0.74.0 shipped on 26 December 2026, the project calls it usable for simple parts, and the installers are unsigned. It is in pilot here: the interactive route for one-off parts, with build123d carrying production.
+It is early software. Version 0.75.0 shipped on 27 December 2026, the project calls it usable for simple parts, and the installers are unsigned. It is stood up and proven here: the source was checksum-verified before it ran, the MCP handshake works, and a smoke test built a part and exported STEP and STL. It is the interactive route for one-off parts, with build123d carrying production.
 
 **build123d** is Python on the OpenCascade kernel, so parts come out as exact solids with STEP export. A model is a script, a set of parameters, and a set of tests. The STL is a build product. Outputs are byte-reproducible, so after a kernel bump `git diff --stat` shows exactly what moved. The version is pinned (`build123d==0.15.0`) for that reason.
 
@@ -72,7 +72,7 @@ flowchart TD
     RUN -->|"passes, but tests or checker edited"| D["exit 4<br/>DRIFT, needs re-approval"]
 ```
 
-The gate makes tampering visible. It cannot prevent a deliberate tag move, because every agent in the fleet shares one Unix user.
+The gate makes tampering visible. It cannot prevent a deliberate tag move, because every agent shares one Unix user.
 
 **It works on any backend.** The same test file gates an OpenSCAD STL and a build123d STL plus STEP. Three shipped designs were re-modeled in build123d and run against the same locked tests:
 
@@ -102,8 +102,8 @@ Organic and decorative prints get their appearance from a generated mesh. Their 
 ```mermaid
 flowchart LR
     accTitle: Generative-mesh chain
-    accDescr: A reference image goes to Hunyuan3D on Hephaestus. The raw mesh is oriented, scaled, repaired, and simplified, then unioned onto a build123d base. The build123d cutters are subtracted last. The locked interface tests gate the result, which is sliced and verified in the toolpaths.
-    IMG["Reference image"] --> H["Hunyuan3D-2.0<br/>Hephaestus, local"]
+    accDescr: A reference image goes to Hunyuan3D on the Mac. The raw mesh is oriented, scaled, repaired, and simplified, then unioned onto a build123d base. The build123d cutters are subtracted last. The locked interface tests gate the result, which is sliced and verified in the toolpaths.
+    IMG["Reference image"] --> H["Hunyuan3D-2.0<br/>on the Mac, local"]
     H --> R["Raw mesh<br/>untouched"]
     R --> I["mesh_ingest<br/>orient, scale, repair, simplify"]
     CAD["build123d<br/>base + cutters"] --> U
@@ -118,7 +118,7 @@ flowchart LR
 
 The order of operations carries the guarantee. `python/mesh_ingest.py` simplifies the organic mesh before the boolean and subtracts the CAD cutters last, so the interface reaches the STL exactly as build123d tessellated it. A magnet pocket measured 6.1495 to 6.150 mm against a 6.15 mm nominal. When simplification ran after the union, the same pocket measured 6.11. Locked tests pin the interface only (pockets, flat bed face, footprint, height, a not-hollow volume). Appearance is left untested on purpose.
 
-**The first real mesh went all the way to toolpaths.** Hunyuan3D-2.0 generated it on Hephaestus in 150 seconds, on the Apple GPU. Ingest, 16 of 16 locked interface tests, a Bambu Studio slice (242 layers, 10.05 g including 1.30 g of support), and a toolpath check followed. The mechanical interface, read from the printer's own G-code:
+**The first real mesh went all the way to toolpaths.** Hunyuan3D-2.0 generated it on the Mac in 150 seconds, on the Apple GPU. Ingest, 16 of 16 locked interface tests, a Bambu Studio slice (242 layers, 10.05 g including 1.30 g of support), and a toolpath check followed. The mechanical interface, read from the printer's own G-code:
 
 | Feature | CAD | Toolpaths |
 |---|---|---|
@@ -134,7 +134,7 @@ The ingest step guards against the failure modes found on a synthetic stand-in. 
 
 ## Slicing
 
-Bambu Studio 2.9.2.65 slices headless on Hephaestus. macOS ships the frameworks it needs, which keeps a browser engine off the Grimnir server. Acceptance is read from the `.gcode.3mf`, never from the slicer's log: layer count, top Z, grams, support use, the embedded checksum, and the embedded mesh compared against the STL that was sent. A slice with 0 layers or 0 g fails.
+Bambu Studio 2.9.2.65 slices headless on the Mac. macOS ships the frameworks it needs, which keeps a browser engine off the Linux server. Acceptance is read from the `.gcode.3mf`, never from the slicer's log: layer count, top Z, grams, support use, the embedded checksum, and the embedded mesh compared against the STL that was sent. A slice with 0 layers or 0 g fails.
 
 Two traps shaped the recipe:
 
@@ -145,9 +145,9 @@ Printing stays a human step. A person approves the sliced file and sends it to t
 
 ## Where It Runs
 
-![Architecture diagram. Grimnir, a headless Linux server, runs the agent chain, build123d, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. Hephaestus, an M4 Max Mac, runs SolidCraft, local Hunyuan3D generation, and Bambu Studio slicing. Files move between them by commit-pinned URL and a short read-only tailnet serve with checksums. Daedalus is off the pipeline.](docs/images/architecture.svg)
+![Architecture diagram. The build server, a headless Linux machine, runs the agent chain, build123d, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. The Apple-silicon Mac runs SolidCraft, local Hunyuan3D generation, and Bambu Studio slicing. Files move between them by commit-pinned URL and a short read-only serve, with checksums. A separate workstation is off the pipeline.](docs/images/architecture.svg)
 
-Nothing in the pipeline depends on Daedalus.
+Nothing in the pipeline depends on a desktop workstation.
 
 ## What It Does
 
@@ -233,7 +233,7 @@ Two earlier capabilities got the project here and are now behind it.
 
 **OpenSCAD** was the default backend through v4.2: headless, git-native, and fast for rectilinear parts. The shipped designs above were built with it, and it keeps the simple prismatic parts and the Gridfinity library (`scad-lib/gridfinity*`), where porting showed no measured benefit. The `cli-anything-openscad` render-views pipeline is also still the only view renderer.
 
-Blender hero renders (Cycles, with GPU autodetect through `CYCLES_DEVICE`) produced the gallery images. Blender is not installed on Grimnir or Hephaestus today, so new parts ship without hero renders until that returns.
+Blender hero renders (Cycles, with GPU autodetect through `CYCLES_DEVICE`) produced the gallery images. Blender is not installed on either machine today, so new parts ship without hero renders until that returns.
 
 ## Quick Start
 
@@ -318,7 +318,7 @@ Every design includes `fdm-pla.scad`. These constants come from real prints on t
 | **v4** | Test print planning | test-print-planner identifies critical geometries. Upstream agents flag candidates. Avoidable bridges get flagged, not silently passed |
 | **v4.1** | CLI-Anything integration | OpenSCAD rendering via `cli-anything-openscad` Python CLI: parallel views, JSON output with auto-parsed dimensions, thread-safe Xvfb. Replaces direct subprocess management |
 | **v4.2** | Strain analysis + GPU renders | `strain-analyzer` adds closed-form bending stress + safety factor as an opt-in pipeline stage (`requiresStrainAnalysis` flag, `loadCase` block in spec.json, `scad-lib/materials.json` library). Blender Cycles renders pick GPU via `CYCLES_DEVICE` autodetect with safe CPU fallback for contributors without a GPU |
-| **v5** | Two modes, locked gate, generative branch | SolidCraft joins build123d as the second front door. Spec-sourced locked tests gate every backend from an approved git tag. A generated mesh merges onto a CAD base with the interface subtracted last. Slicing moves to Bambu Studio on Hephaestus, and acceptance is read from the printer's toolpaths. Fusion 360 retires from the pipeline |
+| **v5** | Two modes, locked gate, generative branch | SolidCraft joins build123d as the second front door. Spec-sourced locked tests gate every backend from an approved git tag. A generated mesh merges onto a CAD base with the interface subtracted last. Slicing moves to Bambu Studio on the Mac, and acceptance is read from the printer's toolpaths. Fusion 360 retires from the pipeline |
 
 ## License
 
