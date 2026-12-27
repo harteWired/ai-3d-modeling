@@ -1,0 +1,93 @@
+# Generative-mesh branch: scope (WM#5971 phase 2, 2026-12-27)
+
+Organic and decorative prints get their **appearance** from a generated mesh. Their **mechanical
+interfaces** come from dimensioned build123d CAD. This branch is kept separate from the code-CAD
+pipeline. (It is branched off `build123d-pilot` to reuse `b123d/` and the locked-test gate.)
+
+## The rule this branch is built around
+
+A generated mesh is never trusted for geometry that has to fit something. Concretely:
+- Every hole, pocket and mating face is a build123d solid (`designs/<d>/build123d/`).
+- `python/mesh_ingest.py` unions the organic mesh onto a CAD base and then **subtracts the CAD
+  cutters LAST**. Generated geometry can neither supply a hole nor fill one.
+- The organic mesh is simplified **before** the boolean, so the CAD interface reaches the STL
+  exactly as build123d tessellated it. Measured pocket diameter: 6.1495–6.150 against 6.15
+  nominal. When simplification ran after the union, the pocket measured 6.11.
+- Locked tests (`geometry-tests/<d>.json`) pin the **interface only**: pockets, flat bed face,
+  footprint, height, and a not-hollow volume. Appearance is deliberately untested.
+
+## Pipeline and status
+
+| stage | tool | status |
+|---|---|---|
+| image → raw mesh (local, free) | Hunyuan3D shape-only on **Hephaestus** (M4 Max, MPS/MLX), run by hephaestus-master | **GO given; waiting on first run.** Env staged in a throwaway dir; launch gated on ≥80 GB free and no co-resident 122b/72b. Model order: MLX 2.1 port → official 2.0 shapegen → community Mac port. **Not TRELLIS.2** (CUDA-only). |
+| transfer | fleet scp → `designs/genmesh-proof/inbox/hunyuan3d/run-NN/` (gitignored) + `SHA256SUMS` | agreed |
+| cleanup ("Blender" step) | `python/mesh_ingest.py`: trimesh + manifold3d + voxel remesh | **built, RED-proven on a synthetic stand-in.** Blender is installed on **neither** Grimnir nor Hephaestus. A scripted, deterministic cleanup replaces it, and Blender stays optional for hand sculpting. |
+| + mechanical interface | `designs/genmesh-proof/build123d/genmesh_proof.py` (40 mm plinth, 2× 6×3 mm magnet pockets, +0.15 press-fit, 0.6 bed chamfer) | **built**, chamfer verified by volume (22.39 mm³ removed = analytic) |
+| validate | `python/geomtest.py` (locked interface tests) + `python/geometry_analyze.py` | **16/16 PASS on stand-in.** RED: pockets not cut → 5 FAIL, rc=1. Overhangs on 20% of surface → supports needed (expected for organic). |
+| slice | — | **BLOCKED on Grimnir** (below) |
+
+Texturing is out of scope by design. FDM here is single-colour, and Hunyuan's texture stage needs
+CUDA (custom rasterizer + xformers) anyway.
+
+### Ingest failure modes found on the stand-in (now guarded)
+
+1. **Overlapping shells are features, not floaters.** "Keep the largest component" silently deleted
+   the stand-in's ears. Generated meshes are often several intersecting shells. The fix is to drop
+   only components below 1% of the surface area; the real floater was 0.31%.
+2. **A leaked voxel fill produces a hollow skin that passes every other check:** watertight, single
+   body, z≥0. A 3.6 mm hole let the fill leak, giving 1,385 mm³ against ~22,000 mm³ real. Two fixes:
+   morphological close before fill (`--close-mm`, default 4), and a **fill-leak guard** that refuses
+   when solid/surface voxels < 3. RED-proven: `--close-mm 0.5` exits rc=3 `ERR:fill-leaked`, and
+   no file is written. The normal run reads 15.4.
+
+## Slicing is blocked on Grimnir, and has never run here
+
+`python/slicer_analyze.py` has never found a slicer on this host. It fails loudly (rc=2) rather
+than passing, so this is a known gap, not a false green. Every current Linux build of the candidate
+slicers hard-links **WebKitGTK 4.1** (plus GStreamer, ffmpeg and libsecret), none of which are
+installed:
+- PrusaSlicer 2.9.x ships no Linux AppImage at all (Win/macOS only).
+- PrusaSlicer 2.8.1 GTK3 AppImage → `libwebkit2gtk-4.1.so.0: not found`. Deleted (it had no
+  upstream digest either).
+- OrcaSlicer 2.5.5 AppImage (sha256 verified against the GitHub digest `9b54233d…`) → same.
+  **Staged** at `.tools/orcaslicer-2.5.5/` (gitignored). It ships native **Bambu X1C** profiles,
+  and `slicer_analyze.py` already searches `orca-slicer`.
+
+Unblock options, for persona/Matt to choose:
+- **(a) Root lane installs the runtime libraries** (`libwebkit2gtk-4.1-0`, GStreamer, ffmpeg and
+  libsecret runtimes), then the staged Orca runs headless. This gives every design a real slice
+  gate. It is a root change on a server and pulls in a browser engine, so it needs an owner decision.
+- **(b) Slice on Hephaestus**, if Bambu Studio or Orca is installed there (asked; macOS has the
+  frameworks).
+- **(c) Status quo:** Matt slices in Bambu Studio by hand. The gate's slice step stays manual.
+
+Recommendation: (a). It also activates the slicer half of the existing validation pipeline for all
+OpenSCAD and build123d designs.
+
+## Cloud options: FLAGGED for Matt, not signed up
+
+| | Meshy | Tripo |
+|---|---|---|
+| access | API requires a **Pro-tier or higher subscription**; prepaid credits | API key; credit packs. Also resold per-run via fal.ai / WaveSpeed |
+| image→3D cost | **20 credits** mesh-only, 30 with 2K/4K texture, 35 with 8K (API docs). Newer-model pages show 25–30. **The docs disagree with each other.** | official blog: **40 credits** standard (+10 texture). Resellers: **$0.30–$1.00 per run**. Sources disagree. |
+| we'd need | an account + subscription, API key stored via `secrets set <ns> <key> -`, a monthly cap | same, or a fal.ai account |
+| trade-offs vs local | likely better shape quality and faster; **source images leave the fleet** (privacy); texture is paid-for but unused for FDM | same |
+
+⚠ **Prices are not verified on an official live price page.** The figures come from docs and
+reseller listings that disagree. Check meshy.ai/pricing and Tripo's developer console before
+budgeting. Decide only after the free local path shows whether its quality is enough.
+
+## Risks and open items
+
+- **Licence:** Hunyuan3D weights are under Tencent's Hunyuan community licence, which carries
+  territory and usage restrictions. Personal prints look fine, but read the licence before
+  publishing outputs. Raw outputs and source images stay in the gitignored inbox (this repo is
+  public).
+- **Scale is ambiguous.** Generated meshes are unit-normalised. `--height` sets it, so the spec
+  must state the intended height.
+- **Thin features:** whiskers, fingers and similar may fall under 0.4 mm nozzle width. The remesh
+  pitch is 0.25 mm. Gate on `geometry_analyze.py` thin_walls once real meshes arrive.
+- **Not done yet:** a real generated mesh (waiting on the Hephaestus run); a slice (blocked);
+  non-author review of `geometry-tests/genmesh-proof.json` (same as the pilot tags). **No
+  `geomtest-approved/genmesh-proof` tag was created**, per persona's "don't self-promote".

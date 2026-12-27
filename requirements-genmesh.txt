@@ -1,0 +1,3 @@
+# Generative-mesh branch (WM#5971 phase 2) — repair/remesh dependency for python/mesh_ingest.py
+# Install: uv pip install --python .venv/bin/python -r requirements.txt -r requirements-build123d.txt -r requirements-genmesh.txt
+scikit-image==0.26.0   # trimesh voxel marching cubes (remesh fallback)

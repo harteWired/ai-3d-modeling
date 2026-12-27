@@ -1,0 +1,22 @@
+{
+  "design": "genmesh-proof",
+  "provenance": "Interface values from designs/genmesh-proof/build123d/genmesh_proof.py PARAMETERS as specified (6x3 mm magnets, +0.15 mm press-fit, 3.2 mm pocket, 20 mm spacing, 40 mm plinth, 5 mm tall, 0.6 chamfer) and the ingest target (--height 45, --sink 1.5 -> 48.5 overall). These pin the MECHANICAL interface only; the generated appearance is deliberately not tested. NOT derived from any output mesh.",
+  "checks": [
+    {"id": "watertight", "type": "watertight"},
+    {"id": "flat on bed (z min)", "type": "bbox_min", "axis": "z", "expect": 0.0, "tol": 0.02},
+    {"id": "footprint x = plinth (organic must fit inside it)", "type": "bbox", "axis": "x", "expect": 40.0, "tol": 0.3},
+    {"id": "footprint y = plinth (organic must fit inside it)", "type": "bbox", "axis": "y", "expect": 40.0, "tol": 0.3},
+    {"id": "overall height = 5 + 45 - 1.5", "type": "bbox", "axis": "z", "expect": 48.5, "tol": 0.5},
+    {"id": "volume sanity (not a hollow skin)", "type": "volume_cm3", "min": 10, "max": 200},
+    {"id": "magnet pocket +X diameter (6.0 + 0.15 press-fit)", "type": "radial", "z": 1.5, "center": [10, 0], "band": [2.5, 3.6], "expect": 6.15, "tol": 0.08},
+    {"id": "magnet pocket -X diameter (6.0 + 0.15 press-fit)", "type": "radial", "z": 1.5, "center": [-10, 0], "band": [2.5, 3.6], "expect": 6.15, "tol": 0.08},
+    {"id": "pocket +X depth: air at z=3.0", "type": "point", "p": [10, 0, 3.0], "inside": false},
+    {"id": "pocket +X ceiling by z=3.4", "type": "point", "p": [10, 0, 3.4], "inside": true},
+    {"id": "pocket -X depth: air at z=3.0", "type": "point", "p": [-10, 0, 3.0], "inside": false},
+    {"id": "pocket -X ceiling by z=3.4", "type": "point", "p": [-10, 0, 3.4], "inside": true},
+    {"id": "pocket +X open at the bed face", "type": "point", "p": [10, 0, 0.05], "inside": false},
+    {"id": "web between pockets solid", "type": "point", "p": [0, 0, 1.5], "inside": true},
+    {"id": "bottom edge chamfered (air at r=19.8, z=0.1)", "type": "point", "p": [19.8, 0, 0.1], "inside": false},
+    {"id": "plinth solid at r=19 mid-height", "type": "point", "p": [19.0, 0, 2.5], "inside": true}
+  ]
+}
