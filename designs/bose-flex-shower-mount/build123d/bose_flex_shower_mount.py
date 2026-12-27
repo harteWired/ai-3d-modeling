@@ -10,7 +10,11 @@ Frame (same as glass_clip.py): X along the glass top edge (centred), Y across th
 the shower), Z up, glass top edge at z = 0.
 
 Design notes:
-  * Speaker upright, back against the backplate, grille facing +Y (into the shower).
+  * Speaker upright, grille facing +Y (into the shower). Its BACK carries a passive radiator
+    (the Flex is 1 driver + 2 opposing passive radiators; the smaller one is on the back), which
+    must move air: the backplate is OPEN over it (a U, open to the top) and the speaker sits on the
+    cradles' back walls, `backplate_standoff` off the plate, leaving ~19 mm of air to the glass by
+    default (it was 4.4 mm against a solid plate).
   * End cradles grip only the ENDS (front lips `cradle_length` long), so the grille is unobstructed.
   * Cavity corner radius defaults SMALL: if the cavity rounding exceeded the speaker's real corner
     radius the speaker would ride up on the fillets; a smaller one just leaves a corner gap.
@@ -56,9 +60,16 @@ class MountParams:
     clip_segment_width: float = 30.0     # each of the two glass-clip segments (X)
     backplate_thickness: float = 3.2
     bumper_from_bottom: float = 8.0      # bumper rib centre above the backplate bottom
-    window_margin: float = 12.0          # backplate slot field inset
-    slot_width: float = 8.0              # backplate drain/lightening slots (45 deg peaked tops)
-    slot_rib: float = 6.0                # material between slots
+    # --- REAR PASSIVE RADIATOR (the Flex's back grille: 1 driver + 2 opposing passive radiators,
+    #     the smaller one on the BACK). It must move air, so the backplate is OPEN over it and the
+    #     speaker stands off the glass. Footprint relative to the centre of the speaker's back face;
+    #     defaults are a generous central opening (Matt to measure the grille extent). ---
+    rear_radiator_width: float = 140.0   # X
+    rear_radiator_height: float = 60.0   # Z
+    rear_radiator_offset_x: float = 0.0
+    rear_radiator_offset_z: float = 0.0
+    radiator_margin: float = 5.0         # extra opening around the footprint
+    backplate_standoff: float = 15.0     # speaker back sits this far off the backplate (cradle back walls)
 
     # derived
     @property
@@ -73,7 +84,20 @@ class MountParams:
     def back_y(self):                    # glass-facing face of the backplate (= the clip's inner face)
         return self.clip.gap / 2
     @property
-    def cav_y0(self): return self.back_y + self.backplate_thickness
+    def cav_y0(self): return self.back_y + self.backplate_thickness + self.backplate_standoff
+    @property
+    def speaker_back_y(self): return self.cav_y0 + self.speaker_fit
+    @property
+    def radiator_air_gap(self):
+        """Air between the rear radiator and the glass face, through the backplate window."""
+        return self.speaker_back_y - self.clip.glass_thickness / 2
+    @property
+    def speaker_center_z(self): return self.cav_z0 + self.speaker_fit + self.speaker_height / 2
+    @property
+    def window_half_w(self): return self.rear_radiator_width / 2 + self.radiator_margin
+    @property
+    def window_bottom_z(self):
+        return self.speaker_center_z + self.rear_radiator_offset_z - self.rear_radiator_height / 2 - self.radiator_margin
     @property
     def cav_z0(self): return -self.speaker_top_drop - self.speaker_height - self.speaker_fit
     @property
@@ -98,7 +122,14 @@ def check(p: MountParams) -> None:
     require(p.cradle_height > p.speaker_corner_radius + 5, "cradle too shallow to retain the speaker")
     require(p.end_rim * 2 < min(p.cav_d, p.cradle_height), "end window would vanish")
     require(p.drain_width < p.cav_d - 2 * p.speaker_corner_radius, "drain slot wider than the flat floor")
-    require(2 * p.cradle_length + 2 * p.window_margin < p.cav_w, "cradles overlap the backplate window")
+    require(abs(p.rear_radiator_offset_x) + p.rear_radiator_width / 2 <= p.speaker_width / 2, "radiator footprint off the back face (X)")
+    require(abs(p.rear_radiator_offset_z) + p.rear_radiator_height / 2 <= p.speaker_height / 2, "radiator footprint off the back face (Z)")
+    require(abs(p.rear_radiator_offset_x) + p.window_half_w <= p.cav_w / 2 - p.cradle_length,
+            "radiator window would cut under the cradles: shorten cradle_length or the window")
+    require(p.backplate_standoff >= 0, "negative standoff")
+    require(p.window_bottom_z - (p.z_min + p.bumper_from_bottom) >= p.clip.rib_radius + 2,
+            "radiator window cuts into the bottom beam that carries the bumper")
+    require(p.window_bottom_z - p.z_min >= 8, "bottom beam under the radiator window too shallow (< 8 mm)")
     require(p.clip_segment_width <= p.cradle_length + p.wall + 20, "clip segment far wider than the cradle below it")
     require(p.speaker_top_drop >= 0, "speaker would sit above the glass top edge")
 
@@ -114,22 +145,14 @@ def build(p: MountParams):
     bp_top = -(c.corner_relief + 0.2)
     bp_h = bp_top - p.z_min
     backplate = Pos(0, p.back_y + t_b / 2, p.z_min + bp_h / 2) * Box(p.overall_x, t_b, bp_h)
-    # drain + lightening SLOTS between the cradles: vertical, 45 deg peaked tops (support-free)
-    field_w = p.cav_w - 2 * p.cradle_length - 2 * p.window_margin
-    z_top = -c.leg_depth_outside - p.window_margin
-    z_bot = p.cav_z0 + p.window_margin
-    pitch = p.slot_width + p.slot_rib
-    n = int((field_w + p.slot_rib) // pitch)
-    if n >= 1 and z_top - z_bot > p.slot_width:
-        x0 = -(n * pitch - p.slot_rib) / 2 + p.slot_width / 2
-        slots = None
-        for i in range(n):
-            # 2D placement is Pos(x, y): a 3-arg Pos(x, 0, z) puts z OUT OF the sketch plane, which
-            # moved every slot beside the plate, so it cut NOTHING and raised no error (caught by render).
-            sl = Pos(x0 + i * pitch, z_bot) * peaked(p.slot_width, z_top - z_bot)
-            slots = sl if slots is None else slots + sl
-        cut = Pos(0, p.back_y + t_b / 2, 0) * extrude(Plane.XZ * slots, t_b + 2, both=True)
-        backplate = backplate - cut
+    # REAR-RADIATOR WINDOW: open over the radiator footprint (+margin) and OPEN TO THE TOP, so the
+    # backplate becomes a U: two side straps (under the clip segments, carrying the cradles) and a
+    # bottom beam (carrying the bumper). No top bar means no ceiling to bridge (a closed window here
+    # would be a ~150 mm flat ceiling: the exact unprintable span already removed once).
+    # It replaces the old backplate drain slots, which all fell inside it.
+    wz0 = p.window_bottom_z
+    win = Pos(p.rear_radiator_offset_x, p.back_y + t_b / 2, wz0 + 100) * Box(2 * p.window_half_w, t_b + 2, 200)
+    backplate = backplate - win
     # bumper rib (rounded, glass side, full width): defined soft contact that takes the moment
     bz = p.z_min + p.bumper_from_bottom
     # Its surface stands fit_clearance/2 proud of the plate's glass face, i.e. nominally just

@@ -39,7 +39,10 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 | `end_rim` | 6 | rim around the end window (the utility loop passes through; drains) |
 | `speaker_top_drop` | 10 | speaker top below the glass top edge |
 | `clip_segment_width` | 30 | the two glass-clip segments (two short ones tolerate real-glass straightness) |
-| `slot_width` / `slot_rib` | 8 / 6 | backplate drain/lightening slots, 45° peaked tops |
+| `rear_radiator_width` / `_height` | 140 / 60 | rear passive-radiator footprint on the back face; Matt to measure the back grille |
+| `rear_radiator_offset_x` / `_z` | 0 / 0 | footprint offset from the back face's centre |
+| `radiator_margin` | 5 | extra opening around the footprint |
+| `backplate_standoff` | 15 | speaker back sits this far off the plate, on the cradle back walls: **19.4 mm of air** from the radiator to the glass |
 | `bumper_from_bottom` | 8 | the rounded bumper rib that rests the backplate on the glass |
 
 Guards in code (`check_params`): walls ≥ MIN_WALL; free gap > 0; **rib gap may not squeeze the glass
@@ -51,6 +54,15 @@ the corner relief can't eat the leg root.
 - **Speaker on the INSIDE of the shower, facing in.** The Flex is IP67 (submersible). Inside, it
   plays straight at the listener instead of over the glass. It can be mirrored to the outside (all
   geometry is in the ±Y frame) if spray turns out to be an annoyance.
+- **Rear passive radiator: keep it breathing.** The Flex is 1 driver plus 2 opposing passive radiators,
+  and the smaller radiator is behind the BACK grille, which faces the glass in this orientation. A
+  radiator moves air to make bass, so a plate pressed against it, or a pane a few mm away, chokes
+  the low end. Two measures: (1) the backplate is **open over the radiator footprint and open to the
+  top** (a U: two side straps carrying the cradles plus a bottom beam carrying the bumper). That
+  leaves no flat ceiling to bridge. (2) The speaker sits on the cradles' back walls,
+  `backplate_standoff` (15 mm) off the plate, giving **19.4 mm of air to the glass** (it was 4.4 mm). The
+  speaker's back only touches the cradles at its silicone ends. Cost: the centre of mass moves ~15 mm
+  further out, so the bumper load goes from ~2 N to ~3 N, still trivial.
 - **Water:** the clip's top is chamfered (sheds water); the U-channel opens downward, so water that
   wicks in runs out with gravity; the speaker holder has **no cups and no closed floor**: drain slots
   under the speaker, so it never sits in standing water.
@@ -58,16 +70,17 @@ the corner relief can't eat the leg root.
   edge and rounded rib lines), never a printed corner. The interference is small (0.10 mm default)
   and taken up by leg flex. The squeeze bound is enforced in code. Use the coupon before the full
   print.
-- **Load path:** about 0.6 kg with its centre of mass about 34 mm into the shower from the glass
-  centreline (backplate 3.2 + fit 1 + half the 53 mm depth, plus half the gap). The weight hangs on
-  the clip segments: the bridge bears on the glass top edge, in compression and distributed. The
-  overturning moment (≈ 0.6 × 9.81 × 0.034 ≈ 0.20 N·m) rotates the BOTTOM of the backplate into the
-  glass, where the **rounded bumper rib** takes it over a ~97 mm lever: about **2 N**, as a line
-  contact on the glass face. That's trivial for PETG and harmless to tempered glass. No strain
-  analysis is needed at this load.
+- **Load path:** about 0.6 kg with its centre of mass about **48.7 mm** into the shower from the glass
+  centreline (gap half 3.375 + backplate 3.2 + standoff 15 + fit 1 + half the 52.3 mm depth). The
+  weight hangs on the clip segments: the bridge bears on the glass top edge, in compression and
+  distributed. The overturning moment (≈ 0.6 × 9.81 × 0.0487 ≈ 0.29 N·m) rotates the BOTTOM of
+  the backplate into the glass, where the **rounded bumper rib** takes it over a ~96 mm lever:
+  about **3.0 N**, as a line contact on the glass face (it was ~2 N before the radiator
+  standoff). That's trivial for PETG and harmless to tempered glass. No strain analysis is needed at
+  this load.
 - **Print UPRIGHT, as installed.** The cradle floors are flat on the bed, walls and lips print
-  vertical, and the 6.75 mm channel ceiling is a short bridge. Every window and slot has a **45°
-  peaked top**, so there are no flat ceilings. ⚠ The only overhangs are the **two outside clip legs**
+  vertical, and the 6.75 mm channel ceiling is a short bridge. The end windows have a **45°
+  peaked top** and the radiator window is open to the top, so there are no flat ceilings. ⚠ The only overhangs are the **two outside clip legs**
   (their tips hang 85 mm above the bed): enable **tree supports**, limited to those two tips.
   (`geometry_analyze.py`'s bridge check passed the original 43 mm and 134 mm flat window ceilings,
   because it measured the plate thickness. The peaked tops are the fix, and a flat-ceiling scan
@@ -90,7 +103,7 @@ the corner relief can't eat the leg root.
 - `build123d/glass_clip_coupon.py`: 3 fit coupons (0.30 / 0.40 / 0.50), labelled
 - `build123d/bose_flex_shower_mount.py`: the full integrated part
 - `build123d/speaker_proxy.py`: the nominal speaker envelope, for renders and checks only
-- `geometry-tests/bose-flex-shower-mount.json`: 44 locked checks on the glass slot AND the speaker cradle
+- `geometry-tests/bose-flex-shower-mount.json`: 55 locked checks on the glass slot, the speaker cradle AND the rear-radiator opening + standoff
 - `geometry-tests/bose-glass-coupon.json`: locked fit tests (discriminating: 0.30/0.50 FAIL them)
 - `test-prints/glass-fit-coupon.md`: the coupon print plan
 - render(s), STEP + STL

@@ -1,6 +1,6 @@
 {
   "name": "bose-flex-shower-mount",
-  "description": "Frameless shower-glass mount for a Bose SoundLink Flex: two parametric U-channel clips over the door's top edge, a backplate down the inside face, and mirrored drop-in end cradles modelled from the speaker's published dimensions.",
+  "description": "Frameless shower-glass mount for a Bose SoundLink Flex: two parametric U-channel clips over the door's top edge, a backplate down the inside face, and mirrored drop-in end cradles modelled from the speaker's published dimensions; the backplate is open over the speaker's rear passive radiator with 19.4 mm of air to the glass.",
   "modelingBackend": "build123d",
   "model": "build123d/bose_flex_shower_mount.py",
   "lockedTests": [
@@ -11,7 +11,7 @@
   "printOrientation": "upright as installed; tree supports ONLY under the two outside clip-leg tips",
   "dimensions": {
     "x": 209.8,
-    "y": 70.65,
+    "y": 85.65,
     "z": 107.4
   },
   "watertight": true,
@@ -41,9 +41,13 @@
     "end_rim": 6,
     "speaker_top_drop": 10,
     "clip_segment_width": 30,
-    "slot_width": 8,
-    "slot_rib": 6,
-    "bumper_from_bottom": 8
+    "bumper_from_bottom": 8,
+    "rear_radiator_width": 140,
+    "rear_radiator_height": 60,
+    "rear_radiator_offset_x": 0,
+    "rear_radiator_offset_z": 0,
+    "radiator_margin": 5,
+    "backplate_standoff": 15
   },
   "testPrints": [
     "test-prints/glass-fit-coupon.md"
