@@ -25,7 +25,7 @@ A generated mesh is never trusted for geometry that has to fit something. Concre
 | cleanup ("Blender" step) | `python/mesh_ingest.py`: trimesh + manifold3d + voxel remesh | **built, RED-proven on a synthetic stand-in.** Blender is installed on **neither** Grimnir nor Hephaestus. A scripted, deterministic cleanup replaces it, and Blender stays optional for hand sculpting. |
 | + mechanical interface | `designs/genmesh-proof/build123d/genmesh_proof.py` (40 mm plinth, 2× 6×3 mm magnet pockets, +0.15 press-fit, 0.6 bed chamfer) | **built**, chamfer verified by volume (22.39 mm³ removed = analytic) |
 | validate | `python/geomtest.py` (locked interface tests) + `python/geometry_analyze.py` | **16/16 PASS on stand-in.** RED: pockets not cut → 5 FAIL, rc=1. Overhangs on 20% of surface → supports needed (expected for organic). |
-| slice | Bambu Studio 2.9.2.65 headless CLI on **Hephaestus** (run by hephaestus-master) | **Control slice of the stand-in PASSES, cross-checked from Grimnir:** 243 layers (counted in the G-code), Z 0.2→48.6, 12.30 g, 28 min, tree supports, embedded md5 OK. The mesh inside the 3mf is identical to ours (102,024 tris, 27,691.9 mm³) and the only transform is a Z-rotation, so orientation is kept. Real part: pending run-01. |
+| slice | Bambu Studio 2.9.2.65 headless CLI on **Hephaestus** (run by hephaestus-master) | **Control slice of the stand-in PASSES, cross-checked from Grimnir:** 243 layers (counted in the G-code), Z 0.2→48.6, 12.30 g, 28 min, tree supports, embedded md5 OK. The mesh inside the 3mf is identical to ours (102,024 tris, 27,691.9 mm³) and the only transform is a Z-rotation, so orientation is kept. **Real part (run-01): sliced, interface verified in toolpaths** (below). |
 
 Texturing is out of scope by design. FDM here is single-colour, and Hunyuan's texture stage needs
 CUDA (custom rasterizer + xformers) anyway.
@@ -90,6 +90,40 @@ Unblock options, for persona/Matt to choose:
   appearance geometry is the generator's, and it has not been reviewed for structural strength.
 - Licensing: the raw bundle and every output derived from it (`designs/genmesh-proof/output/*-run[0-9]*`)
   are gitignored. The Tencent Hunyuan3D-2.0 Community License's NOTICE and LICENSE files are in the inbox.
+
+### Run-01 slice: the end-to-end proof is CLOSED (2026-12-27)
+
+**Pipeline:** image → Hunyuan3D-2.0 shape (Hephaestus, MPS) → `mesh_ingest.py` (Grimnir) → locked
+tests 16/16 → Bambu Studio X1C slice (Hephaestus) → toolpath verification (Grimnir).
+
+- **The slicer's report** (relayed by hephaestus-master, and matching the files): exit 0, **242
+  layers**, 27 min 17 s, **10.05 g = 8.75 g model + 1.30 g support**, tree supports. The 3mf embeds our
+  exact mesh (38,860 tris, 16,551.89 mm³, 40 × 40 × 48.499). Its transforms are pure rotations (scale 1,
+  det 1), so nothing was scaled. The slicer's object bbox of 55.94 mm is **supports standing on the bed
+  outside the round plinth** (the sign reaches into the corners of the square) plus a 1-loop skirt. It
+  is not the part.
+- **The mechanical interface, read from the printer's own toolpaths** (`python/gcode_layer_check.py`):
+
+  | | CAD | toolpaths |
+  |---|---|---|
+  | magnet pocket diameter (layers 1–16) | 6.15 | **6.118–6.129** (within the ±0.08 test tolerance) |
+  | pocket spacing | 20.0 | **19.995–20.006** |
+  | pocket depth: open through / closed by | 3.2 | open at z=3.2 (layer 16), **closed at z=3.4** (layer 17) |
+  | plinth span on layer 1 (inside the bed chamfer) | ≈39.0 | **38.98** |
+  | plinth span above the chamfer | 40.0 | **39.98** |
+  | enclosed holes on layer 1 | 2 | **2** |
+
+  ⇒ **A generated mesh went all the way to printer toolpaths with the CAD interface intact.** The
+  thin-pole risk above still stands, and it is what a reviewer decides on (a re-run with a sturdier
+  subject, or scaling up).
+- ⛔ **Instrument lesson: my first toolpath numbers were WRONG, because Bambu emits arcs.** Arc
+  fitting is on, and this slice has **17,333 G2/G3 moves**. A parser reading only G1 skipped most of
+  every circle and reported a 40 mm plinth as **32–39 mm**, plus a first-layer "37.7 mm". Those numbers
+  were plausible enough to start explaining away (chamfer? elephant-foot? all compensation was 0). They
+  were caught by inconsistency: a constant cylinder can't change width from layer to layer. An earlier
+  attempt (transform-mapped point probes, then k-means circle fits) was also self-inconsistent and was
+  discarded rather than reported. The tracked checker interpolates arcs and **prints the arc count**,
+  so an arc-blind run is visible.
 
 ### Slicing recipe (Hephaestus) and the false-success trap it avoids
 
