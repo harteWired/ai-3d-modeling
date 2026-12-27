@@ -6,7 +6,7 @@ not from the slicer's report.
   python -I python/verify_slice.py coupons <file>   # glass-coupon leg gaps from the toolpaths
   python -I python/verify_slice.py mount   <file>   # where support actually landed
   python -I python/verify_slice.py legs    <file>   # clip legs printed solid
-  python -I python/verify_slice.py slot    <file>   # BOSE MOUNT: no support inside the glass slots (exit 0/1)
+  python -I python/verify_slice.py slot    <file> [--glass 5.7 --clearance 0.40]   # BOSE: slots support-free + leg tips supported
 """
 import sys, re, zipfile, math
 import numpy as np
@@ -148,7 +148,7 @@ def machine_check(path):
     print("MACHINE CONFIG:", "ACCEPTABLE FOR A REAL PRINTER" if ok else "NOT ACCEPTABLE: do not print")
     sys.exit(0 if ok else 1)
 
-def slot_check(path):
+def slot_check(path, glass=5.7, clearance=0.40, rib=0.25, leg=3.2):
     """BOSE MOUNT: support must NOT fill the glass slots. Frame CALIBRATED from the part's own toolpaths (a
     3MF-bbox offset was ~2 mm wrong in Y and manufactured 'support inside the leg' readings). Only the
     clip segments' x-span is examined (tree branches legitimately cross the free air between segments),
@@ -160,10 +160,14 @@ def slot_check(path):
     P = np.array([[s[1], s[2], s[3], s[4]] for s in part]).reshape(-1, 2)
     cx = (P[:, 0].min() + P[:, 0].max()) / 2; cy = (P[:, 1].min() + P[:, 1].max()) / 2
     ext = (P[:, 0].max() - P[:, 0].min() + 0.42, P[:, 1].max() - P[:, 1].min() + 0.42)
-    print(f"calibration @ model z=-10: part extents x {ext[0]:.3f} (design 209.8), y {ext[1]:.3f} (design 13.15)")
+    h = (glass + clearance) / 2; rh = h - rib                  # slot half-gap, rib-crest half-gap (PARAMETRIC: was hard-coded 6.35 mm glass)
+    print(f"glass {glass} + clearance {clearance}: slot half-gap {h:.3f}, rib half-gap {rh:.3f}")
+    print(f"calibration @ model z=-10: part extents x {ext[0]:.3f} (design 209.8), y {ext[1]:.3f} (design {2*h + 2*leg:.2f})")
+    if abs(ext[1] - (2 * h + 2 * leg)) > 0.1:
+        print("   FAIL  calibration: the part's clip-band Y extent does not match this glass/clearance (wrong --glass?)"); sys.exit(1)
     total = 0
-    for name, zlo, zhi, face in (("lead-in", -20.0, -18.6, None), ("rib band", -17.0, -15.0, 3.125),
-                                 ("straight walls", -14.6, -0.5, 3.375), ("under the ceiling", -0.5, 0.0, 3.375)):
+    for name, zlo, zhi, face in (("lead-in", -20.0, -18.6, None), ("rib band", -17.0, -15.0, rh),
+                                 ("straight walls", -14.6, -0.5, h), ("under the ceiling", -0.5, 0.0, h)):
         lo, hi, n = 9.0, -9.0, 0
         for k in range(1, len(parts)):
             mz = zs[k - 1] + zoff
@@ -171,7 +175,7 @@ def slot_check(path):
             for f, x0, y0, x1, y1, w in segs_by_feature(parts[k]):
                 if not f or 'upport' not in f or not (80.4 <= abs((x0 + x1) / 2 - cx) <= 104.4): continue
                 a, b = y0 - cy, y1 - cy
-                if max(a, b) + w / 2 > -3.375 and min(a, b) - w / 2 < 3.375:
+                if max(a, b) + w / 2 > -h and min(a, b) - w / 2 < h:
                     lo = min(lo, min(a, b) - w / 2); hi = max(hi, max(a, b) + w / 2); n += 1
         total += n
         gap = f", gap to fit face {min(lo + face, face - hi):+.3f} mm" if (n and face) else ""
@@ -185,7 +189,7 @@ def slot_check(path):
         for f, x0, y0, x1, y1, w in segs_by_feature(parts[k]):
             if not f or 'upport' not in f: continue
             mx = (x0 + x1) / 2 - cx; my = (y0 + y1) / 2 - cy
-            if 80.4 <= abs(mx) <= 104.4 and -6.4 <= my <= -3.6:
+            if 80.4 <= abs(mx) <= 104.4 and -(h + leg) + 0.2 <= my <= -h - 0.2:
                 tips[np.sign(mx)] = tips.get(np.sign(mx), 0) + 1
     tip_ok = tips.get(-1.0, 0) > 0 and tips.get(1.0, 0) > 0
     print(f"   {'PASS' if tip_ok else 'FAIL'}  support UNDER the outside-leg tips (z -21..-20): -X {tips.get(-1.0, 0)} segs, +X {tips.get(1.0, 0)} segs")
@@ -196,4 +200,8 @@ def slot_check(path):
 
 
 if __name__ == '__main__':
-    {'coupons': coupons, 'mount': mount, 'layers': layer_profile, 'legs': legs_solid, 'machine': machine_check, 'slot': slot_check}[sys.argv[1]](sys.argv[2])
+    kw = {}
+    if '--glass' in sys.argv: kw['glass'] = float(sys.argv[sys.argv.index('--glass') + 1])
+    if '--clearance' in sys.argv: kw['clearance'] = float(sys.argv[sys.argv.index('--clearance') + 1])
+    fn = {'coupons': coupons, 'mount': mount, 'layers': layer_profile, 'legs': legs_solid, 'machine': machine_check, 'slot': slot_check}[sys.argv[1]]
+    fn(sys.argv[2], **kw) if kw else fn(sys.argv[2])

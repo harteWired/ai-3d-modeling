@@ -27,7 +27,7 @@ from build123d import Circle, Plane, Polygon, Pos, Rectangle, Sketch, extrude
 
 @dataclass(frozen=True)
 class GlassClipParams:
-    glass_thickness: float = 6.35   # mm, 1/4" default — Matt measures the real pane
+    glass_thickness: float = 5.7    # mm, MEASURED by Matt on his door (WM#5997, consistent at several spots); was the 6.35 (1/4") placeholder
     fit_clearance: float = 0.40     # mm, total free gap over the glass (both sides)
     grip_rib: float = 0.25          # mm, each rib's protrusion into the gap
     rib_radius: float = 1.2         # mm

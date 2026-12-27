@@ -11,7 +11,7 @@
   "printOrientation": "upright as installed; tree supports ONLY under the two outside clip-leg tips",
   "dimensions": {
     "x": 209.8,
-    "y": 85.65,
+    "y": 85.0,
     "z": 107.4
   },
   "watertight": true,
@@ -21,7 +21,7 @@
     "z": 256
   },
   "params": {
-    "glass_thickness": 6.35,
+    "glass_thickness": 5.7,
     "fit_clearance": 0.4,
     "grip_rib": 0.25,
     "rib_radius": 1.2,

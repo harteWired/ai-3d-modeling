@@ -1,6 +1,6 @@
 {
   "design": "bose-flex-shower-mount",
-  "provenance": "WM#5978 PARAMETERS, NOT model output; values computed by standalone arithmetic (not importing the model). GLASS: glass_thickness 6.35 + fit_clearance 0.4 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20.0; clip segments 25.0 mm at the ends (centres x = +/-92.40), each FULLY over its backplate strap. SPEAKER: SoundLink Flex 2nd Gen per Bose spec 7.93 x 3.56 x 2.06 in = 201.4 x 90.4 x 52.3 mm, + speaker_fit 1.0 -> cavity 203.4 x 54.3 x 92.4. REAR PASSIVE RADIATOR: size NOT published, so the default errs LARGE: footprint 155.0 x 65.0 centred on the back face (z = -55.20), +2.0 margin -> window x +/-79.5, from z = -89.70 OPEN TO THE TOP; backplate_standoff 15.0 -> speaker back at y = 22.575, 19.40 mm of air to the glass. CROSSBAR 12.0 (Y) x 14.5 (Z) with a 6.0 mm 45 deg top-front chamfer, top z = -89.90 <= window bottom. Floor z = -101.40; bottom z = -104.40; cradle top z = -61.40; overall x = 209.80. Bumper on the crossbar reaches the glass face (y = 3.175) at z = -96.40. Fit faces +/-0.03 (glass), +/-0.075 (speaker). History (all pre-approval): slot checks added after a render showed missing slots; 2nd-Gen defaults; slots replaced by the rear-radiator window + standoff; two vacuous 'STANDOFF air' checks removed; crossbar deepened + window enlarged (Matt feedback), clip segments 30 -> 25 so they do not overhang the wider window. Crossbar height/clearance points sit at y=8.575 (beyond the plate): the first draft put them at plate face+1, INSIDE the 3.2 mm backplate, where 'air above the crossbar' can never hold (the plate continues up to the window). CORNER RELIEF changed (pre-approval) from circles centred on z=0 to 45deg notches entirely BELOW the ceiling: the circles' upper halves left the ceiling's first layer un-anchored, so the slicer filled the glass slot with tree support (interface found only under the ceiling). The 'ceiling ANCHORED' checks fail on the circle geometry.",
+  "provenance": "DERIVED by python/derive_bose_tests.py from the WM#5978 PARAMETERS (standalone arithmetic, NOT importing the model). glass_thickness 5.7 (Matt's MEASURED pane, WM#5997) + fit_clearance 0.4 -> slot half-gap 3.0500000000000003; grip_rib 0.25 -> rib half-gap 2.8000000000000003; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments 25.0 at x=+/-92.40. Speaker Flex 2nd Gen 201.4 x 90.4 x 52.3 + fit 1.0 -> cavity 203.4 x 54.3 x 92.4. Rear radiator window 155.0x65.0+2.0, open to the top; standoff 15.0 -> 19.40 mm of radiator air. Crossbar 12.0 (Y) x 14.5 (Z), 6.0 chamfer. Fit faces +/-0.03 (glass), +/-0.075 (speaker). Pre-approval change history: git log.",
   "checks": [
     {
       "id": "watertight",
@@ -17,7 +17,7 @@
       "id": "bbox.y outside leg to front lip (incl. standoff)",
       "type": "bbox",
       "axis": "y",
-      "expect": 85.65,
+      "expect": 85.0,
       "tol": 0.05
     },
     {
@@ -39,7 +39,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.345,
+        -3.02,
         -10
       ],
       "inside": false
@@ -49,7 +49,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.405,
+        -3.08,
         -10
       ],
       "inside": true
@@ -59,7 +59,7 @@
       "type": "point",
       "p": [
         92.4,
-        3.345,
+        3.02,
         -10
       ],
       "inside": false
@@ -69,7 +69,7 @@
       "type": "point",
       "p": [
         92.4,
-        3.405,
+        3.08,
         -10
       ],
       "inside": true
@@ -79,8 +79,8 @@
       "type": "point",
       "p": [
         -92.4,
-        -3.095,
-        -16
+        -2.77,
+        -16.0
       ],
       "inside": false
     },
@@ -89,8 +89,8 @@
       "type": "point",
       "p": [
         -92.4,
-        -3.155,
-        -16
+        -2.83,
+        -16.0
       ],
       "inside": true
     },
@@ -99,8 +99,8 @@
       "type": "point",
       "p": [
         -92.4,
-        3.095,
-        -16
+        2.77,
+        -16.0
       ],
       "inside": false
     },
@@ -109,8 +109,8 @@
       "type": "point",
       "p": [
         -92.4,
-        3.155,
-        -16
+        2.83,
+        -16.0
       ],
       "inside": true
     },
@@ -135,21 +135,21 @@
       "inside": true
     },
     {
-      "id": "GLASS inside corner NOTCH open just below the ceiling (45deg, below z=0)",
+      "id": "GLASS inside corner NOTCH open just below the ceiling",
       "type": "point",
       "p": [
         92.4,
-        3.525,
+        3.2,
         -0.15
       ],
       "inside": false
     },
     {
-      "id": "GLASS ceiling ANCHORED over the inside notch (solid just above z=0): the bridge the slicer needs",
+      "id": "GLASS ceiling ANCHORED over the inside notch (the bridge anchor)",
       "type": "point",
       "p": [
         92.4,
-        3.525,
+        3.2,
         0.15
       ],
       "inside": true
@@ -159,7 +159,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.525,
+        -3.2,
         -0.15
       ],
       "inside": false
@@ -169,7 +169,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.525,
+        -3.2,
         0.15
       ],
       "inside": true
@@ -185,11 +185,11 @@
       "inside": false
     },
     {
-      "id": "CLIP segment fully over its strap: inside leg backed at its inner end (x=X/2-seg+0.3, z=-19)",
+      "id": "CLIP segment fully over its strap: inside leg backed at its inner end",
       "type": "point",
       "p": [
         80.2,
-        4.975,
+        4.65,
         -19
       ],
       "inside": true
@@ -199,7 +199,7 @@
       "type": "point",
       "p": [
         90,
-        3.3,
+        2.975,
         -50
       ],
       "inside": false
@@ -209,7 +209,7 @@
       "type": "point",
       "p": [
         90,
-        3.45,
+        3.125,
         -50
       ],
       "inside": true
@@ -219,7 +219,7 @@
       "type": "point",
       "p": [
         0,
-        3.25,
+        2.925,
         -96.4
       ],
       "inside": true
@@ -229,7 +229,7 @@
       "type": "point",
       "p": [
         0,
-        3.1,
+        2.775,
         -96.4
       ],
       "inside": false
@@ -239,7 +239,7 @@
       "type": "point",
       "p": [
         101.625,
-        48.725,
+        48.4,
         -98.4
       ],
       "inside": false
@@ -249,7 +249,7 @@
       "type": "point",
       "p": [
         101.775,
-        48.725,
+        48.4,
         -98.4
       ],
       "inside": true
@@ -259,7 +259,7 @@
       "type": "point",
       "p": [
         -101.625,
-        48.725,
+        48.4,
         -98.4
       ],
       "inside": false
@@ -269,27 +269,27 @@
       "type": "point",
       "p": [
         -101.775,
-        48.725,
+        48.4,
         -98.4
       ],
       "inside": true
     },
     {
-      "id": "STANDOFF PIN (lower): back wall solid at y=21.500, so the speaker cannot sit closer to the glass than 19.40 mm of air (fails at standoff 0)",
+      "id": "STANDOFF PIN (lower): back wall solid at y=21.175 (19.40 mm radiator air; fails at standoff 0)",
       "type": "point",
       "p": [
         95.0,
-        21.5,
+        21.175,
         -80
       ],
       "inside": true
     },
     {
-      "id": "STANDOFF PIN (upper): cavity open at y=21.650, so the standoff is not larger than designed (fails at standoff 20)",
+      "id": "STANDOFF PIN (upper): cavity open at y=21.325 (standoff not larger than designed)",
       "type": "point",
       "p": [
         95.0,
-        21.65,
+        21.325,
         -80
       ],
       "inside": false
@@ -299,7 +299,7 @@
       "type": "point",
       "p": [
         95.0,
-        75.8,
+        75.475,
         -80
       ],
       "inside": false
@@ -309,7 +309,7 @@
       "type": "point",
       "p": [
         95.0,
-        75.95,
+        75.625,
         -80
       ],
       "inside": true
@@ -319,7 +319,7 @@
       "type": "point",
       "p": [
         95.0,
-        48.725,
+        48.4,
         -101.325
       ],
       "inside": false
@@ -329,7 +329,7 @@
       "type": "point",
       "p": [
         95.0,
-        30.0,
+        29.65,
         -101.475
       ],
       "inside": true
@@ -339,7 +339,7 @@
       "type": "point",
       "p": [
         95.0,
-        77.475,
+        77.15,
         -61.5
       ],
       "inside": true
@@ -349,7 +349,7 @@
       "type": "point",
       "p": [
         95.0,
-        77.475,
+        77.15,
         -61.3
       ],
       "inside": false
@@ -359,7 +359,7 @@
       "type": "point",
       "p": [
         95.0,
-        48.725,
+        48.4,
         -50
       ],
       "inside": false
@@ -369,7 +369,7 @@
       "type": "point",
       "p": [
         0,
-        77.475,
+        77.15,
         -80
       ],
       "inside": false
@@ -379,7 +379,7 @@
       "type": "point",
       "p": [
         103.3,
-        48.725,
+        48.4,
         -80
       ],
       "inside": false
@@ -389,7 +389,7 @@
       "type": "point",
       "p": [
         90.7,
-        48.725,
+        48.4,
         -102.9
       ],
       "inside": false
@@ -399,7 +399,7 @@
       "type": "point",
       "p": [
         -75.5,
-        4.975,
+        4.65,
         -85.7
       ],
       "inside": false
@@ -409,7 +409,7 @@
       "type": "point",
       "p": [
         -75.5,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": false
@@ -419,7 +419,7 @@
       "type": "point",
       "p": [
         -75.5,
-        4.975,
+        4.65,
         -24.7
       ],
       "inside": false
@@ -429,7 +429,7 @@
       "type": "point",
       "p": [
         0.0,
-        4.975,
+        4.65,
         -85.7
       ],
       "inside": false
@@ -439,7 +439,7 @@
       "type": "point",
       "p": [
         0.0,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": false
@@ -449,7 +449,7 @@
       "type": "point",
       "p": [
         0.0,
-        4.975,
+        4.65,
         -24.7
       ],
       "inside": false
@@ -459,7 +459,7 @@
       "type": "point",
       "p": [
         75.5,
-        4.975,
+        4.65,
         -85.7
       ],
       "inside": false
@@ -469,7 +469,7 @@
       "type": "point",
       "p": [
         75.5,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": false
@@ -479,7 +479,7 @@
       "type": "point",
       "p": [
         75.5,
-        4.975,
+        4.65,
         -24.7
       ],
       "inside": false
@@ -489,7 +489,7 @@
       "type": "point",
       "p": [
         79.3,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": false
@@ -499,7 +499,7 @@
       "type": "point",
       "p": [
         79.7,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": true
@@ -509,7 +509,7 @@
       "type": "point",
       "p": [
         -79.3,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": false
@@ -519,7 +519,7 @@
       "type": "point",
       "p": [
         -79.7,
-        4.975,
+        4.65,
         -55.2
       ],
       "inside": true
@@ -529,7 +529,7 @@
       "type": "point",
       "p": [
         0,
-        4.975,
+        4.65,
         -89.6
       ],
       "inside": false
@@ -539,57 +539,57 @@
       "type": "point",
       "p": [
         0,
-        4.975,
+        4.65,
         -3
       ],
       "inside": false
     },
     {
-      "id": "RADIATOR AIR PATH: backplate OPEN at the glass face behind the radiator (x=0)",
+      "id": "RADIATOR AIR PATH: backplate OPEN at the glass face behind the radiator",
       "type": "point",
       "p": [
         0,
-        3.675,
+        3.35,
         -55.2
       ],
       "inside": false
     },
     {
-      "id": "CROSSBAR depth (Y): solid at y=15.18 (z=bottom+4)",
+      "id": "CROSSBAR depth (Y): solid at y=14.85",
       "type": "point",
       "p": [
         0,
-        15.175,
+        14.85,
         -100.4
       ],
       "inside": true
     },
     {
-      "id": "CROSSBAR depth (Y): air at y=15.57 (z=bottom+4)",
+      "id": "CROSSBAR depth (Y): air at y=15.25",
       "type": "point",
       "p": [
         0,
-        15.575,
+        15.25,
         -100.4
       ],
       "inside": false
     },
     {
-      "id": "CROSSBAR height (Z): solid at z=-90.10 (y=8.575, beyond the plate)",
+      "id": "CROSSBAR height (Z): solid at z=-90.10 (beyond the plate)",
       "type": "point",
       "p": [
         0,
-        8.575,
+        8.25,
         -90.1
       ],
       "inside": true
     },
     {
-      "id": "CROSSBAR height (Z): air at z=-89.70 (y=8.575, beyond the plate)",
+      "id": "CROSSBAR height (Z): air at z=-89.70 (beyond the plate)",
       "type": "point",
       "p": [
         0,
-        8.575,
+        8.25,
         -89.7
       ],
       "inside": false
@@ -599,7 +599,7 @@
       "type": "point",
       "p": [
         0,
-        14.375,
+        14.05,
         -90.9
       ],
       "inside": false
@@ -609,17 +609,17 @@
       "type": "point",
       "p": [
         0,
-        14.375,
+        14.05,
         -96.9
       ],
       "inside": true
     },
     {
-      "id": "CROSSBAR clear of the radiator: gap between its top and the window bottom",
+      "id": "CROSSBAR clear of the radiator window",
       "type": "point",
       "p": [
         0,
-        8.575,
+        8.25,
         -89.8
       ],
       "inside": false

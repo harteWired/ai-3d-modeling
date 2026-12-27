@@ -1,6 +1,6 @@
 {
   "design": "bose-glass-coupon",
-  "provenance": "Fit-critical glass-channel geometry for the 0.40 coupon, derived from the WM#5978 brief's PARAMETERS: glass_thickness 6.35 (1/4in default), fit_clearance 0.40 -> channel gap 6.75 (half 3.375); grip_rib 0.25 -> rib gap 6.25 (half 3.125); leg 3.2; bridge 3.0; legs 20 deep; rib centre 4 mm above the tip; lead-in 1.2; corner relief r0.6; coupon 15 mm long. Points bracket each FIT face (gap + rib) at +/-0.03 mm, tighter than the 0.05 mm/face step between coupon variants, so the 0.30 and 0.50 coupons must FAIL this file (RED-proven). NOT derived from any model output. Corner relief changed pre-approval to 45deg notches below the ceiling (see the mount test file for why).",
+  "provenance": "DERIVED by python/derive_bose_tests.py: the 0.40 coupon at glass_thickness 5.7 (Matt's MEASURED pane): gap 6.10 (half 3.0500000000000003), rib gap 5.60; fit faces +/-0.03, tighter than the 0.05 mm/face step between coupon variants, so the 0.30 and 0.50 coupons must FAIL this file.",
   "checks": [
     {
       "id": "watertight",
@@ -14,10 +14,10 @@
       "tol": 0.05
     },
     {
-      "id": "bbox.y outer width = 6.75 + 2*3.2",
+      "id": "bbox.y outer width = 6.10 + 2x3.2",
       "type": "bbox",
       "axis": "y",
-      "expect": 13.15,
+      "expect": 12.5,
       "tol": 0.05
     },
     {
@@ -28,87 +28,87 @@
       "tol": 0.05
     },
     {
-      "id": "GAP outside face: air at y=-3.345 (z=-10)",
+      "id": "GLASS gap outside face: air",
       "type": "point",
       "p": [
         0,
-        -3.345,
+        -3.02,
         -10
       ],
       "inside": false
     },
     {
-      "id": "GAP outside face: leg at y=-3.405 (z=-10)",
+      "id": "GLASS gap outside face: leg",
       "type": "point",
       "p": [
         0,
-        -3.405,
+        -3.08,
         -10
       ],
       "inside": true
     },
     {
-      "id": "GAP inside face: air at y=+3.345 (z=-10)",
+      "id": "GLASS gap inside face: air",
       "type": "point",
       "p": [
         0,
-        3.345,
+        3.02,
         -10
       ],
       "inside": false
     },
     {
-      "id": "GAP inside face: leg at y=+3.405 (z=-10)",
+      "id": "GLASS gap inside face: leg",
       "type": "point",
       "p": [
         0,
-        3.405,
+        3.08,
         -10
       ],
       "inside": true
     },
     {
-      "id": "RIB outside: air at y=-3.095 (z=-16)",
+      "id": "GLASS rib outside: air",
       "type": "point",
       "p": [
         0,
-        -3.095,
-        -16
+        -2.77,
+        -16.0
       ],
       "inside": false
     },
     {
-      "id": "RIB outside: rib at y=-3.155 (z=-16)",
+      "id": "GLASS rib outside: rib",
       "type": "point",
       "p": [
         0,
-        -3.155,
-        -16
+        -2.83,
+        -16.0
       ],
       "inside": true
     },
     {
-      "id": "RIB inside: air at y=+3.095 (z=-16)",
+      "id": "GLASS rib inside: air",
       "type": "point",
       "p": [
         0,
-        3.095,
-        -16
+        2.77,
+        -16.0
       ],
       "inside": false
     },
     {
-      "id": "RIB inside: rib at y=+3.155 (z=-16)",
+      "id": "GLASS rib inside: rib",
       "type": "point",
       "p": [
         0,
-        3.155,
-        -16
+        2.83,
+        -16.0
       ],
       "inside": true
     },
     {
-      "id": "CEILING: channel open at z=-0.1",
+      "id": "GLASS channel ceiling: open z=-0.1",
       "type": "point",
       "p": [
         0,
@@ -118,7 +118,7 @@
       "inside": false
     },
     {
-      "id": "CEILING: bridge solid at z=+0.1",
+      "id": "GLASS bridge solid z=+0.1",
       "type": "point",
       "p": [
         0,
@@ -128,71 +128,71 @@
       "inside": true
     },
     {
-      "id": "CORNER NOTCH outside: open just below the ceiling",
+      "id": "GLASS inside corner NOTCH open just below the ceiling",
       "type": "point",
       "p": [
         0,
-        -3.525,
+        3.2,
         -0.15
       ],
       "inside": false
     },
     {
-      "id": "CORNER NOTCH outside: ceiling anchored above it",
+      "id": "GLASS ceiling ANCHORED over the inside notch (the bridge anchor)",
       "type": "point",
       "p": [
         0,
-        -3.525,
+        3.2,
         0.15
       ],
       "inside": true
     },
     {
-      "id": "CORNER NOTCH inside: open just below the ceiling",
+      "id": "GLASS outside corner NOTCH open just below the ceiling",
       "type": "point",
       "p": [
         0,
-        3.525,
+        -3.2,
         -0.15
       ],
       "inside": false
     },
     {
-      "id": "CORNER NOTCH inside: ceiling anchored above it",
+      "id": "GLASS ceiling ANCHORED over the outside notch",
       "type": "point",
       "p": [
         0,
-        3.525,
+        -3.2,
         0.15
       ],
       "inside": true
     },
     {
-      "id": "LEAD-IN outside: air at (-3.9, -19.6)",
+      "id": "LEAD-IN outside: air",
       "type": "point",
       "p": [
         0,
-        -3.9,
+        -3.65,
         -19.6
       ],
       "inside": false
     },
     {
-      "id": "LEAD-IN inside: air at (+3.9, -19.6)",
+      "id": "LEAD-IN inside: air",
       "type": "point",
       "p": [
         0,
-        3.9,
+        3.65,
         -19.6
       ],
       "inside": false
     },
     {
-      "id": "leg solid above the lead-in (-4.5, -15)",
+      "id": "leg solid above the lead-in",
       "type": "point",
       "p": [
         0,
-        -4.5,
+        -4.95,
         -15
       ],
       "inside": true

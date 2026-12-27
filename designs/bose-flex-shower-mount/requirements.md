@@ -9,7 +9,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 
 | Item | Value | Source |
 |---|---|---|
-| Glass thickness | **6.35 mm (1/4") — PARAMETRIC** `glass_thickness` | Matt (default; he measures the real pane) |
+| Glass thickness | **5.7 mm, MEASURED by Matt** (WM#5997, consistent at several spots) — PARAMETRIC `glass_thickness` | was the 6.35 (1/4") placeholder |
 | Speaker | **SoundLink Flex (2nd Gen)** (Matt's, confirmed): **201.4 W × 90.4 H × 52.3 D mm**, ~0.6 kg | Bose's own spec, 7.93 × 3.56 × 2.06 in, converted exactly (NOT rounded down, which would eat the fit). The original 2021 Flex is ~200 × 91 × 53. All PARAMETRIC: Matt measures his unit |
 | Printer | Bambu X1C, 0.4 nozzle | repo default |
 
@@ -17,7 +17,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `glass_thickness` | 6.35 | the pane |
+| `glass_thickness` | **5.7** (measured) | the pane |
 | `fit_clearance` | 0.40 | total FREE gap over the glass (channel = glass + clearance) |
 | `grip_rib` | 0.25 | each rounded rib's protrusion into the gap. Rib gap = glass + clearance − 2·rib = **6.25 → 0.10 mm interference**, taken up by the legs flexing |
 | `rib_radius` | 1.2 | rounded LINE contact, never a corner on the glass |
