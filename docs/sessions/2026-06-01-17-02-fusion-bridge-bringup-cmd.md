@@ -7,7 +7,7 @@ type: session-log
 # 2026-06-01 — Fusion bridge bring-up .cmd + subnet-mask overflow fix
 
 ## Quick Reference
-**Keywords:** battery-capsule-holder, Fusion 360 MCP, fusion bridge, port 9876, host.docker.internal, fusion-mcp-wrapper.sh, fusion-mcp-bridge.ps1, fusion-bridge-up.cmd, netsh portproxy, Windows Firewall, WSL2 172.29.176.0/20, Get-NetworkAddress op_BitwiseAnd overflow, PowerShell 5.1 uint32 shift, BitConverter uint64 mask, self-elevating cmd UAC, MCP loader no mid-session retry, modeler-fusion subagent-MCP gap, OpenSCAD vs Fusion compare, PR #1 merged, PR #2 pending, commit 52fb428
+**Keywords:** battery-capsule-holder, Fusion 360 MCP, fusion bridge, port 9876, host.docker.internal, fusion-mcp-wrapper.sh, fusion-mcp-bridge.ps1, fusion-bridge-up.cmd, netsh portproxy, Windows Firewall, WSL2 <docker-subnet-ip>, Get-NetworkAddress op_BitwiseAnd overflow, PowerShell 5.1 uint32 shift, BitConverter uint64 mask, self-elevating cmd UAC, MCP loader no mid-session retry, modeler-fusion subagent-MCP gap, OpenSCAD vs Fusion compare, PR #1 merged, PR #2 pending, commit 52fb428
 
 **Project:** 3d-printing
 
@@ -36,7 +36,7 @@ type: session-log
 - The bridge can "work" (port LISTENING, green) even while throwing the adapter-discovery error, because it falls back to 172.16.0.0/12 — the error is non-fatal but silently broadens firewall scope.
 
 ## Solutions & Fixes
-- **Get-NetworkAddress overflow (fusion-mcp-bridge.ps1):** PS 5.1 overflowed `[uint32]::MaxValue -shl (32-$prefix)`, raising `op_BitwiseAnd` on System.Object[] and emptying adapter discovery. Rewrote to do mask math in guarded uint64 with BitConverter (reverse bytes → ToUInt32 → mask via `0xFFFFFFFFL -shl (32-prefix) -band 0xFFFFFFFFL` → cast back). Verified logic on 172.29.176.1/20 → 172.29.176.0/20.
+- **Get-NetworkAddress overflow (fusion-mcp-bridge.ps1):** PS 5.1 overflowed `[uint32]::MaxValue -shl (32-$prefix)`, raising `op_BitwiseAnd` on System.Object[] and emptying adapter discovery. Rewrote to do mask math in guarded uint64 with BitConverter (reverse bytes → ToUInt32 → mask via `0xFFFFFFFFL -shl (32-prefix) -band 0xFFFFFFFFL` → cast back). Verified logic on <docker-subnet-ip> → <docker-subnet-ip>.
 - **Bridge bring-up friction:** new `scripts/fusion-bridge-up.cmd` self-elevates and reports listen status in one step.
 
 ## Files Modified
