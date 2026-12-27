@@ -1,6 +1,6 @@
 {
   "design": "bose-flex-shower-mount",
-  "provenance": "WM#5978 PARAMETERS, NOT model output; values computed by standalone arithmetic (not importing the model). GLASS: glass_thickness 6.35 + fit_clearance 0.4 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20.0; clip segments 30.0 mm at the ends (centres x = +/-89.90). SPEAKER: SoundLink Flex 2nd Gen per Bose spec 7.93 x 3.56 x 2.06 in = 201.4 x 90.4 x 52.3 mm, + speaker_fit 1.0 -> cavity 203.4 x 54.3 x 92.4. REAR PASSIVE RADIATOR (the back grille: the Flex is 1 driver + 2 opposing passive radiators; the smaller is on the back): footprint 140.0 x 60.0 centred on the back face (speaker centre z = -55.20), +5.0 margin -> backplate window x +/-75.0, from z = -90.20 OPEN TO THE TOP; backplate_standoff 15.0 -> cradle back wall at y = 21.575, speaker back at y = 22.575, i.e. 19.40 mm of air to the glass face (was 4.40). Floor z = -101.40; bottom z = -104.40; cradle top z = -61.40; overall x = 209.80. Bumper reaches the glass face (y = 3.175) at z = -96.40. Fit faces +/-0.03 (glass), +/-0.075 (speaker). History (all pre-approval): slot checks added after a render showed missing slots; speaker defaults moved to the 2nd Gen; slots replaced by the rear-radiator window + standoff. Two 'STANDOFF air' checks were REMOVED pre-approval as VACUOUS: they passed on all 7 variants (new, pre-radiator, 5 mutants incl. standoff=0) because the tested part has no speaker in it, so 'air there' holds at any standoff. The standoff is pinned by the cradle back-wall bracket (STANDOFF PIN) and bbox.y, which DO fail when standoff=0.",
+  "provenance": "WM#5978 PARAMETERS, NOT model output; values computed by standalone arithmetic (not importing the model). GLASS: glass_thickness 6.35 + fit_clearance 0.4 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20.0; clip segments 25.0 mm at the ends (centres x = +/-92.40), each FULLY over its backplate strap. SPEAKER: SoundLink Flex 2nd Gen per Bose spec 7.93 x 3.56 x 2.06 in = 201.4 x 90.4 x 52.3 mm, + speaker_fit 1.0 -> cavity 203.4 x 54.3 x 92.4. REAR PASSIVE RADIATOR: size NOT published, so the default errs LARGE: footprint 155.0 x 65.0 centred on the back face (z = -55.20), +2.0 margin -> window x +/-79.5, from z = -89.70 OPEN TO THE TOP; backplate_standoff 15.0 -> speaker back at y = 22.575, 19.40 mm of air to the glass. CROSSBAR 12.0 (Y) x 14.5 (Z) with a 6.0 mm 45 deg top-front chamfer, top z = -89.90 <= window bottom. Floor z = -101.40; bottom z = -104.40; cradle top z = -61.40; overall x = 209.80. Bumper on the crossbar reaches the glass face (y = 3.175) at z = -96.40. Fit faces +/-0.03 (glass), +/-0.075 (speaker). History (all pre-approval): slot checks added after a render showed missing slots; 2nd-Gen defaults; slots replaced by the rear-radiator window + standoff; two vacuous 'STANDOFF air' checks removed; crossbar deepened + window enlarged (Matt feedback), clip segments 30 -> 25 so they do not overhang the wider window. Crossbar height/clearance points sit at y=8.575 (beyond the plate): the first draft put them at plate face+1, INSIDE the 3.2 mm backplate, where 'air above the crossbar' can never hold (the plate continues up to the window).",
   "checks": [
     {
       "id": "watertight",
@@ -38,7 +38,7 @@
       "id": "GLASS gap outside face: air",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         -3.345,
         -10
       ],
@@ -48,7 +48,7 @@
       "id": "GLASS gap outside face: leg",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         -3.405,
         -10
       ],
@@ -58,7 +58,7 @@
       "id": "GLASS gap inside face: air",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         3.345,
         -10
       ],
@@ -68,7 +68,7 @@
       "id": "GLASS gap inside face: leg",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         3.405,
         -10
       ],
@@ -78,7 +78,7 @@
       "id": "GLASS rib outside: air",
       "type": "point",
       "p": [
-        -89.9,
+        -92.4,
         -3.095,
         -16
       ],
@@ -88,7 +88,7 @@
       "id": "GLASS rib outside: rib",
       "type": "point",
       "p": [
-        -89.9,
+        -92.4,
         -3.155,
         -16
       ],
@@ -98,7 +98,7 @@
       "id": "GLASS rib inside: air",
       "type": "point",
       "p": [
-        -89.9,
+        -92.4,
         3.095,
         -16
       ],
@@ -108,7 +108,7 @@
       "id": "GLASS rib inside: rib",
       "type": "point",
       "p": [
-        -89.9,
+        -92.4,
         3.155,
         -16
       ],
@@ -118,7 +118,7 @@
       "id": "GLASS channel ceiling: open z=-0.1",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         0,
         -0.1
       ],
@@ -128,7 +128,7 @@
       "id": "GLASS bridge solid z=+0.1",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         0,
         0.1
       ],
@@ -138,7 +138,7 @@
       "id": "GLASS inside corner relief survives the union",
       "type": "point",
       "p": [
-        89.9,
+        92.4,
         3.375,
         0.3
       ],
@@ -153,6 +153,16 @@
         -5
       ],
       "inside": false
+    },
+    {
+      "id": "CLIP segment fully over its strap: inside leg backed at its inner end (x=X/2-seg+0.3, z=-19)",
+      "type": "point",
+      "p": [
+        80.2,
+        4.975,
+        -19
+      ],
+      "inside": true
     },
     {
       "id": "backplate strap glass face: air (x=90, z=-50)",
@@ -235,7 +245,7 @@
       "inside": true
     },
     {
-      "id": "STANDOFF PIN (lower): back wall solid at y=21.5, so the speaker cannot sit closer to the glass than 19.40 mm of air (fails at standoff 0)",
+      "id": "STANDOFF PIN (lower): back wall solid at y=21.500, so the speaker cannot sit closer to the glass than 19.40 mm of air (fails at standoff 0)",
       "type": "point",
       "p": [
         95.0,
@@ -245,7 +255,7 @@
       "inside": true
     },
     {
-      "id": "STANDOFF PIN (upper): cavity open at y=21.65, so the standoff is not larger than designed (fails at standoff 20)",
+      "id": "STANDOFF PIN (upper): cavity open at y=21.650, so the standoff is not larger than designed (fails at standoff 20)",
       "type": "point",
       "p": [
         95.0,
@@ -355,47 +365,47 @@
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-68, z=-83.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-75.5, z=-85.7)",
       "type": "point",
       "p": [
-        -68.0,
+        -75.5,
         4.975,
-        -83.2
+        -85.7
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-68, z=-55.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-75.5, z=-55.2)",
       "type": "point",
       "p": [
-        -68.0,
+        -75.5,
         4.975,
         -55.2
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-68, z=-27.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-75.5, z=-24.7)",
       "type": "point",
       "p": [
-        -68.0,
+        -75.5,
         4.975,
-        -27.2
+        -24.7
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0, z=-83.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0.0, z=-85.7)",
       "type": "point",
       "p": [
         0.0,
         4.975,
-        -83.2
+        -85.7
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0, z=-55.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0.0, z=-55.2)",
       "type": "point",
       "p": [
         0.0,
@@ -405,42 +415,42 @@
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0, z=-27.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0.0, z=-24.7)",
       "type": "point",
       "p": [
         0.0,
         4.975,
-        -27.2
+        -24.7
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+68, z=-83.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+75.5, z=-85.7)",
       "type": "point",
       "p": [
-        68.0,
+        75.5,
         4.975,
-        -83.2
+        -85.7
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+68, z=-55.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+75.5, z=-55.2)",
       "type": "point",
       "p": [
-        68.0,
+        75.5,
         4.975,
         -55.2
       ],
       "inside": false
     },
     {
-      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+68, z=-27.2)",
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+75.5, z=-24.7)",
       "type": "point",
       "p": [
-        68.0,
+        75.5,
         4.975,
-        -27.2
+        -24.7
       ],
       "inside": false
     },
@@ -448,7 +458,7 @@
       "id": "radiator window edge: open just inside (+X)",
       "type": "point",
       "p": [
-        74.8,
+        79.3,
         4.975,
         -55.2
       ],
@@ -458,7 +468,7 @@
       "id": "radiator window edge: strap just outside (+X)",
       "type": "point",
       "p": [
-        75.2,
+        79.7,
         4.975,
         -55.2
       ],
@@ -468,7 +478,7 @@
       "id": "radiator window edge: open just inside (-X)",
       "type": "point",
       "p": [
-        -74.8,
+        -79.3,
         4.975,
         -55.2
       ],
@@ -478,7 +488,7 @@
       "id": "radiator window edge: strap just outside (-X)",
       "type": "point",
       "p": [
-        -75.2,
+        -79.7,
         4.975,
         -55.2
       ],
@@ -490,19 +500,9 @@
       "p": [
         0,
         4.975,
-        -90.0
+        -89.6
       ],
       "inside": false
-    },
-    {
-      "id": "radiator window bottom: beam just below",
-      "type": "point",
-      "p": [
-        0,
-        4.975,
-        -90.4
-      ],
-      "inside": true
     },
     {
       "id": "window OPEN TO THE TOP (no bridged top bar)",
@@ -521,6 +521,76 @@
         0,
         3.675,
         -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR depth (Y): solid at y=15.18 (z=bottom+4)",
+      "type": "point",
+      "p": [
+        0,
+        15.175,
+        -100.4
+      ],
+      "inside": true
+    },
+    {
+      "id": "CROSSBAR depth (Y): air at y=15.57 (z=bottom+4)",
+      "type": "point",
+      "p": [
+        0,
+        15.575,
+        -100.4
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR height (Z): solid at z=-90.10 (y=8.575, beyond the plate)",
+      "type": "point",
+      "p": [
+        0,
+        8.575,
+        -90.1
+      ],
+      "inside": true
+    },
+    {
+      "id": "CROSSBAR height (Z): air at z=-89.70 (y=8.575, beyond the plate)",
+      "type": "point",
+      "p": [
+        0,
+        8.575,
+        -89.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR top-front 45deg chamfer present (sheds water)",
+      "type": "point",
+      "p": [
+        0,
+        14.375,
+        -90.9
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR below the chamfer is solid",
+      "type": "point",
+      "p": [
+        0,
+        14.375,
+        -96.9
+      ],
+      "inside": true
+    },
+    {
+      "id": "CROSSBAR clear of the radiator: gap between its top and the window bottom",
+      "type": "point",
+      "p": [
+        0,
+        8.575,
+        -89.8
       ],
       "inside": false
     },

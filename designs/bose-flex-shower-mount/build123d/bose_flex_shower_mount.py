@@ -57,19 +57,25 @@ class MountParams:
     drain_width: float = 6.0             # floor drain slot (Y)
     # --- placement ---
     speaker_top_drop: float = 10.0       # speaker top this far below the glass top edge
-    clip_segment_width: float = 30.0     # each of the two glass-clip segments (X)
+    clip_segment_width: float = 25.0     # each of the two glass-clip segments (X); must sit fully over its strap
     backplate_thickness: float = 3.2
     bumper_from_bottom: float = 8.0      # bumper rib centre above the backplate bottom
     # --- REAR PASSIVE RADIATOR (the Flex's back grille: 1 driver + 2 opposing passive radiators,
     #     the smaller one on the BACK). It must move air, so the backplate is OPEN over it and the
     #     speaker stands off the glass. Footprint relative to the centre of the speaker's back face;
     #     defaults are a generous central opening (Matt to measure the grille extent). ---
-    rear_radiator_width: float = 140.0   # X
-    rear_radiator_height: float = 60.0   # Z
+    rear_radiator_width: float = 155.0   # X — size is NOT published (Bose; no teardown gives mm): err LARGE
+    rear_radiator_height: float = 65.0   # Z   (the grille covers most of the ~201 x 90 back face)
     rear_radiator_offset_x: float = 0.0
     rear_radiator_offset_z: float = 0.0
-    radiator_margin: float = 5.0         # extra opening around the footprint
+    radiator_margin: float = 2.0         # extra opening around the footprint
     backplate_standoff: float = 15.0     # speaker back sits this far off the backplate (cradle back walls)
+    # --- CROSSBAR (bottom beam of the U): ties the cradles, carries the bumper. Its load is the bumper
+    #     reaction, HORIZONTAL (-Y), so DEPTH IN Y is what stiffens it: 12 x 14.5 is ~58x stiffer than
+    #     the old 3.2 x 13.2 plate strip (mid-span deflection under 3 N: ~3.5 mm -> ~0.06 mm). ---
+    crossbar_height: float = 14.5        # Z, from the part bottom (must stay below the radiator window)
+    crossbar_depth: float = 12.0         # Y, from the plate's glass face toward the speaker (< plate + standoff)
+    crossbar_chamfer: float = 6.0        # 45 deg top-front chamfer: sheds water, no flat soap shelf
 
     # derived
     @property
@@ -114,6 +120,19 @@ def peaked(width: float, height: float):
                    (-width / 2, height - width / 2), align=None)
 
 
+def cut(a, b, min_removed: float, what: str):
+    """a - b, REQUIRING that it removed at least `min_removed` mm^3. A boolean cut whose tool misses
+    the part returns the part unchanged with NO error. That happened twice in this design: a 2D
+    Pos(x,0,z) put the backplate slots out of plane, and a clockwise-wound wedge extruded -X, away
+    from the part. Both passed every check until a render or a probe noticed. This makes a no-op
+    cut fail the build."""
+    out = a - b
+    removed = a.volume - out.volume
+    require(removed >= min_removed,
+            f"cut '{what}' removed {removed:.1f} mm^3 (< {min_removed:.1f} expected): the tool missed the part")
+    return out
+
+
 def check(p: MountParams) -> None:
     require(p.wall >= MIN_WALL and p.backplate_thickness >= MIN_WALL, "walls < MIN_WALL")
     require(p.floor >= MIN_FLOOR_CEIL, "floor < MIN_FLOOR_CEIL")
@@ -127,9 +146,17 @@ def check(p: MountParams) -> None:
     require(abs(p.rear_radiator_offset_x) + p.window_half_w <= p.cav_w / 2 - p.cradle_length,
             "radiator window would cut under the cradles: shorten cradle_length or the window")
     require(p.backplate_standoff >= 0, "negative standoff")
-    require(p.window_bottom_z - (p.z_min + p.bumper_from_bottom) >= p.clip.rib_radius + 2,
-            "radiator window cuts into the bottom beam that carries the bumper")
-    require(p.window_bottom_z - p.z_min >= 8, "bottom beam under the radiator window too shallow (< 8 mm)")
+    require(p.overall_x / 2 - p.clip_segment_width >= abs(p.rear_radiator_offset_x) + p.window_half_w,
+            "a clip segment overhangs the radiator window: its inside leg would hang unsupported "
+            "(measured: a 30 mm segment over a +/-79.5 window left ~4.6 mm of leg in the air)")
+    require(p.z_min + p.crossbar_height <= p.window_bottom_z,
+            f"crossbar top {p.z_min + p.crossbar_height:.2f} would intrude the radiator window (bottom {p.window_bottom_z:.2f})")
+    require(p.crossbar_height >= 8, "crossbar shallower than 8 mm")
+    require(p.bumper_from_bottom + p.clip.rib_radius + 1 <= p.crossbar_height, "bumper rib not on the crossbar")
+    require(p.backplate_thickness <= p.crossbar_depth < p.backplate_thickness + p.backplate_standoff,
+            "crossbar must be at least plate-thick and stay behind the speaker (inside the standoff)")
+    require(0 <= p.crossbar_chamfer < min(p.crossbar_depth - p.backplate_thickness + 0.001, p.crossbar_height - 2),
+            "crossbar chamfer larger than the beam")
     require(p.clip_segment_width <= p.cradle_length + p.wall + 20, "clip segment far wider than the cradle below it")
     require(p.speaker_top_drop >= 0, "speaker would sit above the glass top edge")
 
@@ -152,7 +179,19 @@ def build(p: MountParams):
     # It replaces the old backplate drain slots, which all fell inside it.
     wz0 = p.window_bottom_z
     win = Pos(p.rear_radiator_offset_x, p.back_y + t_b / 2, wz0 + 100) * Box(2 * p.window_half_w, t_b + 2, 200)
-    backplate = backplate - win
+    win_expected = 2 * p.window_half_w * t_b * (bp_top - wz0) * 0.95
+    backplate = cut(backplate, win, win_expected, "rear-radiator window")
+    # CROSSBAR: deep in Y (behind the speaker, below the radiator), top-front edge chamfered 45 deg
+    cb = Pos(0, p.back_y + p.crossbar_depth / 2, p.z_min + p.crossbar_height / 2) * Box(
+        p.overall_x, p.crossbar_depth, p.crossbar_height)
+    yf, zt, k = p.back_y + p.crossbar_depth, p.z_min + p.crossbar_height, p.crossbar_chamfer
+    # both=True: orientation-agnostic. (This polygon winds CLOCKWISE in the plane, so a one-sided
+    # extrude went -X, away from the part, and the chamfer silently did not exist.)
+    wedge = extrude(Plane.YZ * Polygon((yf - k, zt + 0.01), (yf + 0.01, zt + 0.01), (yf + 0.01, zt - k), align=None),
+                    p.overall_x / 2 + 1, both=True)
+    if k > 0:   # zero chamfer means NO cut (not a refused cut)
+        cb = cut(cb, wedge, 0.5 * k * k * p.overall_x * 0.95, "crossbar chamfer")
+    backplate = backplate + cb
     # bumper rib (rounded, glass side, full width): defined soft contact that takes the moment
     bz = p.z_min + p.bumper_from_bottom
     # Its surface stands fit_clearance/2 proud of the plate's glass face, i.e. nominally just
@@ -195,7 +234,9 @@ def build(p: MountParams):
         x = sx * (p.cav_w / 2 - p.cradle_length / 2)
         d = Pos(x, cav_yc, p.z_min + p.floor / 2) * Box(p.cradle_length - 6, p.drain_width, p.floor + 2)
         drains = d if drains is None else drains + d
-    cradles = cradles - cavity - ew - drains
+    cradles = cut(cradles, cavity, 1000.0, "speaker cavity")
+    cradles = cut(cradles, ew, 2 * 0.5 * p.wall * (p.cav_d - 2 * p.end_rim) * (p.cradle_height - 2 * p.end_rim), "end windows")
+    cradles = cut(cradles, drains, 2 * 0.9 * (p.cradle_length - 6) * p.drain_width * p.floor, "floor drains")
 
     # ---- glass clip segments above each cradle ----
     clip_p = replace(c, leg_depth_inside=c.leg_depth_outside)

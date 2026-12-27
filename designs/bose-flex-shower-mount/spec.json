@@ -40,14 +40,17 @@
     "cradle_height": 40,
     "end_rim": 6,
     "speaker_top_drop": 10,
-    "clip_segment_width": 30,
+    "clip_segment_width": 25,
     "bumper_from_bottom": 8,
-    "rear_radiator_width": 140,
-    "rear_radiator_height": 60,
+    "rear_radiator_width": 155,
+    "rear_radiator_height": 65,
     "rear_radiator_offset_x": 0,
     "rear_radiator_offset_z": 0,
-    "radiator_margin": 5,
-    "backplate_standoff": 15
+    "radiator_margin": 2,
+    "backplate_standoff": 15,
+    "crossbar_depth": 12.0,
+    "crossbar_height": 14.5,
+    "crossbar_chamfer": 6.0
   },
   "testPrints": [
     "test-prints/glass-fit-coupon.md"

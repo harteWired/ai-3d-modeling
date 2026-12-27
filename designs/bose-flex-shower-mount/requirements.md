@@ -38,10 +38,12 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 | `cradle_height` | 40 | how far the cradle rises up the speaker (must be < its height, to lift out) |
 | `end_rim` | 6 | rim around the end window (the utility loop passes through; drains) |
 | `speaker_top_drop` | 10 | speaker top below the glass top edge |
-| `clip_segment_width` | 30 | the two glass-clip segments (two short ones tolerate real-glass straightness) |
-| `rear_radiator_width` / `_height` | 140 / 60 | rear passive-radiator footprint on the back face; Matt to measure the back grille |
+| `clip_segment_width` | 25 | the two glass-clip segments (two short ones tolerate real-glass straightness). Guarded: each must sit **fully over its strap**, or its inside leg would hang over the window |
+| `rear_radiator_width` / `_height` | **155 / 65** | rear passive-radiator footprint. Its size is **not published** (by Bose or any teardown), so the default errs LARGE: most of the ~201 × 90 back face. Matt to measure the back grille |
 | `rear_radiator_offset_x` / `_z` | 0 / 0 | footprint offset from the back face's centre |
-| `radiator_margin` | 5 | extra opening around the footprint |
+| `radiator_margin` | 2 | extra opening around the footprint (window = ±79.5 mm, the most the cradles allow) |
+| `crossbar_depth` / `_height` | **12 / 14.5** | the U's bottom beam: ties the cradles, carries the bumper. Deep in Y because its load is the bumper reaction (horizontal) |
+| `crossbar_chamfer` | 6 | 45° top-front chamfer: sheds water instead of being a soap shelf |
 | `backplate_standoff` | 15 | speaker back sits this far off the plate, on the cradle back walls: **19.4 mm of air** from the radiator to the glass |
 | `bumper_from_bottom` | 8 | the rounded bumper rib that rests the backplate on the glass |
 
@@ -58,11 +60,16 @@ the corner relief can't eat the leg root.
   and the smaller radiator is behind the BACK grille, which faces the glass in this orientation. A
   radiator moves air to make bass, so a plate pressed against it, or a pane a few mm away, chokes
   the low end. Two measures: (1) the backplate is **open over the radiator footprint and open to the
-  top** (a U: two side straps carrying the cradles plus a bottom beam carrying the bumper). That
+  top** (a U: two side straps carrying the cradles plus a deep **crossbar** carrying the bumper). That
   leaves no flat ceiling to bridge. (2) The speaker sits on the cradles' back walls,
   `backplate_standoff` (15 mm) off the plate, giving **19.4 mm of air to the glass** (it was 4.4 mm). The
   speaker's back only touches the cradles at its silicone ends. Cost: the centre of mass moves ~15 mm
   further out, so the bumper load goes from ~2 N to ~3 N, still trivial.
+- **Crossbar stiffness (Matt: "reads flimsy").** It was literally true: the old bottom strip was the
+  3.2 mm plate, 13.2 mm tall, spanning ~159 mm. Its load is the bumper reaction, **horizontal**, so depth
+  in Y is what matters: 3.2 → **12 mm** (it fits behind the speaker, inside the standoff, below the
+  radiator). The second moment of area goes 36 → 2,088 mm⁴ (~58×), and mid-span deflection under the
+  3 N bumper load goes **3.5 mm → 0.06 mm** (PETG E ≈ 2 GPa).
 - **Water:** the clip's top is chamfered (sheds water); the U-channel opens downward, so water that
   wicks in runs out with gravity; the speaker holder has **no cups and no closed floor**: drain slots
   under the speaker, so it never sits in standing water.
@@ -101,9 +108,10 @@ the corner relief can't eat the leg root.
 
 - `build123d/glass_clip.py`: the shared clip profile (one code path for coupon and mount)
 - `build123d/glass_clip_coupon.py`: 3 fit coupons (0.30 / 0.40 / 0.50), labelled
-- `build123d/bose_flex_shower_mount.py`: the full integrated part
+- `build123d/bose_flex_shower_mount.py`: the full integrated part. Every boolean cut goes through `cut()`, which **refuses a
+  cut that removed nothing** (a missed tool returns the part unchanged with no error; that happened twice here)
 - `build123d/speaker_proxy.py`: the nominal speaker envelope, for renders and checks only
-- `geometry-tests/bose-flex-shower-mount.json`: 55 locked checks on the glass slot, the speaker cradle AND the rear-radiator opening + standoff
+- `geometry-tests/bose-flex-shower-mount.json`: 62 locked checks: glass slot, speaker cradle, rear-radiator opening + standoff, crossbar
 - `geometry-tests/bose-glass-coupon.json`: locked fit tests (discriminating: 0.30/0.50 FAIL them)
 - `test-prints/glass-fit-coupon.md`: the coupon print plan
 - render(s), STEP + STL
