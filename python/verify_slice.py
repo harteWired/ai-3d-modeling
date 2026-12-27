@@ -1,7 +1,7 @@
 """verify_slice — verify a sliced Bambu .gcode.3mf from its TOOLPATHS (arc-aware) and its RESOLVED config,
 not from the slicer's report.
 
-  python -I python/verify_slice.py machine <file.gcode.3mf>   # ACCEPTANCE before any real print (exit 0/1)
+  python -I python/verify_slice.py machine <file.gcode.3mf> [--expect-plate "Textured PEI Plate"]   # ACCEPTANCE before any real print
   python -I python/verify_slice.py layers  <file>   # layer heights by band + key settings actually used
   python -I python/verify_slice.py coupons <file>   # glass-coupon leg gaps from the toolpaths
   python -I python/verify_slice.py mount   <file>   # where support actually landed
@@ -124,7 +124,7 @@ def legs_solid(path, z_target=94.0):
         print(f"   region {i+1}: {w:6.2f} x {h:6.2f} mm, extruded fraction of its interior {frac:.3f}")
 
 
-def machine_check(path):
+def machine_check(path, expect_plate=None):
     """ACCEPTANCE for anything going to a real X1C: the MACHINE config the slicer actually USED (from the
     G-code header) and the real start sequence. Exists because every early headless slice silently used
     the CLI's defaults (200x200 bed, 100 mm height, generic start G-code: 35 C bed, no G29, no M620)."""
@@ -139,9 +139,20 @@ def machine_check(path):
         ("printer_structure corexy", h('printer_structure') == 'corexy', h('printer_structure')),
         ("start seq: G29 bed levelling", any(l.startswith('G29') for l in head), ''),
         ("start seq: M620 AMS filament handling", any(l.startswith('M620') for l in head), ''),
-        ("bed temp >= 45 C (not the 35 C Cool-Plate default)", bool(bed) and max(bed) >= 45, f"bed temps seen {sorted(set(bed))}"),
-        ("curr_bed_type set", h('curr_bed_type') not in ('ABSENT', ''), h('curr_bed_type')),
     ]
+    # BED TEMPERATURE must equal the DECLARED plate's first-layer temperature for this filament (from the same header).
+    # (Was ">= 45 C": that rejected a CORRECT Cool-Plate PLA setup at 35 C, and could not tell a wrong plate anyway.)
+    plate = h('curr_bed_type')
+    key = {'Cool Plate': 'cool_plate_temp_initial_layer', 'Engineering Plate': 'eng_plate_temp_initial_layer',
+           'High Temp Plate': 'hot_plate_temp_initial_layer', 'Textured PEI Plate': 'textured_plate_temp_initial_layer',
+           'Supertack Plate': 'supertack_plate_temp_initial_layer', 'Cool Plate (SuperTack)': 'supertack_plate_temp_initial_layer'}.get(plate)
+    want = int(h(key).split(',')[0]) if key and h(key) not in ('ABSENT', '') else None
+    first_bed = next((b for b in bed if b > 0), None)
+    checks.append((f"bed temp = {plate} first-layer temp for this filament", want is not None and first_bed == want,
+                   f"plate {plate!r}, expected {want}, first bed command {first_bed}"))
+    # Is the declared plate the one actually on the printer? Only an OUTSIDE fact answers that (Matt's own project).
+    if expect_plate:
+        checks.append((f"declared plate is the expected {expect_plate!r}", plate == expect_plate, plate))
     ok = True
     for name, passed, detail in checks:
         ok &= passed; print(f"   {'PASS' if passed else 'FAIL'}  {name}  {detail}")
@@ -203,5 +214,6 @@ if __name__ == '__main__':
     kw = {}
     if '--glass' in sys.argv: kw['glass'] = float(sys.argv[sys.argv.index('--glass') + 1])
     if '--clearance' in sys.argv: kw['clearance'] = float(sys.argv[sys.argv.index('--clearance') + 1])
+    if '--expect-plate' in sys.argv: kw['expect_plate'] = sys.argv[sys.argv.index('--expect-plate') + 1]
     fn = {'coupons': coupons, 'mount': mount, 'layers': layer_profile, 'legs': legs_solid, 'machine': machine_check, 'slot': slot_check}[sys.argv[1]]
     fn(sys.argv[2], **kw) if kw else fn(sys.argv[2])
