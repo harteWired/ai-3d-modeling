@@ -45,3 +45,6 @@ CLAUDE.md
 # Local-only: sha-verified tool installs and infra proposals (never in this PUBLIC repo).
 .tools/
 .private/
+
+# Inbound bundles from the slice host (sliced output, logs): local only.
+designs/*/inbox/
