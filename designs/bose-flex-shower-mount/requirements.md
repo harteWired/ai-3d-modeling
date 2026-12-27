@@ -10,7 +10,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 | Item | Value | Source |
 |---|---|---|
 | Glass thickness | **6.35 mm (1/4") — PARAMETRIC** `glass_thickness` | Matt (default; he measures the real pane) |
-| Speaker | **original SoundLink Flex (2021)**, ~200 W × 91 H × 53 D mm, ~0.6 kg | Bose + retailer listings, which vary (200–203 × 89–91 × 45–53), so every dim is PARAMETRIC. Matt to confirm his generation and measure |
+| Speaker | **SoundLink Flex (2nd Gen)** (Matt's, confirmed): **201.4 W × 90.4 H × 52.3 D mm**, ~0.6 kg | Bose's own spec, 7.93 × 3.56 × 2.06 in, converted exactly (NOT rounded down, which would eat the fit). The original 2021 Flex is ~200 × 91 × 53. All PARAMETRIC: Matt measures his unit |
 | Printer | Bambu X1C, 0.4 nozzle | repo default |
 
 ## Parametric knobs (`GlassClipParams` in `build123d/glass_clip.py`)
@@ -31,7 +31,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `speaker_width` / `_height` / `_depth` | 200 / 91 / 53 | measure the real speaker |
+| `speaker_width` / `_height` / `_depth` | 201.4 / 90.4 / 52.3 | 2nd Gen per Bose's spec; measure the real speaker |
 | `speaker_corner_radius` | 8 | cavity corner radius. Keep it **≤ the speaker's real radius**: larger, and the speaker rides up on the fillets; smaller just leaves a corner gap |
 | `speaker_fit` | 1.0 | clearance all round (drop-in; soft silicone body) |
 | `cradle_length` | 22 | how far each cradle reaches over a speaker end (the grille stays clear) |

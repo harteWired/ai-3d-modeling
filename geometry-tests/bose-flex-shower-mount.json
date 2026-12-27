@@ -1,114 +1,114 @@
 {
   "design": "bose-flex-shower-mount",
-  "provenance": "WM#5978 parameters, NOT model output. GLASS: glass_thickness 6.35 + fit_clearance 0.40 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20; clip segments 30 mm at the ends (centres x = +/-(208.4/2 - 15) = +/-89.2). SPEAKER (original SoundLink Flex, published ~200 x 91 x 53) + speaker_fit 1.0 -> cavity 202 x 55 x 93; backplate 3.2 behind it -> cavity back face y = 3.375 + 3.2 = 6.575, front face y = 61.575; speaker top 10 below the glass edge -> cavity floor z = -10 - 91 - 1 = -102; floor 3 -> part bottom z = -105; cradle_height 40 -> cradle top z = -62; wall 3.2 -> overall x = 202 + 6.4 = 208.4, y from -6.575 to 64.775 = 71.35, z from -105 to +3 = 108. Bumper rib low on the backplate reaches the glass face (y = 3.175) at z = -105 + 8 = -97. Fit faces bracketed +/-0.03 (glass) and +/-0.075 (speaker). BACKPLATE SLOTS (added before approval, after a render showed them missing while all 38 checks passed): slot_width 8, slot_rib 6, field = 202 - 2x22 - 2x12 = 134 -> 10 slots, centres -63..+63; z from -102+12 = -90 to -20-12 = -32 with a 45 deg peak (rect to -36); plate mid-thickness y = 3.375 + 1.6 = 4.975.",
+  "provenance": "WM#5978 PARAMETERS, NOT model output; values computed by standalone arithmetic (not importing the model). GLASS: glass_thickness 6.35 + fit_clearance 0.4 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20.0; clip segments 30.0 mm at the ends (centres x = +/-89.90). SPEAKER: SoundLink Flex 2nd Gen per Bose spec 7.93 x 3.56 x 2.06 in = 201.4 x 90.4 x 52.3 mm, + speaker_fit 1.0 -> cavity 203.4 x 54.3 x 92.4; cavity back y = 6.575, front y = 60.875; floor z = -101.40; part bottom z = -104.40; cradle top z = -61.40; overall x = 209.80. Bumper reaches the glass face (y = 3.175) at z = -96.40. Backplate slots: 10 x 8.0 mm, pitch 14.0, centres -63..+63, z -89.4..-32.0 with a 45 deg peak. Fit faces bracketed +/-0.03 (glass) and +/-0.075 (speaker). History: slot checks were added (pre-approval) after a render showed the slots missing while every other check passed; speaker defaults moved from the original Flex to the 2nd Gen before approval.",
   "checks": [
     {
       "id": "watertight",
       "type": "watertight"
     },
     {
-      "id": "bbox.x overall = cavity 202 + 2x3.2",
+      "id": "bbox.x overall = cavity 203.4 + 2x3.2",
       "type": "bbox",
       "axis": "x",
-      "expect": 208.4,
+      "expect": 209.8,
       "tol": 0.05
     },
     {
       "id": "bbox.y outside leg to front lip",
       "type": "bbox",
       "axis": "y",
-      "expect": 71.35,
+      "expect": 70.65,
       "tol": 0.05
     },
     {
       "id": "bbox.z cradle floor to bridge top",
       "type": "bbox",
       "axis": "z",
-      "expect": 108.0,
+      "expect": 107.4,
       "tol": 0.05
     },
     {
-      "id": "prints upright: flat bottom at z=-105",
+      "id": "prints upright: flat bottom at z=-104.40",
       "type": "bbox_min",
       "axis": "z",
-      "expect": -105.0,
+      "expect": -104.4,
       "tol": 0.02
     },
     {
-      "id": "GLASS gap outside face: air y=-3.345",
+      "id": "GLASS gap outside face: air",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         -3.345,
         -10
       ],
       "inside": false
     },
     {
-      "id": "GLASS gap outside face: leg y=-3.405",
+      "id": "GLASS gap outside face: leg",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         -3.405,
         -10
       ],
       "inside": true
     },
     {
-      "id": "GLASS gap inside face: air y=+3.345",
+      "id": "GLASS gap inside face: air",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         3.345,
         -10
       ],
       "inside": false
     },
     {
-      "id": "GLASS gap inside face: leg y=+3.405",
+      "id": "GLASS gap inside face: leg",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         3.405,
         -10
       ],
       "inside": true
     },
     {
-      "id": "GLASS rib outside: air y=-3.095",
+      "id": "GLASS rib outside: air",
       "type": "point",
       "p": [
-        -89.2,
+        -89.9,
         -3.095,
         -16
       ],
       "inside": false
     },
     {
-      "id": "GLASS rib outside: rib y=-3.155",
+      "id": "GLASS rib outside: rib",
       "type": "point",
       "p": [
-        -89.2,
+        -89.9,
         -3.155,
         -16
       ],
       "inside": true
     },
     {
-      "id": "GLASS rib inside: air y=+3.095",
+      "id": "GLASS rib inside: air",
       "type": "point",
       "p": [
-        -89.2,
+        -89.9,
         3.095,
         -16
       ],
       "inside": false
     },
     {
-      "id": "GLASS rib inside: rib y=+3.155",
+      "id": "GLASS rib inside: rib",
       "type": "point",
       "p": [
-        -89.2,
+        -89.9,
         3.155,
         -16
       ],
@@ -118,7 +118,7 @@
       "id": "GLASS channel ceiling: open z=-0.1",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         0,
         -0.1
       ],
@@ -128,7 +128,7 @@
       "id": "GLASS bridge solid z=+0.1",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         0,
         0.1
       ],
@@ -138,7 +138,7 @@
       "id": "GLASS inside corner relief survives the union",
       "type": "point",
       "p": [
-        89.2,
+        89.9,
         3.375,
         0.3
       ],
@@ -155,7 +155,7 @@
       "inside": false
     },
     {
-      "id": "backplate glass face: air y=3.30 (x=80, z=-50)",
+      "id": "backplate glass face: air (x=80, z=-50)",
       "type": "point",
       "p": [
         80,
@@ -165,7 +165,7 @@
       "inside": false
     },
     {
-      "id": "backplate glass face: plate y=3.45 (x=80, z=-50)",
+      "id": "backplate glass face: plate (x=80, z=-50)",
       "type": "point",
       "p": [
         80,
@@ -175,161 +175,161 @@
       "inside": true
     },
     {
-      "id": "BUMPER reaches the glass face (y=3.25, z=-97)",
+      "id": "BUMPER reaches the glass face",
       "type": "point",
       "p": [
         0,
         3.25,
-        -97
+        -96.4
       ],
       "inside": true
     },
     {
-      "id": "BUMPER does not cross into the glass (y=3.10)",
+      "id": "BUMPER does not cross into the glass",
       "type": "point",
       "p": [
         0,
         3.1,
-        -97
+        -96.4
       ],
       "inside": false
     },
     {
-      "id": "SPEAKER end face +X: cavity air x=100.925",
+      "id": "SPEAKER end face +X: cavity air",
       "type": "point",
       "p": [
-        100.925,
+        101.625,
         20,
-        -99
+        -98.4
       ],
       "inside": false
     },
     {
-      "id": "SPEAKER end face +X: rim x=101.075",
+      "id": "SPEAKER end face +X: rim",
       "type": "point",
       "p": [
-        101.075,
+        101.775,
         20,
-        -99
+        -98.4
       ],
       "inside": true
     },
     {
-      "id": "SPEAKER end face -X: cavity air x=-100.925",
+      "id": "SPEAKER end face -X: cavity air",
       "type": "point",
       "p": [
-        -100.925,
+        -101.625,
         20,
-        -99
+        -98.4
       ],
       "inside": false
     },
     {
-      "id": "SPEAKER end face -X: rim x=-101.075",
+      "id": "SPEAKER end face -X: rim",
       "type": "point",
       "p": [
-        -101.075,
+        -101.775,
         20,
-        -99
+        -98.4
       ],
       "inside": true
     },
     {
-      "id": "SPEAKER back face: plate y=6.50",
+      "id": "SPEAKER back face: plate",
       "type": "point",
       "p": [
-        95,
+        95.0,
         6.5,
         -80
       ],
       "inside": true
     },
     {
-      "id": "SPEAKER back face: cavity air y=6.65",
+      "id": "SPEAKER back face: cavity air",
       "type": "point",
       "p": [
-        95,
+        95.0,
         6.65,
         -80
       ],
       "inside": false
     },
     {
-      "id": "SPEAKER front face: cavity air y=61.50",
+      "id": "SPEAKER front face: cavity air",
       "type": "point",
       "p": [
-        95,
-        61.5,
+        95.0,
+        60.8,
         -80
       ],
       "inside": false
     },
     {
-      "id": "SPEAKER front face: lip y=61.65",
+      "id": "SPEAKER front face: lip",
       "type": "point",
       "p": [
-        95,
-        61.65,
+        95.0,
+        60.95,
         -80
       ],
       "inside": true
     },
     {
-      "id": "SPEAKER floor: cavity air z=-101.925",
+      "id": "SPEAKER floor: cavity air",
       "type": "point",
       "p": [
-        95,
+        95.0,
         20,
-        -101.925
+        -101.325
       ],
       "inside": false
     },
     {
-      "id": "SPEAKER floor: solid z=-102.075",
+      "id": "SPEAKER floor: solid",
       "type": "point",
       "p": [
-        95,
+        95.0,
         20,
-        -102.075
+        -101.475
       ],
       "inside": true
     },
     {
-      "id": "cradle front-lip top: solid z=-62.1",
+      "id": "cradle front-lip top: solid",
       "type": "point",
       "p": [
-        95,
-        63,
-        -62.1
+        95.0,
+        62.475,
+        -61.5
       ],
       "inside": true
     },
     {
-      "id": "cradle front-lip top: air z=-61.9",
+      "id": "cradle front-lip top: air",
       "type": "point",
       "p": [
-        95,
-        63,
-        -61.9
+        95.0,
+        62.475,
+        -61.3
       ],
       "inside": false
     },
     {
-      "id": "LIFT-OUT: open above the cradle (x=95, z=-50)",
+      "id": "LIFT-OUT: open above the cradle",
       "type": "point",
       "p": [
-        95,
-        34,
+        95.0,
+        33.725,
         -50
       ],
       "inside": false
     },
     {
-      "id": "GRILLE clear: no lip mid-speaker (x=0, y=63, z=-80)",
+      "id": "GRILLE clear: no lip mid-speaker",
       "type": "point",
       "p": [
         0,
-        63,
+        62.475,
         -80
       ],
       "inside": false
@@ -338,8 +338,8 @@
       "id": "END WINDOW open (loop + drain)",
       "type": "point",
       "p": [
-        101.5,
-        34.075,
+        103.3,
+        33.725,
         -80
       ],
       "inside": false
@@ -348,69 +348,69 @@
       "id": "FLOOR DRAIN open",
       "type": "point",
       "p": [
-        90,
-        34.075,
-        -103.5
+        90.7,
+        33.725,
+        -102.9
       ],
       "inside": false
     },
     {
-      "id": "BACKPLATE slot open (x=-63, z=-60)",
+      "id": "BACKPLATE slot open (x=-63)",
       "type": "point",
       "p": [
-        -63,
+        -63.0,
         4.975,
         -60
       ],
       "inside": false
     },
     {
-      "id": "BACKPLATE slot open (x=+63, z=-60)",
+      "id": "BACKPLATE slot open (x=+63)",
       "type": "point",
       "p": [
-        63,
+        63.0,
         4.975,
         -60
       ],
       "inside": false
     },
     {
-      "id": "BACKPLATE rib between slots solid (x=-56)",
+      "id": "BACKPLATE rib between slots solid",
       "type": "point",
       "p": [
-        -56,
+        -56.0,
         4.975,
         -60
       ],
       "inside": true
     },
     {
-      "id": "BACKPLATE solid above the slot peaks (z=-30)",
+      "id": "BACKPLATE solid above the slot peaks",
       "type": "point",
       "p": [
-        -63,
+        -63.0,
         4.975,
-        -30
+        -30.0
       ],
       "inside": true
     },
     {
-      "id": "BACKPLATE slot 45deg peak: open at z=-33 on the slot centre",
+      "id": "BACKPLATE slot 45deg peak: open just under the apex",
       "type": "point",
       "p": [
-        -63,
+        -63.0,
         4.975,
-        -33
+        -33.0
       ],
       "inside": false
     },
     {
-      "id": "BACKPLATE slot 45deg peak: solid at z=-33, 2 mm off centre",
+      "id": "BACKPLATE slot 45deg peak: solid 2 mm off centre there",
       "type": "point",
       "p": [
-        -61,
+        -61.0,
         4.975,
-        -33
+        -33.0
       ],
       "inside": true
     },

@@ -36,10 +36,12 @@ from glass_clip import GlassClipParams, glass_clip
 @dataclass(frozen=True)
 class MountParams:
     clip: GlassClipParams = field(default_factory=GlassClipParams)
-    # --- speaker (ORIGINAL SoundLink Flex, 2021): published ~200 x 91 x 53; sources vary ---
-    speaker_width: float = 200.0         # X, end to end
-    speaker_height: float = 91.0         # Z
-    speaker_depth: float = 53.0          # Y, back to grille
+    # --- speaker: SoundLink Flex (2nd Gen) — Matt's (WM#5978). Bose's own spec: 7.93 x 3.56 x 2.06 in
+    #     = 201.4 x 90.4 x 52.3 mm (exact conversions; NOT rounded down, which would eat the fit).
+    #     The original 2021 Flex is ~200 x 91 x 53. All parametric: Matt measures his unit. ---
+    speaker_width: float = 201.4         # X, end to end
+    speaker_height: float = 90.4         # Z
+    speaker_depth: float = 52.3          # Y, back to grille
     speaker_corner_radius: float = 8.0   # cavity corner radius: keep <= the speaker's real radius
     speaker_fit: float = 1.0             # mm clearance all round (drop-in; soft silicone body)
     # --- cradles ---

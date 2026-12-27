@@ -3,16 +3,16 @@
   "backend": "build123d",
   "brep": {
     "valid": true,
-    "volume_mm3": 86592.5077,
+    "volume_mm3": 86555.2238,
     "bbox": {
-      "x": 208.4,
-      "y": 71.35,
-      "z": 108.0
+      "x": 209.8,
+      "y": 70.65,
+      "z": 107.4
     },
     "bbox_min": [
-      -104.2,
+      -104.9,
       -6.575,
-      -105.0
+      -104.4
     ],
     "faces": 122
   },
@@ -22,7 +22,7 @@
     "triangles": 5548,
     "degenerate_faces_dropped": 0,
     "watertight": true,
-    "volume_mm3": 86592.9468
+    "volume_mm3": 86555.6627
   },
   "files": {
     "step": "bose-flex-shower-mount.step",
