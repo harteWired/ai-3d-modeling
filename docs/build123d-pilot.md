@@ -30,12 +30,12 @@ bin/geomtest.sh <design> <stl> [<step>]   # gate ANY STL (OpenSCAD outputs too)
 - **Changing a test means moving the tag.** That's a reviewer act, not a modeler fix.
 - `.claude/settings.json` denies Edit/Write on those paths. It's a **tripwire only**: Bash
   bypasses it.
-- ⚠ **This is tamper-EVIDENT, not tamper-proof.** Every agent is uid `fleet`, so anyone can move a
+- ⚠ **This is tamper-EVIDENT, not tamper-proof.** Every agent runs as one Unix user, so anyone can move a
   local tag or edit the runner. What it does buy: weakening a test can no longer happen as a side
   effect of "fixing the part". It takes a deliberate, visible tag move (plus a force-push for a
   pushed tag).
 - Current tags were **created by the author (3d-printing) as PROPOSED** and are pending non-author
-  review (wintermute-persona).
+  review.
 
 ### RED proofs (2026-12-27, all measured)
 
