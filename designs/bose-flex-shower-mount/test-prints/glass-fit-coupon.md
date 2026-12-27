@@ -35,3 +35,11 @@ value in PETG and confirm, because PETG flexes more.
 `.venv/bin/python -I python/geomtest.py geometry-tests/bose-glass-coupon.json --stl <coupon-0.40.stl> --step <...step>`
 pins the 0.40 coupon's gap faces and rib faces at ±0.03 mm. It is **discriminating:** the 0.30 and
 0.50 coupons FAIL it (5 checks each), so a wrong-clearance file can't pass as the right one.
+
+## ⛔ Before printing ANY sliced file: machine-config acceptance
+`python -I python/verify_slice.py machine <file.gcode.3mf>` must exit **0** ("ACCEPTABLE FOR A REAL
+PRINTER"). It reads the config the slicer **actually used** from the G-code header (a 256×256 bed, 250 mm
+height, a corexy machine) and the start sequence (G29 bed levelling, M620 AMS handling, a real bed
+temperature). Reason: the first headless slices silently fell back to the CLI's **defaults**, because
+the machine profile's `inherits` chain was not resolved. That gave a 200×200 bed, a 35 °C Cool-Plate bed
+temperature, no bed levelling and no AMS load, and the file looked perfectly normal.
