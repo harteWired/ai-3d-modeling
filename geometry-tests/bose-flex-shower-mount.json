@@ -1,6 +1,6 @@
 {
   "design": "bose-flex-shower-mount",
-  "provenance": "WM#5978 PARAMETERS, NOT model output; values computed by standalone arithmetic (not importing the model). GLASS: glass_thickness 6.35 + fit_clearance 0.4 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20.0; clip segments 25.0 mm at the ends (centres x = +/-92.40), each FULLY over its backplate strap. SPEAKER: SoundLink Flex 2nd Gen per Bose spec 7.93 x 3.56 x 2.06 in = 201.4 x 90.4 x 52.3 mm, + speaker_fit 1.0 -> cavity 203.4 x 54.3 x 92.4. REAR PASSIVE RADIATOR: size NOT published, so the default errs LARGE: footprint 155.0 x 65.0 centred on the back face (z = -55.20), +2.0 margin -> window x +/-79.5, from z = -89.70 OPEN TO THE TOP; backplate_standoff 15.0 -> speaker back at y = 22.575, 19.40 mm of air to the glass. CROSSBAR 12.0 (Y) x 14.5 (Z) with a 6.0 mm 45 deg top-front chamfer, top z = -89.90 <= window bottom. Floor z = -101.40; bottom z = -104.40; cradle top z = -61.40; overall x = 209.80. Bumper on the crossbar reaches the glass face (y = 3.175) at z = -96.40. Fit faces +/-0.03 (glass), +/-0.075 (speaker). History (all pre-approval): slot checks added after a render showed missing slots; 2nd-Gen defaults; slots replaced by the rear-radiator window + standoff; two vacuous 'STANDOFF air' checks removed; crossbar deepened + window enlarged (Matt feedback), clip segments 30 -> 25 so they do not overhang the wider window. Crossbar height/clearance points sit at y=8.575 (beyond the plate): the first draft put them at plate face+1, INSIDE the 3.2 mm backplate, where 'air above the crossbar' can never hold (the plate continues up to the window).",
+  "provenance": "WM#5978 PARAMETERS, NOT model output; values computed by standalone arithmetic (not importing the model). GLASS: glass_thickness 6.35 + fit_clearance 0.4 -> gap half 3.375; grip_rib 0.25 -> rib half-gap 3.125; legs 20.0; clip segments 25.0 mm at the ends (centres x = +/-92.40), each FULLY over its backplate strap. SPEAKER: SoundLink Flex 2nd Gen per Bose spec 7.93 x 3.56 x 2.06 in = 201.4 x 90.4 x 52.3 mm, + speaker_fit 1.0 -> cavity 203.4 x 54.3 x 92.4. REAR PASSIVE RADIATOR: size NOT published, so the default errs LARGE: footprint 155.0 x 65.0 centred on the back face (z = -55.20), +2.0 margin -> window x +/-79.5, from z = -89.70 OPEN TO THE TOP; backplate_standoff 15.0 -> speaker back at y = 22.575, 19.40 mm of air to the glass. CROSSBAR 12.0 (Y) x 14.5 (Z) with a 6.0 mm 45 deg top-front chamfer, top z = -89.90 <= window bottom. Floor z = -101.40; bottom z = -104.40; cradle top z = -61.40; overall x = 209.80. Bumper on the crossbar reaches the glass face (y = 3.175) at z = -96.40. Fit faces +/-0.03 (glass), +/-0.075 (speaker). History (all pre-approval): slot checks added after a render showed missing slots; 2nd-Gen defaults; slots replaced by the rear-radiator window + standoff; two vacuous 'STANDOFF air' checks removed; crossbar deepened + window enlarged (Matt feedback), clip segments 30 -> 25 so they do not overhang the wider window. Crossbar height/clearance points sit at y=8.575 (beyond the plate): the first draft put them at plate face+1, INSIDE the 3.2 mm backplate, where 'air above the crossbar' can never hold (the plate continues up to the window). CORNER RELIEF changed (pre-approval) from circles centred on z=0 to 45deg notches entirely BELOW the ceiling: the circles' upper halves left the ceiling's first layer un-anchored, so the slicer filled the glass slot with tree support (interface found only under the ceiling). The 'ceiling ANCHORED' checks fail on the circle geometry.",
   "checks": [
     {
       "id": "watertight",
@@ -135,14 +135,44 @@
       "inside": true
     },
     {
-      "id": "GLASS inside corner relief survives the union",
+      "id": "GLASS inside corner NOTCH open just below the ceiling (45deg, below z=0)",
       "type": "point",
       "p": [
         92.4,
-        3.375,
-        0.3
+        3.525,
+        -0.15
       ],
       "inside": false
+    },
+    {
+      "id": "GLASS ceiling ANCHORED over the inside notch (solid just above z=0): the bridge the slicer needs",
+      "type": "point",
+      "p": [
+        92.4,
+        3.525,
+        0.15
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS outside corner NOTCH open just below the ceiling",
+      "type": "point",
+      "p": [
+        92.4,
+        -3.525,
+        -0.15
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS ceiling ANCHORED over the outside notch",
+      "type": "point",
+      "p": [
+        92.4,
+        -3.525,
+        0.15
+      ],
+      "inside": true
     },
     {
       "id": "GLASS path clear between the segments (mid-door)",

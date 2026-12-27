@@ -14,8 +14,9 @@ Fit features (all parametric):
     is taken up by the legs flexing: snug, no rattle, and no point load on the tempered glass,
     since the rib is a rounded line contact, not a corner.
   * LEAD-IN chamfers on the inner leg tips so it starts square and slides on.
-  * CORNER RELIEFS at the inner top corners, so the glass's seamed edge (arris) cannot bind in a
-    printed inner corner and stop the clip seating flat on the bridge.
+  * CORNER RELIEFS at the inner top corners (45 deg notches in the walls, below the ceiling), so the
+    glass's seamed edge (arris) cannot bind in a printed inner corner and stop the clip seating flat
+    on the bridge, while the ceiling still prints as a clean, unsupported bridge.
 """
 from __future__ import annotations
 
@@ -36,7 +37,7 @@ class GlassClipParams:
     leg_depth_inside: float = 20.0  # mm (the full mount extends this into the speaker backplate)
     rib_from_tip: float = 4.0       # mm, rib centre above the leg tip
     lead_in: float = 1.2            # mm, 45 deg entry chamfer on the inner leg tips
-    corner_relief: float = 0.6      # mm radius, relief at the inner top corners
+    corner_relief: float = 0.6      # mm, 45 deg notch size at the inner top corners (below the ceiling)
     top_chamfer: float = 1.0        # mm, outer top edges (also sheds water)
 
     @property
@@ -81,8 +82,15 @@ def clip_profile(p: GlassClipParams) -> Sketch:
     rr = p.rib_radius
     ribs = (Pos(-h - rr + p.grip_rib, -do + p.rib_from_tip) * Circle(rr)
             + Pos(h + rr - p.grip_rib, -di + p.rib_from_tip) * Circle(rr))
-    # corner reliefs at the inner top corners
-    rel = (Pos(-h, 0) * Circle(p.corner_relief) + Pos(h, 0) * Circle(p.corner_relief))
+    # Corner reliefs at the inner top corners: 45 deg NOTCHES cut into the walls, entirely BELOW the
+    # channel ceiling (z <= 0). They clear the glass's seamed arris exactly as before, but leave the
+    # ceiling's first printed layer anchored wall-to-wall, so the slicer sees a clean BRIDGE. The
+    # earlier CIRCULAR reliefs were centred on z = 0; their upper halves cut voids into the ceiling
+    # layers, the ceiling lost its anchors, and the slicer filled the whole glass slot with tree support
+    # (measured: ~115k support segments, interface only under the ceiling) despite bridge_no_support=1.
+    r = p.corner_relief
+    rel = (Polygon((h, 0.0), (h + r, 0.0), (h, -r), align=None)
+           + Polygon((-h, 0.0), (-h - r, 0.0), (-h, -r), align=None))
     return (body + ribs) - rel
 
 

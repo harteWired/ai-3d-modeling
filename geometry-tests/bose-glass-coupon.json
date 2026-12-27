@@ -1,6 +1,6 @@
 {
   "design": "bose-glass-coupon",
-  "provenance": "Fit-critical glass-channel geometry for the 0.40 coupon, derived from the WM#5978 brief's PARAMETERS: glass_thickness 6.35 (1/4in default), fit_clearance 0.40 -> channel gap 6.75 (half 3.375); grip_rib 0.25 -> rib gap 6.25 (half 3.125); leg 3.2; bridge 3.0; legs 20 deep; rib centre 4 mm above the tip; lead-in 1.2; corner relief r0.6; coupon 15 mm long. Points bracket each FIT face (gap + rib) at +/-0.03 mm, tighter than the 0.05 mm/face step between coupon variants, so the 0.30 and 0.50 coupons must FAIL this file (RED-proven). NOT derived from any model output.",
+  "provenance": "Fit-critical glass-channel geometry for the 0.40 coupon, derived from the WM#5978 brief's PARAMETERS: glass_thickness 6.35 (1/4in default), fit_clearance 0.40 -> channel gap 6.75 (half 3.375); grip_rib 0.25 -> rib gap 6.25 (half 3.125); leg 3.2; bridge 3.0; legs 20 deep; rib centre 4 mm above the tip; lead-in 1.2; corner relief r0.6; coupon 15 mm long. Points bracket each FIT face (gap + rib) at +/-0.03 mm, tighter than the 0.05 mm/face step between coupon variants, so the 0.30 and 0.50 coupons must FAIL this file (RED-proven). NOT derived from any model output. Corner relief changed pre-approval to 45deg notches below the ceiling (see the mount test file for why).",
   "checks": [
     {
       "id": "watertight",
@@ -128,24 +128,44 @@
       "inside": true
     },
     {
-      "id": "CORNER RELIEF outside: air at (-3.375, +0.3)",
+      "id": "CORNER NOTCH outside: open just below the ceiling",
       "type": "point",
       "p": [
         0,
-        -3.375,
-        0.3
+        -3.525,
+        -0.15
       ],
       "inside": false
     },
     {
-      "id": "CORNER RELIEF inside: air at (+3.375, +0.3)",
+      "id": "CORNER NOTCH outside: ceiling anchored above it",
       "type": "point",
       "p": [
         0,
-        3.375,
-        0.3
+        -3.525,
+        0.15
+      ],
+      "inside": true
+    },
+    {
+      "id": "CORNER NOTCH inside: open just below the ceiling",
+      "type": "point",
+      "p": [
+        0,
+        3.525,
+        -0.15
       ],
       "inside": false
+    },
+    {
+      "id": "CORNER NOTCH inside: ceiling anchored above it",
+      "type": "point",
+      "p": [
+        0,
+        3.525,
+        0.15
+      ],
+      "inside": true
     },
     {
       "id": "LEAD-IN outside: air at (-3.9, -19.6)",
