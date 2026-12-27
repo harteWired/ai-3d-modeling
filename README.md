@@ -221,7 +221,7 @@ Printability cannot be inferred from source code. The mesh is the ground truth, 
 
 The geometry analyzer slices the actual STL at 0.2mm intervals, computing per-layer cross-sections, overhang faces, bridge spans, and wall thickness. The optional slicer pass runs PrusaSlicer (same lineage as Bambu Studio and OrcaSlicer: Slic3r, PrusaSlicer, BambuStudio, OrcaSlicer) and parses the G-code for support material and bridge moves. The print reviewer reads this quantitative data and never the source arithmetic.
 
-### Test prints — verify before you commit
+### Test prints: verify before you commit
 
 Mating interfaces with tight clearances get test prints automatically. A 90° arc section of a spigot costs a fraction of the material and prints in minutes. That is enough to trial-fit against the real duct and know if the OD is right before burning hours on the full part.
 
