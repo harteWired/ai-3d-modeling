@@ -64,6 +64,33 @@ Unblock options, for persona/Matt to choose:
 
 **DECIDED 2026-12-27 (wintermute-persona): (b), slice on Hephaestus with Bambu Studio 2.9.2.65** (macOS-native, so it avoids the WebKitGTK problem). The installer is persona's archive at `/opt/fleet/archive/bambu-studio-20261227/` (sha256 `9e7b79a3…`, matches SHA256SUMS). The reason for not taking (a) is to keep WebKitGTK and a browser engine **off the Grimnir server**. (a) remains a fallback, with its footprint trade-off to go to Matt only if Grimnir itself must slice. (c) hand-slicing is the stopgap until (b) is wired. Plan: hephaestus-master installs it, then slices the stand-in as a CLI control, then the real proof part. Results return to `designs/genmesh-proof/inbox/slice/` with SHA256SUMS, and a slice with 0 layers or 0 g counts as a FAIL. (I had recommended (a), on the grounds that it would activate the slice gate on the host where every design is validated.)
 
+### Run-01: the first real generated mesh (2026-12-27)
+
+- **Generation (hephaestus-master, measured, not assumed):** official Tencent Hunyuan3D-2.0 shapegen
+  (`hunyuan3d-dit-v2-0`, HF snapshot `9cd649ba`), octree 256, 50 steps, seed 1234. Input: the repo's
+  `demo.png` (a penguin holding an "HY3D" sign on two poles). Device **`mps:0`**, **0** MPS→CPU fallback
+  warnings, generation **150 s**, peak RSS 15.1 GB. Raw mesh: 316,616 faces.
+- ⛔ **Dependency pin is required:** `transformers==4.49.0`, `diffusers==0.32.2`. transformers 5.x
+  renamed DINOv2's attention projections, so the checkpoint's image-encoder `state_dict` fails to load.
+  Option (c), the MLX 2.1 port, is dead: its loader 404s on GitHub and PyPI.
+- **Transfer:** pulled over the tailnet. Tar sha plus all 6 per-file sums matched the values sent on
+  belfry.
+- **Ingest:** light repair was enough (2 degenerate faces and one 0.01% floater dropped). The result was
+  a valid manifold, so **no voxel remesh** was needed and the surface is the generator's own, simplified
+  316k → 38.9k tris (organic only). `--close-mm 0.5`, deliberately small: the mesh had 0 open edges, and
+  the 4 mm default would have welded the pole-to-body gaps into webs. Scaled to 45 mm and placed on the
+  plinth (footprint 29.0 × 25.3 mm, inside the 40 mm plinth).
+- **Locked interface tests: 16/16 PASS.** Pockets 6.1495–6.150 (nominal 6.15), height 48.499, volume
+  16.55 cm³.
+- **Printability (`geometry_analyze.py`, full-density wall sampling):** 39 thin-wall samples. 31 are the
+  sign **poles at 0.8–1.2 mm**: printable as about 2 lines on a 0.4 nozzle, but fragile while holding a
+  cantilevered sign. 3 are sub-0.4 mm slivers (foot/plinth junction, hand/pole joint, front), which the
+  slicer drops. Overhangs cover 21.5% of the surface → supports.
+  ⇒ **This is the generative-mesh risk the gate is there to surface.** The interface is exact. The
+  appearance geometry is the generator's, and it has not been reviewed for structural strength.
+- Licensing: the raw bundle and every output derived from it (`designs/genmesh-proof/output/*-run[0-9]*`)
+  are gitignored. The Tencent Hunyuan3D-2.0 Community License's NOTICE and LICENSE files are in the inbox.
+
 ### Slicing recipe (Hephaestus) and the false-success trap it avoids
 
 ```
