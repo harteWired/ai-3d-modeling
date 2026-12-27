@@ -41,3 +41,7 @@ CLAUDE.md
 
 # Local-only fleet hooks
 .git-hooks/
+
+# Local-only: sha-verified tool installs and infra proposals (never in this PUBLIC repo).
+.tools/
+.private/
