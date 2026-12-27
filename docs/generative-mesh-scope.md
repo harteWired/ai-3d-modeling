@@ -125,6 +125,42 @@ tests 16/16 → Bambu Studio X1C slice (Hephaestus) → toolpath verification (G
   discarded rather than reported. The tracked checker interpolates arcs and **prints the arc count**,
   so an arc-blind run is visible.
 
+### Thicken-thin-features pass + a CORRECTION to the run-01 printability finding (2026-12-27)
+
+⛔ **Correction:** the "sign poles print at 0.8–1.2 mm" finding above, and the three "sub-0.4 slivers",
+were **instrument artifacts**. Measured directly (maximum inscribed circle of each cross-section, and
+then a clip-free 2D distance transform at the analyzer's own sample points mapped back to world
+coordinates), the **poles are ~1.45 mm**, above the 1.2 minimum. Two defects in
+`python/geometry_analyze.py`'s thin-wall estimate produced them:
+1. **Chord, not diameter.** Its ray follows an estimated normal, so on small round sections it measures
+   a chord and **under-reads**.
+2. **Grazing slices.** A horizontal slice that skims the top or bottom of a rounded mass leaves a tiny
+   island. That reads as "thin" but isn't thin in 3D. Signature: the region collapses from 300+ mm² to
+   nothing within 0.1–0.2 mm of z, and the surface normal is near-horizontal (|n_z| 0.67–0.99).
+   **And its reported `location` is in the section's projected 2D frame, not world XY.** That's how I
+   attributed the samples to "poles". **Run-01 has no genuinely thin 3D features.**
+
+**`python/thicken.py` + `mesh_ingest.py --min-feature 1.2` (default on).** Local thickness by
+**morphological opening** (exact, via distance transforms). Corner crumbs of thick bodies are rejected
+(>0.8 r from the core; right-angle corners sit at 0.73 r). The selection is grown back over the neck
+where a feature joins the body. Balls are stamped at cross-section centres only, and **additions are
+clipped to the organic's original bounding box**, so thickening adds girth but never changes height or
+footprint. Only added material is unioned on, so never-thin regions keep the generator's surface.
+- **Fixtures (15, both directions):** rods 0.6–1.0 → 1.315–1.626; tapered needle 0.5 → 1.253; 0.5 mm
+  fin → 1.30; rod-on-block neck 0.6 → 1.315; thick rods, cube, sphere, capsule and 10×10×6 box → **0
+  added**. A 45° knife edge is thickened **by design**: edges sharper than ~67.5° are fragile; 90°
+  edges are left alone.
+- **Integration:** a stand-in with a genuinely thin antenna (precondition asserted: 7.7 mm clear of the
+  body, 0.785 mm) → **1.485 mm**, locked tests **16/16**. Run-01 → 0 added (correct), 16/16.
+- **Three defects found while building it, all measured:**
+  1. `skimage.skeletonize` (3D) returns **0 voxels** for even-width rods.
+  2. A strict EDT-local-maximum ridge **misses tapers**.
+  3. `0.6/0.1 == 5.999999999999999` silently shrank every ball by one voxel.
+  The old **area-based floater filter also deleted thin real features** (a 0.6 mm antenna is 0.39% of
+  the surface). Components are now kept if they touch the body, and connectivity is decided **after
+  the union**: negligible islands are dropped and reported; a substantial disconnected body still
+  refuses.
+
 ### Slicing recipe (Hephaestus) and the false-success trap it avoids
 
 ```

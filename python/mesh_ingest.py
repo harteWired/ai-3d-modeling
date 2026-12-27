@@ -73,7 +73,13 @@ def main() -> None:
     ap.add_argument("--force-remesh", action="store_true")
     ap.add_argument("--close-mm", type=float, default=4.0, help="seal surface openings up to ~this wide before filling")
     ap.add_argument("--min-fill-ratio", type=float, default=3.0, help="refuse if solid/surface voxels below this (hollow)")
-    ap.add_argument("--min-part", type=float, default=0.01, help="drop components below this fraction of surface area")
+    ap.add_argument("--min-part", type=float, default=0.01, help="components at/above this fraction of surface area are always kept")
+    ap.add_argument("--max-island", type=float, default=0.001,
+                    help="disconnected bodies after the union are dropped (and reported) up to this fraction of the main body's volume; above it, refuse")
+    ap.add_argument("--touch-tol", type=float, default=0.002, help="a smaller component is kept if its surface comes within this fraction of the body size")
+    ap.add_argument("--min-feature", type=float, default=1.2,
+                    help="mm; thicken organic features thinner than this (MIN_WALL); 0 = off")
+    ap.add_argument("--thicken-pitch", type=float, default=0.1, help="mm voxel size for the thicken pass")
     ap.add_argument("--simplify", type=float, default=0.02, help="mm manifold simplify tolerance (0 = off)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -94,14 +100,34 @@ def main() -> None:
     m.remove_unreferenced_vertices()
     # Generated meshes are often several OVERLAPPING shells (an ear, a tail) — those are
     # features, not floaters. Drop only components below --min-part of total surface area.
+    # A FLOATER is a component DISCONNECTED from the body, not a small one: a thin real feature
+    # (antenna, whisker, pole) has tiny surface area BY NATURE, so an area cut deletes exactly the
+    # parts the thicken pass exists to rescue (measured: a 0.6 mm antenna = 0.39% of surface, dropped).
+    # Rule: keep the largest shell, keep anything >= --min-part of surface, and keep any smaller
+    # shell whose SURFACE comes within --touch-tol of the kept body (sampled, so a rod crossing the
+    # body between its end rings is still seen). Drop only small AND disjoint shells.
     parts = m.split(only_watertight=False)
     if len(parts) > 1:
         total = sum(p.area for p in parts)
-        kept = [p for p in parts if p.area / total >= a.min_part]
-        dropped = [p for p in parts if p.area / total < a.min_part]
-        if dropped:
-            rep["steps"].append(f"dropped {len(dropped)} floater(s) < {a.min_part:.1%} of surface "
-                                f"(sizes {[f'{p.area / total:.2%}' for p in dropped]}); kept {len(kept)} shell(s)")
+        parts.sort(key=lambda p: p.area, reverse=True)
+        main = parts[0]
+        tol = a.touch_tol * float(main.extents.max())
+        kept, dropped, rescued = [main], [], []
+        for p in parts[1:]:
+            if p.area / total >= a.min_part:
+                kept.append(p); continue
+            pts, _ = trimesh.sample.sample_surface(p, min(4000, max(200, len(p.faces) * 4)), seed=5971)
+            pts = np.vstack([pts, p.vertices])
+            _, dist, _ = trimesh.proximity.closest_point(main, pts)
+            if float(dist.min()) <= tol:
+                kept.append(p); rescued.append(p)
+            else:
+                dropped.append((p, float(dist.min())))
+        if dropped or rescued:
+            rep["steps"].append(
+                f"components: dropped {len(dropped)} DISJOINT floater(s) "
+                f"(area {[f'{p.area / total:.2%}' for p, _ in dropped]}, gap {[round(d / main.extents.max(), 4) for _, d in dropped]} x body); "
+                f"kept {len(rescued)} small shell(s) that TOUCH the body (area {[f'{p.area / total:.2%}' for p in rescued]})")
         m = trimesh.util.concatenate(kept)
     trimesh.repair.fill_holes(m)
     trimesh.repair.fix_normals(m)
@@ -156,14 +182,53 @@ def main() -> None:
         rep["steps"].append(f"simplified ORGANIC mesh only (manifold, tolerance {a.simplify} mm)")
     rep["organic_volume_mm3"] = round(org.volume(), 2)
 
+    # 4c. THICKEN thin features of the ORGANIC mesh to --min-feature (python/thicken.py).
+    # Only ADDED material is unioned on, so never-thin regions keep the generator's exact surface.
+    # Runs before the CAD union/cut, so it can never touch an interface feature.
+    if a.min_feature > 0:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from thicken import thin_additions
+        added, tst = thin_additions(from_manifold(org), a.min_feature, a.thicken_pitch)
+        rep["thicken"] = tst
+        if added is not None:
+            add_m = to_manifold(added)
+            if add_m.status() != mf.Error.NoError or add_m.is_empty():
+                die(f"thicken-additions-not-manifold:{add_m.status()}")
+            # Thickening may add GIRTH, never change the ENVELOPE: a ball stamped at a tip grows it by
+            # up to r (measured: overall height 48.5 -> 49.05, failing the locked height test). Clip the
+            # additions to the organic's original bounding box so --height and the footprint still hold.
+            bb = np.array(org.bounding_box())          # flat (minx, miny, minz, maxx, maxy, maxz), UNthickened
+            lo, hi = bb[:3], bb[3:]
+            env = mf.Manifold.cube(tuple(hi - lo)).translate(tuple(lo))
+            add_m = add_m ^ env                        # manifold3d: ^ is INTERSECTION (verified: 4.0 not 8.0)
+            org = org + add_m
+            rep["steps"].append(f"THICKENED thin features to >= {a.min_feature} mm "
+                                f"({tst['feature_voxels']} thin-feature voxels, {tst['seed_voxels']} seeds, +{tst['added_mm3']} mm3)")
+        else:
+            rep["steps"].append(f"thicken: no feature thinner than {a.min_feature} mm (nothing added)")
+        rep["organic_volume_after_thicken_mm3"] = round(org.volume(), 2)
+
     # 5. union base, subtract cutters LAST
     part = (org + to_manifold(base)) - to_manifold(trimesh.load(a.cutters, force="mesh"))
     if part.status() != mf.Error.NoError:
         die(f"boolean-failed:{part.status()}")
-    bodies = part.decompose()
+    # CONNECTIVITY IS MEASURED HERE, after the union, not guessed before it. The main body is the
+    # largest (it contains the plinth). Any other body is disconnected BY DEFINITION: a speck the
+    # component filter kept because it came "near" the surface without overlapping it (measured:
+    # run-01's 0.01% shell). Negligible islands are dropped AND reported; a substantial second body
+    # (e.g. the whole figure not reaching the plinth) still REFUSES.
+    bodies = sorted(part.decompose(), key=lambda b: b.volume(), reverse=True)
     rep["bodies_after_boolean"] = len(bodies)
-    if len(bodies) != 1:
-        die(f"expected 1 body after boolean, got {len(bodies)} (mesh not touching base? check --sink)")
+    if len(bodies) > 1:
+        main_v = bodies[0].volume()
+        extra = [b.volume() for b in bodies[1:]]
+        if sum(extra) > a.max_island * main_v:
+            die(f"expected 1 body after boolean, got {len(bodies)}; disconnected volume "
+                f"{sum(extra):.2f} mm3 = {sum(extra) / main_v:.3%} of the main body (> {a.max_island:.1%}) "
+                f"— mesh not touching base? check --sink")
+        part = bodies[0]
+        rep["steps"].append(f"dropped {len(extra)} disconnected island(s) after the union "
+                            f"({[round(v, 3) for v in extra]} mm3, {sum(extra) / main_v:.4%} of the part)")
 
     out = from_manifold(part)
     ok = out.is_watertight and out.is_winding_consistent and out.bounds[0][2] >= -1e-6
