@@ -25,7 +25,7 @@ A generated mesh is never trusted for geometry that has to fit something. Concre
 | cleanup ("Blender" step) | `python/mesh_ingest.py`: trimesh + manifold3d + voxel remesh | **built, RED-proven on a synthetic stand-in.** Blender is installed on **neither** Grimnir nor Hephaestus. A scripted, deterministic cleanup replaces it, and Blender stays optional for hand sculpting. |
 | + mechanical interface | `designs/genmesh-proof/build123d/genmesh_proof.py` (40 mm plinth, 2× 6×3 mm magnet pockets, +0.15 press-fit, 0.6 bed chamfer) | **built**, chamfer verified by volume (22.39 mm³ removed = analytic) |
 | validate | `python/geomtest.py` (locked interface tests) + `python/geometry_analyze.py` | **16/16 PASS on stand-in.** RED: pockets not cut → 5 FAIL, rc=1. Overhangs on 20% of surface → supports needed (expected for organic). |
-| slice | — | **BLOCKED on Grimnir** (below) |
+| slice | Bambu Studio 2.9.2.65 headless CLI on **Hephaestus** (run by hephaestus-master) | **Control slice of the stand-in PASSES, cross-checked from Grimnir:** 243 layers (counted in the G-code), Z 0.2→48.6, 12.30 g, 28 min, tree supports, embedded md5 OK. The mesh inside the 3mf is identical to ours (102,024 tris, 27,691.9 mm³) and the only transform is a Z-rotation, so orientation is kept. Real part: pending run-01. |
 
 Texturing is out of scope by design. FDM here is single-colour, and Hunyuan's texture stage needs
 CUDA (custom rasterizer + xformers) anyway.
@@ -63,6 +63,30 @@ Unblock options, for persona/Matt to choose:
 - **(c) Status quo:** Matt slices in Bambu Studio by hand. The gate's slice step stays manual.
 
 **DECIDED 2026-12-27 (wintermute-persona): (b), slice on Hephaestus with Bambu Studio 2.9.2.65** (macOS-native, so it avoids the WebKitGTK problem). The installer is persona's archive at `/opt/fleet/archive/bambu-studio-20261227/` (sha256 `9e7b79a3…`, matches SHA256SUMS). The reason for not taking (a) is to keep WebKitGTK and a browser engine **off the Grimnir server**. (a) remains a fallback, with its footprint trade-off to go to Matt only if Grimnir itself must slice. (c) hand-slicing is the stopgap until (b) is wired. Plan: hephaestus-master installs it, then slices the stand-in as a CLI control, then the real proof part. Results return to `designs/genmesh-proof/inbox/slice/` with SHA256SUMS, and a slice with 0 layers or 0 g counts as a FAIL. (I had recommended (a), on the grounds that it would activate the slice gate on the host where every design is validated.)
+
+### Slicing recipe (Hephaestus) and the false-success trap it avoids
+
+```
+BambuStudio --orient 0 --arrange 1 --slice 0 \
+  --load-settings "Bambu Lab X1 Carbon 0.4 nozzle.json;<0.20mm Standard @BBL X1C + support keys>.json" \
+  --load-filaments "<Bambu PLA Basic @BBL X1C, FLATTENED>.json" \
+  --outputdir <out> --export-3mf <name>.gcode.3mf <model.stl>
+```
+- ⛔ **The filament profile MUST be flattened.** Loaded by path, the leaf filament's `inherits` chain
+  is NOT resolved, so `filament_density` is null and the slice **succeeds with 0.00 g**. That's a
+  plausible, wrong result at exit code 0. hephaestus-master caught it and fixed it by merging
+  `fdm_filament_common → fdm_filament_pla → Bambu PLA Basic @base → @BBL X1C` (child non-null wins,
+  `inherits` dropped). Machine and process inherits do resolve.
+- `--orient 0` keeps our orientation (the plinth and magnet pockets are the bed face). `--arrange 1`
+  only rotates and translates in-plane.
+- **Acceptance is read from the `.gcode.3mf`, not from the slicer's log:** layer count (`; CHANGE_LAYER`),
+  top Z, grams (`slice_info.config` weight), `support_used`, the embedded md5, and the embedded mesh
+  compared against the STL we sent. A slice with 0 layers or 0 g is a FAIL.
+- Transfer: Grimnir→Hephaestus is a commit-pinned raw GitHub URL (the repo is public).
+  Hephaestus→Grimnir is a brief read-only tailnet HTTP serve that I pull from, with SHA256SUMS sent over
+  belfry. Taildrop was declined: receiving would need `tailscale set --operator=fleet`, which hands every
+  agent control of Grimnir's Tailscale. A durable write-only rrsync inbox will be scoped with persona
+  once routine slicing begins.
 
 ## Cloud options: FLAGGED for Matt, not signed up
 
