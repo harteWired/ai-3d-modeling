@@ -1,0 +1,31 @@
+{
+  "name": "waffle-caulk-spudger",
+  "backend": "build123d",
+  "brep": {
+    "valid": true,
+    "volume_mm3": 20597.351,
+    "bbox": {
+      "x": 145.0,
+      "y": 18.0,
+      "z": 10.0
+    },
+    "bbox_min": [
+      0.0,
+      -9.0,
+      -0.0
+    ],
+    "faces": 18
+  },
+  "mesh": {
+    "angular_tolerance_rad": 0.05,
+    "max_chord_sag_per_mm_radius": 0.000312,
+    "triangles": 20922,
+    "degenerate_faces_dropped": 1,
+    "watertight": true,
+    "volume_mm3": 20596.4862
+  },
+  "files": {
+    "step": "waffle-caulk-spudger.step",
+    "stl": "waffle-caulk-spudger.stl"
+  }
+}

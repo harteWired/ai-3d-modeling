@@ -7,4 +7,4 @@ meshio>=5.3,<6
 shapely>=2.0,<3
 scipy>=1.11,<2
 networkx>=3.0,<4
-networkx>=3.0,<4
+rtree>=1.4,<2   # trimesh point-in-solid (python/geomtest.py point checks)

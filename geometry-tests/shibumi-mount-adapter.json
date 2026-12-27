@@ -1,0 +1,28 @@
+{
+  "design": "shibumi-mount-adapter",
+  "provenance": "Values from designs/shibumi-mount-adapter/spec.json (defaultTolerance 0.2; outer 28.2 x 40.1; cavity 21.2 x 33; standoff 10; backing 2.5; socket depth 7; rails 2.15 wide x 3 tall, 8.2 slot) and requirements.md lines 13-55. Point probes bracket each mating dimension at +/-0.2 (one probe just inside the nominal surface, one just outside). NOT derived from any model output.",
+  "checks": [
+    {"id": "watertight", "type": "watertight"},
+    {"id": "bbox.x outer short axis", "type": "bbox", "axis": "x", "expect": 28.2, "tol": 0.2},
+    {"id": "bbox.y outer long axis", "type": "bbox", "axis": "y", "expect": 40.1, "tol": 0.2},
+    {"id": "bbox.z backing + standoff", "type": "bbox", "axis": "z", "expect": 12.5, "tol": 0.2},
+    {"id": "backing underside at z=-2.5", "type": "bbox_min", "axis": "z", "expect": -2.5, "tol": 0.05},
+    {"id": "volume (sanity)", "type": "volume_cm3", "min": 5, "max": 10},
+    {"id": "cavity half-width: air at x=10.4", "type": "point", "p": [10.4, 0, 5], "inside": false},
+    {"id": "cavity half-width: wall at x=10.8", "type": "point", "p": [10.8, 0, 5], "inside": true},
+    {"id": "lip opening half-width: air at x=8.3", "type": "point", "p": [8.3, 0, 8.5], "inside": false},
+    {"id": "lip overhang: solid at x=8.7", "type": "point", "p": [8.7, 0, 8.5], "inside": true},
+    {"id": "socket depth: air under lip at z=6.8", "type": "point", "p": [9.6, 0, 6.8], "inside": false},
+    {"id": "socket depth: lip underside by z=7.2", "type": "point", "p": [9.6, 0, 7.2], "inside": true},
+    {"id": "mouth (-Y) open", "type": "point", "p": [0, -19, 5], "inside": false},
+    {"id": "mouth open under lip line too", "type": "point", "p": [9.6, -19, 8.5], "inside": false},
+    {"id": "far (+Y) end closed", "type": "point", "p": [0, 19, 5], "inside": true},
+    {"id": "rail present", "type": "point", "p": [5.175, 0, 1.5], "inside": true},
+    {"id": "rail top below z=3.2", "type": "point", "p": [5.175, 0, 3.2], "inside": false},
+    {"id": "central slot open", "type": "point", "p": [0, 0, 1.5], "inside": false},
+    {"id": "rail outer edge: air at x=6.45", "type": "point", "p": [6.45, 0, 1.5], "inside": false},
+    {"id": "rail inner edge: air at x=3.9", "type": "point", "p": [3.9, 0, 1.5], "inside": false},
+    {"id": "backing solid", "type": "point", "p": [0, 0, -1], "inside": true},
+    {"id": "STEP exact solid agrees with STL", "type": "brep", "rel_tol": 0.005}
+  ]
+}
