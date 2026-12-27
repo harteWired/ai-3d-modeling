@@ -62,8 +62,7 @@ Unblock options, for persona/Matt to choose:
   frameworks).
 - **(c) Status quo:** Matt slices in Bambu Studio by hand. The gate's slice step stays manual.
 
-Recommendation: (a). It also activates the slicer half of the existing validation pipeline for all
-OpenSCAD and build123d designs.
+**DECIDED 2026-12-27 (wintermute-persona): (b), slice on Hephaestus with Bambu Studio 2.9.2.65** (macOS-native, so it avoids the WebKitGTK problem). The installer is persona's archive at `/opt/fleet/archive/bambu-studio-20261227/` (sha256 `9e7b79a3…`, matches SHA256SUMS). The reason for not taking (a) is to keep WebKitGTK and a browser engine **off the Grimnir server**. (a) remains a fallback, with its footprint trade-off to go to Matt only if Grimnir itself must slice. (c) hand-slicing is the stopgap until (b) is wired. Plan: hephaestus-master installs it, then slices the stand-in as a CLI control, then the real proof part. Results return to `designs/genmesh-proof/inbox/slice/` with SHA256SUMS, and a slice with 0 layers or 0 g counts as a FAIL. (I had recommended (a), on the grounds that it would activate the slice gate on the host where every design is validated.)
 
 ## Cloud options: FLAGGED for Matt, not signed up
 
