@@ -1,28 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1140" width="1280" height="1140">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1200" width="1280" height="1200" role="img" aria-labelledby="t d">
+  <title id="t">AI 3D Modeling Pipeline</title>
+  <desc id="d">A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on a Bambu X1 Carbon.</desc>
   <defs>
-    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/>
-    </marker>
-    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/>
-    </marker>
-    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#e6a562"/>
-    </marker>
-    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#b48be0"/>
-    </marker>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e6a562"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#b48be0"/></marker>
     <filter id="editorialGrain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
       <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0"/>
     </filter>
     <radialGradient id="editorialTopGlow" cx="50%" cy="0%" r="80%">
-      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.12"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="renderGlow" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#b48be0" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#b48be0" stop-opacity="0"/>
+    <radialGradient id="gateGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.16"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
     </radialGradient>
     <style>
     text { font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', 'DejaVu Sans', sans-serif; }
@@ -33,232 +25,150 @@
     .section-desc { font-size: 11px; font-weight: 500; fill: #b5b3a8; font-style: italic; }
     .node-title { font-size: 17px; font-weight: 700; fill: #f5efe0; }
     .node-tool { font-size: 11px; font-weight: 600; fill: #c9c5b6; letter-spacing: 0.04em; }
-    .node-tool-render { font-size: 11px; font-weight: 600; fill: #b48be0; letter-spacing: 0.04em; }
     .node-type { font-size: 10px; font-weight: 700; fill: #b5b3a8; letter-spacing: 0.10em; }
-    .node-type-render { font-size: 10px; font-weight: 700; fill: #b48be0; letter-spacing: 0.10em; }
+    .node-type-gen { font-size: 10px; font-weight: 700; fill: #b48be0; letter-spacing: 0.10em; }
     .arrow-label { font-size: 11px; font-weight: 600; fill: #c9c5b6; }
+    .arrow-label-fail { font-size: 11px; font-weight: 600; fill: #b48be0; }
     .legend { font-size: 12px; font-weight: 500; fill: #d4cfbf; }
     .footnote { font-size: 12px; font-weight: 500; fill: #b5b3a8; }
     </style>
   </defs>
 
-  <!-- Background -->
-  <rect width="1280" height="1140" fill="#15151e"/>
+  <rect width="1280" height="1200" fill="#15151e"/>
   <rect width="1280" height="400" fill="url(#editorialTopGlow)"/>
-  <rect x="40" y="900" width="1200" height="120" rx="16" fill="url(#renderGlow)" opacity="0.65"/>
-  <rect width="1280" height="1140" filter="url(#editorialGrain)" opacity="0.6"/>
+  <rect x="40" y="598" width="1200" height="150" rx="16" fill="url(#gateGlow)" opacity="0.7"/>
+  <rect width="1280" height="1200" filter="url(#editorialGrain)" opacity="0.6"/>
 
-  <!-- Title -->
   <text x="640" y="58" text-anchor="middle" class="title">AI 3D Modeling Pipeline</text>
-  <text x="640" y="86" text-anchor="middle" class="subtitle">Spec to printable STL · OpenSCAD · Fusion 360 · Blender hero renders</text>
+  <text x="640" y="86" text-anchor="middle" class="subtitle">Two modes · exact CAD · locked-test gate · sliced on the Mac</text>
 
-  <!-- ============ SECTION 01 // SPEC ============ -->
-  <rect x="40" y="140" width="1200" height="130" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
-  <text x="58" y="166" class="section-num">01</text>
-  <text x="86" y="166" class="section-name">// SPEC</text>
-  <text x="58" y="184" class="section-desc">Intent → structured requirements · tolerance budget · backend selection</text>
 
-  <!-- spec-writer node -->
-  <rect x="540" y="200" width="200" height="56" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
-  <text x="640" y="218" text-anchor="middle" class="node-type">AGENT</text>
-  <text x="640" y="237" text-anchor="middle" class="node-title">spec-writer</text>
-  <text x="640" y="250" text-anchor="middle" class="node-tool" opacity="0.75">structured prompts</text>
+  <rect x="40" y="130" width="1200" height="140" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="156" class="section-num">01</text>
+  <text x="86" y="156" class="section-name">// INTENT</text>
+  <text x="58" y="174" class="section-desc">Plain-language request to a structured spec · tolerance budget · route selection</text>
 
-  <!-- ============ SECTION 02 // BUILD ============ -->
-  <rect x="40" y="290" width="1200" height="170" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <rect x="540" y="186" width="200" height="76" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="640.0" y="208" text-anchor="middle" class="node-type">AGENT · BUILD SERVER</text>
+  <text x="640.0" y="230" text-anchor="middle" class="node-title">spec-writer</text>
+  <text x="640.0" y="250" text-anchor="middle" class="node-tool">spec.json · requirements.md</text>
+  <path d="M 600 262 C 600 300, 240.0 290, 240.0 346" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <line x1="640" y1="262" x2="640.0" y2="346" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 680 262 C 680 300, 1040.0 290, 1040.0 346" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <text x="250.0" y="296" class="arrow-label">hands-on</text>
+  <text x="650.0" y="296" class="arrow-label">repeatable</text>
+  <text x="956.0" y="296" class="arrow-label">organic</text>
+
+  <rect x="40" y="290" width="1200" height="290" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
   <text x="58" y="316" class="section-num">02</text>
-  <text x="86" y="316" class="section-name">// BUILD</text>
-  <text x="58" y="334" class="section-desc">Parametric geometry · backend selected by spec.modelingBackend</text>
+  <text x="86" y="316" class="section-name">// MODEL</text>
+  <text x="58" y="334" class="section-desc">Three routes, one gate</text>
 
-  <!-- modeler (OpenSCAD path) -->
-  <rect x="280" y="354" width="240" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
-  <rect x="286" y="360" width="228" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
-  <text x="400" y="376" text-anchor="middle" class="node-type">ORCHESTRATOR · DEFAULT</text>
-  <text x="400" y="397" text-anchor="middle" class="node-title">modeler</text>
-  <text x="400" y="418" text-anchor="middle" class="node-tool">OpenSCAD · headless · git-native</text>
+  <rect x="70" y="350" width="340" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="240.0" y="372" text-anchor="middle" class="node-type">INTERACTIVE · MAC</text>
+  <text x="240.0" y="394" text-anchor="middle" class="node-title">SolidCraft</text>
+  <text x="240.0" y="414" text-anchor="middle" class="node-tool">open CAD · MCP server · Claude drives</text>
 
-  <!-- modeler-fusion (Fusion 360 path) -->
-  <rect x="760" y="354" width="240" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
-  <text x="880" y="376" text-anchor="middle" class="node-type">IF MODELING-BACKEND = "FUSION"</text>
-  <text x="880" y="397" text-anchor="middle" class="node-title">modeler-fusion</text>
-  <text x="880" y="418" text-anchor="middle" class="node-tool">Fusion 360 · MCP · organic geometry</text>
+  <rect x="470" y="350" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="476" y="356" width="328" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="640.0" y="372" text-anchor="middle" class="node-type">AUTOMATED · BUILD SERVER</text>
+  <text x="640.0" y="394" text-anchor="middle" class="node-title">build123d</text>
+  <text x="640.0" y="414" text-anchor="middle" class="node-tool">code-CAD · exact B-rep solids</text>
 
-  <!-- ============ SECTION 03 // ANALYZE ============ -->
-  <rect x="40" y="480" width="1200" height="130" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
-  <text x="58" y="506" class="section-num">03</text>
-  <text x="86" y="506" class="section-name">// ANALYZE</text>
-  <text x="58" y="524" class="section-desc">Ground-truth mesh inspection · slicer-confirmed printability data</text>
+  <rect x="870" y="350" width="340" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="1040.0" y="372" text-anchor="middle" class="node-type-gen">GENERATIVE · MAC</text>
+  <text x="1040.0" y="394" text-anchor="middle" class="node-title">Hunyuan3D</text>
+  <text x="1040.0" y="414" text-anchor="middle" class="node-tool">local image-to-mesh · MPS</text>
 
-  <!-- geometry-analyzer -->
-  <rect x="160" y="540" width="240" height="60" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
-  <text x="280" y="557" text-anchor="middle" class="node-type">AGENT</text>
-  <text x="280" y="575" text-anchor="middle" class="node-title">geometry-analyzer</text>
-  <text x="280" y="591" text-anchor="middle" class="node-tool" opacity="0.85">trimesh · PrusaSlicer (G-code)</text>
+  <rect x="70" y="470" width="340" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="240.0" y="492" text-anchor="middle" class="node-type">EXPORT</text>
+  <text x="240.0" y="514" text-anchor="middle" class="node-title">STEP · STL · 3MF</text>
+  <text x="240.0" y="534" text-anchor="middle" class="node-tool">one-off complex parts</text>
 
-  <!-- strain-analyzer (conditional, load-bearing) -->
-  <rect x="520" y="540" width="240" height="60" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
-  <text x="640" y="557" text-anchor="middle" class="node-type">IF requiresStrainAnalysis</text>
-  <text x="640" y="575" text-anchor="middle" class="node-title">strain-analyzer</text>
-  <text x="640" y="591" text-anchor="middle" class="node-tool" opacity="0.85">closed-form beam theory · σ = Mc/I</text>
+  <rect x="470" y="470" width="340" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="640.0" y="492" text-anchor="middle" class="node-type">EXPORT</text>
+  <text x="640.0" y="514" text-anchor="middle" class="node-title">STEP + STL</text>
+  <text x="640.0" y="534" text-anchor="middle" class="node-tool">OpenSCAD kept for simple parts</text>
 
-  <!-- fit-reviewer (conditional, multi-part) -->
-  <rect x="880" y="540" width="240" height="60" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
-  <text x="1000" y="557" text-anchor="middle" class="node-type">IF MULTI-PART</text>
-  <text x="1000" y="575" text-anchor="middle" class="node-title">fit-reviewer</text>
-  <text x="1000" y="591" text-anchor="middle" class="node-tool" opacity="0.85">trimesh · PyVista (interference)</text>
+  <rect x="870" y="470" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="1040.0" y="492" text-anchor="middle" class="node-type-gen">BUILD SERVER · MERGE</text>
+  <text x="1040.0" y="514" text-anchor="middle" class="node-title">mesh_ingest + CAD base</text>
+  <text x="1040.0" y="534" text-anchor="middle" class="node-tool">CAD cutters subtracted last</text>
+  <line x1="240.0" y1="434" x2="240.0" y2="468" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
+  <line x1="640.0" y1="434" x2="640.0" y2="468" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="1040.0" y1="434" x2="1040.0" y2="468" stroke="#b48be0" stroke-width="2" marker-end="url(#arrowR)"/>
 
-  <!-- ============ SECTION 04 // REVIEW ============ -->
-  <rect x="40" y="630" width="1200" height="120" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
-  <text x="58" y="656" class="section-num">04</text>
-  <text x="86" y="656" class="section-name">// REVIEW</text>
-  <text x="58" y="674" class="section-desc">Quantitative gate · FDM/PLA limits checked against analyzer outputs</text>
+  <rect x="40" y="600" width="1200" height="150" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="626" class="section-num">03</text>
+  <text x="86" y="626" class="section-name">// GATE</text>
+  <text x="58" y="644" class="section-desc">Locked tests · review</text>
 
-  <!-- print-reviewer (gate) -->
-  <rect x="540" y="688" width="200" height="56" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
-  <rect x="546" y="694" width="188" height="44" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
-  <text x="640" y="706" text-anchor="middle" class="node-type">GATE · PASS / FAIL</text>
-  <text x="640" y="725" text-anchor="middle" class="node-title">print-reviewer</text>
-  <text x="640" y="738" text-anchor="middle" class="node-tool" opacity="0.75">overhang · bridge · wall · fitment</text>
+  <rect x="70" y="656" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="76" y="662" width="328" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="240.0" y="678" text-anchor="middle" class="node-type">LOCKED-TEST GATE · BACKEND-AGNOSTIC</text>
+  <text x="240.0" y="700" text-anchor="middle" class="node-title">geomtest</text>
+  <text x="240.0" y="720" text-anchor="middle" class="node-tool">values from spec · tests run from approved tag</text>
 
-  <!-- ============ SECTION 05 // TEST ============ -->
-  <rect x="40" y="770" width="1200" height="120" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
-  <text x="58" y="796" class="section-num">05</text>
-  <text x="86" y="796" class="section-name">// TEST</text>
-  <text x="58" y="814" class="section-desc">Critical-fitment pieces printed first · burn fraction of material to verify</text>
+  <rect x="470" y="656" width="340" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="640.0" y="678" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="640.0" y="700" text-anchor="middle" class="node-title">geometry-analyzer</text>
+  <text x="640.0" y="720" text-anchor="middle" class="node-tool">layer slices · overhangs · walls</text>
 
-  <!-- test-print-planner -->
-  <rect x="280" y="828" width="240" height="56" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
-  <text x="400" y="846" text-anchor="middle" class="node-type">AGENT</text>
-  <text x="400" y="864" text-anchor="middle" class="node-title">test-print-planner</text>
-  <text x="400" y="878" text-anchor="middle" class="node-tool" opacity="0.75">minimal-material extraction</text>
+  <rect x="870" y="656" width="340" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="1040.0" y="678" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="1040.0" y="700" text-anchor="middle" class="node-title">print-reviewer</text>
+  <text x="1040.0" y="720" text-anchor="middle" class="node-tool">FDM / PLA limits · read-only</text>
+  <line x1="410" y1="698" x2="470" y2="698" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="810" y1="698" x2="870" y2="698" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 240.0 554 L 240.0 656" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 640.0 554 L 640.0 582 L 340.0 582 L 340.0 656" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 1040.0 554 L 1040.0 572 L 380.0 572 L 380.0 656" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 1210 698 L 1226 698 L 1226 318" fill="none" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowR)"/>
+  <text x="1010" y="648" class="arrow-label-fail">FAIL at any gate: back to model</text>
 
-  <!-- modeler (test) -->
-  <rect x="760" y="828" width="240" height="56" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
-  <text x="880" y="846" text-anchor="middle" class="node-type">AGENT · LOOP PER PIECE</text>
-  <text x="880" y="864" text-anchor="middle" class="node-title">modeler (test)</text>
-  <text x="880" y="878" text-anchor="middle" class="node-tool" opacity="0.75">OpenSCAD · hollow stubs</text>
+  <rect x="40" y="770" width="1200" height="160" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="796" class="section-num">04</text>
+  <text x="86" y="796" class="section-name">// SLICE</text>
+  <text x="58" y="814" class="section-desc">Headless slice · judged on toolpaths</text>
 
-  <!-- ============ SECTION 06 // SHIP ============ -->
-  <rect x="40" y="910" width="1200" height="120" rx="16" fill="none" stroke="rgba(180,139,224,0.30)" stroke-width="1.4"/>
-  <text x="58" y="936" class="section-num" fill="#b48be0">06</text>
-  <text x="86" y="936" class="section-name">// SHIP</text>
-  <text x="58" y="954" class="section-desc">Hero renders · GLB export · README · git push</text>
+  <rect x="290" y="826" width="320" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <rect x="296" y="832" width="308" height="72" rx="5" fill="none" stroke="#6fd1b4" stroke-width="1.2" opacity="0.65"/>
+  <text x="450.0" y="848" text-anchor="middle" class="node-type">MAC</text>
+  <text x="450.0" y="870" text-anchor="middle" class="node-title">Bambu Studio</text>
+  <text x="450.0" y="890" text-anchor="middle" class="node-tool">headless · X1 Carbon 0.4 mm · PLA</text>
 
-  <!-- shipper -->
-  <rect x="80" y="968" width="200" height="56" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
-  <text x="180" y="986" text-anchor="middle" class="node-type">AGENT</text>
-  <text x="180" y="1003" text-anchor="middle" class="node-title">shipper</text>
-  <text x="180" y="1017" text-anchor="middle" class="node-tool" opacity="0.75">commit · push · README</text>
+  <rect x="670" y="826" width="320" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="830.0" y="848" text-anchor="middle" class="node-type">BUILD SERVER</text>
+  <text x="830.0" y="870" text-anchor="middle" class="node-title">toolpath check</text>
+  <text x="830.0" y="890" text-anchor="middle" class="node-tool">layers · grams · pocket diameters</text>
+  <line x1="610" y1="868" x2="668" y2="868" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
+  <path d="M 1040.0 740 L 1040.0 790 L 450 790 L 450 824" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <text x="700" y="784" class="arrow-label">pass</text>
 
-  <!-- blender hero renderer -->
-  <rect x="320" y="968" width="280" height="56" rx="8" fill="#24222f" stroke="#b48be0" stroke-width="1.8"/>
-  <text x="460" y="986" text-anchor="middle" class="node-type-render">RENDERER · IF heroRender.enabled</text>
-  <text x="460" y="1003" text-anchor="middle" class="node-title">Blender</text>
-  <text x="460" y="1017" text-anchor="middle" class="node-tool-render">Cycles · OIDN denoise · studio.py preset</text>
+  <rect x="40" y="950" width="1200" height="150" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="976" class="section-num">05</text>
+  <text x="86" y="976" class="section-name">// SHIP</text>
+  <text x="58" y="994" class="section-desc">Test prints for tight fits · a human authorizes the physical print</text>
 
-  <!-- outputs -->
-  <rect x="640" y="968" width="320" height="56" rx="8" fill="#1c1b25" stroke="rgba(245,239,224,0.18)" stroke-width="1.4" stroke-dasharray="3,3"/>
-  <text x="800" y="986" text-anchor="middle" class="node-type">OUTPUTS</text>
-  <text x="800" y="1003" text-anchor="middle" class="node-title">artifacts</text>
-  <text x="800" y="1017" text-anchor="middle" class="node-tool" opacity="0.85">hero PNG · GLB · interactive viewer</text>
+  <rect x="290" y="1008" width="320" height="80" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="450.0" y="1030" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="450.0" y="1052" text-anchor="middle" class="node-title">test-print-planner</text>
+  <text x="450.0" y="1072" text-anchor="middle" class="node-tool">hollow fit coupons first</text>
 
-  <!-- git push final node -->
-  <rect x="1000" y="968" width="200" height="56" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.4" stroke-dasharray="3,3"/>
-  <text x="1100" y="986" text-anchor="middle" class="node-type">DESTINATION</text>
-  <text x="1100" y="1003" text-anchor="middle" class="node-title">GitHub</text>
-  <text x="1100" y="1017" text-anchor="middle" class="node-tool" opacity="0.75">design page + README</text>
+  <rect x="670" y="1008" width="320" height="80" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="676" y="1014" width="308" height="68" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="830.0" y="1030" text-anchor="middle" class="node-type">HUMAN GATE</text>
+  <text x="830.0" y="1052" text-anchor="middle" class="node-title">You approve the print</text>
+  <text x="830.0" y="1072" text-anchor="middle" class="node-tool">Bambu Lab X1 Carbon</text>
+  <line x1="610" y1="1048" x2="668" y2="1048" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 830 910 L 830 960 L 450 960 L 450 1006" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <text x="560" y="954" class="arrow-label">accepted</text>
 
-  <!-- ============ FLOW ARROWS ============ -->
-
-  <!-- spec-writer → modeler / modeler-fusion (mutually exclusive split) -->
-  <path d="M 640,256 L 640,328 L 400,328 L 400,354" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-  <path d="M 640,256 L 640,328 L 880,328 L 880,354" fill="none" stroke="#6fd1b4" stroke-width="1.6" marker-end="url(#arrowB)" stroke-dasharray="6,4"/>
-
-  <!-- modeler / modeler-fusion → merge rail at y=460 -->
-  <path d="M 400,438 L 400,460 L 640,460" fill="none" stroke="#c9c5b6" stroke-width="1.6"/>
-  <path d="M 880,438 L 880,460 L 640,460" fill="none" stroke="#6fd1b4" stroke-width="1.6" stroke-dasharray="6,4"/>
-
-  <!-- merge → geometry-analyzer + strain-analyzer + fit-reviewer -->
-  <path d="M 640,460 L 280,540" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-  <path d="M 640,460 L 640,540" fill="none" stroke="#6fd1b4" stroke-width="1.6" marker-end="url(#arrowB)" stroke-dasharray="6,4"/>
-  <path d="M 640,460 L 1000,540" fill="none" stroke="#6fd1b4" stroke-width="1.6" marker-end="url(#arrowB)" stroke-dasharray="6,4"/>
-
-  <!-- analyzers → print-reviewer -->
-  <path d="M 280,600 L 280,640 L 600,640 L 640,688" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-  <path d="M 640,600 L 640,688" fill="none" stroke="#6fd1b4" stroke-width="1.6" marker-end="url(#arrowB)" stroke-dasharray="6,4"/>
-  <path d="M 1000,600 L 1000,640 L 680,640 L 640,688" fill="none" stroke="#6fd1b4" stroke-width="1.6" marker-end="url(#arrowB)" stroke-dasharray="6,4"/>
-
-  <!-- print-reviewer → test-print-planner -->
-  <path d="M 640,744 L 640,808 L 400,808 L 400,828" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-
-  <!-- test-print-planner → modeler (test) -->
-  <path d="M 520,856 L 760,856" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-
-  <!-- print-reviewer → shipper (skip-test path, when no critical fitment) -->
-  <path d="M 740,716 L 740,940 L 280,940 L 280,968" fill="none" stroke="#c9c5b6" stroke-width="1.4" marker-end="url(#arrowA)" stroke-dasharray="2,5"/>
-
-  <!-- modeler (test) → shipper -->
-  <path d="M 880,884 L 880,948 L 180,948 L 180,968" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-
-  <!-- shipper → blender renderer -->
-  <path d="M 280,996 L 320,996" fill="none" stroke="#b48be0" stroke-width="1.6" marker-end="url(#arrowR)"/>
-
-  <!-- blender renderer → outputs -->
-  <path d="M 600,996 L 640,996" fill="none" stroke="#b48be0" stroke-width="1.6" marker-end="url(#arrowR)"/>
-
-  <!-- outputs → GitHub -->
-  <path d="M 960,996 L 1000,996" fill="none" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-
-  <!-- print-reviewer FAIL retry loop -->
-  <path d="M 540,716 L 100,716 L 100,396 L 280,396" fill="none" stroke="#e6a562" stroke-width="1.6" marker-end="url(#arrowG)" stroke-dasharray="6,4"/>
-
-  <!-- ============ ARROW LABELS (file handoffs) ============ -->
-  <rect x="538" y="270" width="204" height="20" rx="6" fill="#15151e"/>
-  <text x="640" y="284" text-anchor="middle" class="arrow-label">requirements.md · spec.json</text>
-
-  <rect x="357" y="448" width="86" height="20" rx="6" fill="#15151e"/>
-  <text x="400" y="462" text-anchor="middle" class="arrow-label">.scad · STL</text>
-
-  <rect x="822" y="448" width="116" height="20" rx="6" fill="#15151e"/>
-  <text x="880" y="462" text-anchor="middle" class="arrow-label">.f3d · STL</text>
-
-  <rect x="344" y="618" width="170" height="20" rx="6" fill="#15151e"/>
-  <text x="429" y="632" text-anchor="middle" class="arrow-label">geometry-report.json</text>
-
-  <rect x="560" y="618" width="160" height="20" rx="6" fill="#15151e"/>
-  <text x="640" y="632" text-anchor="middle" class="arrow-label">strain-report.json</text>
-
-  <rect x="766" y="618" width="106" height="20" rx="6" fill="#15151e"/>
-  <text x="819" y="632" text-anchor="middle" class="arrow-label">fitment.json</text>
-
-  <rect x="556" y="780" width="168" height="20" rx="6" fill="#15151e"/>
-  <text x="640" y="794" text-anchor="middle" class="arrow-label">review-printability.md</text>
-
-  <rect x="80" y="546" width="42" height="20" rx="6" fill="#15151e"/>
-  <text x="101" y="560" text-anchor="middle" class="arrow-label">FAIL</text>
-
-  <rect x="680" y="800" width="120" height="20" rx="6" fill="#15151e"/>
-  <text x="740" y="814" text-anchor="middle" class="arrow-label">skip · trivial part</text>
-
-  <rect x="568" y="846" width="144" height="20" rx="6" fill="#15151e"/>
-  <text x="640" y="860" text-anchor="middle" class="arrow-label">test-prints.json</text>
-
-  <!-- ============ LEGEND ============ -->
-  <line x1="60" y1="1075" x2="90" y2="1075" stroke="#c9c5b6" stroke-width="1.6" marker-end="url(#arrowA)"/>
-  <text x="100" y="1079" class="legend">File handoff</text>
-
-  <line x1="240" y1="1075" x2="270" y2="1075" stroke="#6fd1b4" stroke-width="1.6" marker-end="url(#arrowB)" stroke-dasharray="6,4"/>
-  <text x="280" y="1079" class="legend">Conditional · multi-part / fusion</text>
-
-  <line x1="540" y1="1075" x2="570" y2="1075" stroke="#e6a562" stroke-width="1.6" marker-end="url(#arrowG)" stroke-dasharray="6,4"/>
-  <text x="580" y="1079" class="legend">Retry on FAIL</text>
-
-  <line x1="760" y1="1075" x2="790" y2="1075" stroke="#b48be0" stroke-width="1.6" marker-end="url(#arrowR)"/>
-  <text x="800" y="1079" class="legend">Render dispatch (Blender)</text>
-
-  <line x1="1010" y1="1075" x2="1040" y2="1075" stroke="#c9c5b6" stroke-width="1.4" marker-end="url(#arrowA)" stroke-dasharray="2,5"/>
-  <text x="1050" y="1079" class="legend">Optional skip</text>
-
-  <text x="640" y="1110" text-anchor="middle" class="footnote">id-designer (optional, pre-spec) runs when spec.requiresId · id/brief.md feeds 02 // BUILD as the aesthetic contract</text>
-  <text x="640" y="1128" text-anchor="middle" class="footnote">strain-analyzer (optional, in 03 // ANALYZE) runs when spec.requiresStrainAnalysis · reads loadCase + scad-lib/materials.json · gates on safety factor</text>
+  <line x1="90" y1="1140" x2="130" y2="1140" stroke="#e6a562" stroke-width="2"/>
+  <text x="140" y="1144" class="legend">Build server (headless Linux)</text>
+  <line x1="340" y1="1140" x2="380" y2="1140" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="390" y="1144" class="legend">Mac (Apple silicon)</text>
+  <line x1="610" y1="1140" x2="650" y2="1140" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="660" y="1144" class="legend">Failure loop · purple type marks the generative branch</text>
+  <text x="640" y="1180" text-anchor="middle" class="footnote">Everything runs on the build server and the Mac. A desktop workstation is off the pipeline.</text>
 </svg>

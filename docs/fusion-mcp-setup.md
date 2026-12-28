@@ -1,5 +1,8 @@
 # Fusion MCP Setup Guide
 
+> [!NOTE]
+> Legacy. Fusion 360 retired from the pipeline in December 2026. SolidCraft (MCP-driven, open source) takes the interactive role; see the [README](../README.md#two-modes). This guide records the original setup.
+
 The `modeler-fusion` agent drives Autodesk Fusion 360 via MCP from inside the devcontainer.
 
 ## Architecture

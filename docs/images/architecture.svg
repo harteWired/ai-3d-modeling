@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-labelledby="t d">
+  <title id="t">Where each tool runs</title>
+  <desc id="d">The build server, a headless Linux machine, runs the agents, build123d, OpenSCAD, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. The Apple-silicon Mac runs SolidCraft, local Hunyuan3D generation, and Bambu Studio slicing. Files move between them by commit-pinned URL and a short read-only serve with checksums. A workstation is off the pipeline.</desc>
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e6a562"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#b48be0"/></marker>
+    <filter id="editorialGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0"/>
+    </filter>
+    <radialGradient id="editorialTopGlow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.12"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gateGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.16"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+    text { font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', 'DejaVu Sans', sans-serif; }
+    .title { font-size: 48px; font-weight: 700; fill: #f5efe0; font-family: 'Playfair Display', 'Noto Serif Display', 'DejaVu Serif', Georgia, serif; }
+    .subtitle { font-size: 12px; font-weight: 500; fill: #e6a562; letter-spacing: 0.3em; text-transform: uppercase; }
+    .section-num { font-size: 13px; font-weight: 700; fill: #e6a562; letter-spacing: 0.16em; }
+    .section-name { font-size: 13px; font-weight: 700; fill: #f5efe0; letter-spacing: 0.22em; text-transform: uppercase; }
+    .section-desc { font-size: 11px; font-weight: 500; fill: #b5b3a8; font-style: italic; }
+    .node-title { font-size: 17px; font-weight: 700; fill: #f5efe0; }
+    .node-tool { font-size: 11px; font-weight: 600; fill: #c9c5b6; letter-spacing: 0.04em; }
+    .node-type { font-size: 10px; font-weight: 700; fill: #b5b3a8; letter-spacing: 0.10em; }
+    .node-type-gen { font-size: 10px; font-weight: 700; fill: #b48be0; letter-spacing: 0.10em; }
+    .arrow-label { font-size: 11px; font-weight: 600; fill: #c9c5b6; }
+    .arrow-label-fail { font-size: 11px; font-weight: 600; fill: #b48be0; }
+    .legend { font-size: 12px; font-weight: 500; fill: #d4cfbf; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #b5b3a8; }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#15151e"/>
+  <rect width="1280" height="400" fill="url(#editorialTopGlow)"/>
+  <rect width="1280" height="760" filter="url(#editorialGrain)" opacity="0.6"/>
+  <text x="640" y="58" text-anchor="middle" class="title">Where Each Tool Runs</text>
+  <text x="640" y="86" text-anchor="middle" class="subtitle">Build server · Mac · workstation off the critical path</text>
+
+  <rect x="40" y="130" width="470" height="520" rx="16" fill="none" stroke="#e6a562" stroke-width="1.6"/>
+  <text x="58" y="158" class="section-num">A</text>
+  <text x="86" y="158" class="section-name">// BUILD SERVER</text>
+  <text x="58" y="176" class="section-desc">Headless Linux · orchestration, exact CAD, validation</text>
+
+  <g><rect x="64" y="196" width="422" height="66" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="1.8"/>
+  <text x="275.0" y="215" text-anchor="middle" class="node-type">AGENTS</text>
+  <text x="275.0" y="236" text-anchor="middle" class="node-title">Claude Code agent chain</text>
+  <text x="275.0" y="253" text-anchor="middle" class="node-tool">spec-writer · modeler · reviewers · shipper</text></g>
+
+  <g><rect x="64" y="276" width="205" height="66" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="1.8"/>
+  <text x="166.5" y="295" text-anchor="middle" class="node-type">CODE-CAD</text>
+  <text x="166.5" y="316" text-anchor="middle" class="node-title">build123d</text>
+  <text x="166.5" y="333" text-anchor="middle" class="node-tool">STEP + STL · OpenSCAD kept</text></g>
+
+  <g><rect x="281" y="276" width="205" height="66" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="1.8"/>
+  <text x="383.5" y="295" text-anchor="middle" class="node-type">GATE</text>
+  <text x="383.5" y="316" text-anchor="middle" class="node-title">geomtest</text>
+  <text x="383.5" y="333" text-anchor="middle" class="node-tool">locked tests · approved tag</text></g>
+
+  <g><rect x="64" y="356" width="205" height="66" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="1.8"/>
+  <text x="166.5" y="375" text-anchor="middle" class="node-type">MERGE</text>
+  <text x="166.5" y="396" text-anchor="middle" class="node-title">mesh_ingest</text>
+  <text x="166.5" y="413" text-anchor="middle" class="node-tool">trimesh · manifold3d</text></g>
+
+  <g><rect x="281" y="356" width="205" height="66" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="1.8"/>
+  <text x="383.5" y="375" text-anchor="middle" class="node-type">ANALYZE</text>
+  <text x="383.5" y="396" text-anchor="middle" class="node-title">geometry-analyzer</text>
+  <text x="383.5" y="413" text-anchor="middle" class="node-tool">trimesh layer slices</text></g>
+
+  <g><rect x="64" y="436" width="422" height="66" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="1.8"/>
+  <text x="275.0" y="455" text-anchor="middle" class="node-type">ACCEPT</text>
+  <text x="275.0" y="476" text-anchor="middle" class="node-title">toolpath check</text>
+  <text x="275.0" y="493" text-anchor="middle" class="node-tool">gcode_layer_check.py reads the slice output</text></g>
+
+  <g opacity="0.55"><rect x="64" y="516" width="422" height="66" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="275.0" y="535" text-anchor="middle" class="node-type">NOT INSTALLED</text>
+  <text x="275.0" y="556" text-anchor="middle" class="node-title">Slicer runtime · Blender · GPU</text>
+  <text x="275.0" y="573" text-anchor="middle" class="node-tool">no local slicing or renders here</text></g>
+
+  <rect x="570" y="130" width="470" height="520" rx="16" fill="none" stroke="#6fd1b4" stroke-width="1.6"/>
+  <text x="588" y="158" class="section-num">B</text>
+  <text x="616" y="158" class="section-name">// MAC</text>
+  <text x="588" y="176" class="section-desc">Apple silicon · interactive CAD, generative, slicing</text>
+
+  <g><rect x="594" y="196" width="422" height="66" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
+  <text x="805.0" y="215" text-anchor="middle" class="node-type">INTERACTIVE · PROVEN</text>
+  <text x="805.0" y="236" text-anchor="middle" class="node-title">SolidCraft</text>
+  <text x="805.0" y="253" text-anchor="middle" class="node-tool">Rust CAD · MCP server · STEP/STL/3MF export</text></g>
+
+  <g><rect x="594" y="276" width="422" height="66" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
+  <text x="805.0" y="295" text-anchor="middle" class="node-type">GENERATIVE</text>
+  <text x="805.0" y="316" text-anchor="middle" class="node-title">Hunyuan3D-2.0 shape-only</text>
+  <text x="805.0" y="333" text-anchor="middle" class="node-tool">Apple GPU (MPS) · transformers 4.49 pin</text></g>
+
+  <g><rect x="594" y="356" width="422" height="66" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
+  <text x="805.0" y="375" text-anchor="middle" class="node-type">SLICE HOST</text>
+  <text x="805.0" y="396" text-anchor="middle" class="node-title">Bambu Studio CLI</text>
+  <text x="805.0" y="413" text-anchor="middle" class="node-tool">pinned 2.9.2.65 · X1 Carbon profiles</text></g>
+
+  <g><rect x="594" y="436" width="422" height="66" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="805.0" y="455" text-anchor="middle" class="node-type">JOB RUNNER</text>
+  <text x="805.0" y="476" text-anchor="middle" class="node-title">Remote operator</text>
+  <text x="805.0" y="493" text-anchor="middle" class="node-tool">runs the jobs, returns files with checksums</text></g>
+
+  <rect x="1080" y="130" width="160" height="520" rx="16" fill="none" stroke="rgba(245,239,224,0.2)" stroke-width="1.6" stroke-dasharray="3 6"/>
+  <text x="1098" y="158" class="section-num">C</text>
+  <text x="1126" y="158" class="section-name">DESKTOP</text>
+  <text x="1098" y="176" class="section-desc">Off the pipeline</text>
+
+  <g opacity="0.55"><rect x="1100" y="196" width="120" height="66" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="1160.0" y="215" text-anchor="middle" class="node-type">OPTIONAL</text>
+  <text x="1160.0" y="236" text-anchor="middle" class="node-title">Fusion 360</text>
+  <text x="1160.0" y="253" text-anchor="middle" class="node-tool">hands-on only</text></g>
+
+  <line x1="510" y1="320" x2="568" y2="320" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
+  <line x1="568" y1="400" x2="512" y2="400" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <text x="594" y="548" class="node-type">FILE TRANSFER</text>
+  <text x="594" y="570" class="legend">Build server to Mac: commit-pinned raw URL (the repo is public)</text>
+  <text x="594" y="592" class="legend">Mac to build server: brief read-only serve</text>
+  <text x="594" y="614" class="legend">Every hop carries SHA256SUMS; the receiver checks them</text>
+  <line x1="90" y1="700" x2="130" y2="700" stroke="#e6a562" stroke-width="2"/>
+  <text x="140" y="704" class="legend">Build server</text>
+  <line x1="260" y1="700" x2="300" y2="700" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="310" y="704" class="legend">Mac</text>
+  <text x="640" y="740" text-anchor="middle" class="footnote">Slicing lives on the Mac so a browser engine stays off the Linux server.</text>
+</svg>
