@@ -18,7 +18,7 @@ when this agent's unit started (07:00:03 UTC = 03:00 EDT).
 ## The real defect: it was a FALSE GREEN on the one port anyone would probe
 
 The relay bound `127.0.0.1:9876` **first** and only discovered its target was dead **per
-connection** — the target being `host.docker.internal`, the Jinn/Docker-era name CLAUDE.md gap 1
+connection** — the target being `host.docker.internal`, a devcontainer-era name CLAUDE.md gap 1
 already records as wrong. Measured consequence:
 
 | probe | result |

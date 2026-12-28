@@ -2,7 +2,7 @@
 # Relay 127.0.0.1:9876 -> $FUSION_BRIDGE_HOST:$FUSION_BRIDGE_PORT, then exec the MCP server.
 # The fusion360-mcp Python server always connects to localhost:9876 (hardcoded in the lib).
 #
-# 2026-10-28: the default target `host.docker.internal` is a Jinn/Docker-era name that does NOT
+# 2026-10-28: the default target `host.docker.internal` is a devcontainer-era name that does NOT
 # resolve on the build server (measured: NXDOMAIN). It is deliberately NOT repointed. The real Fusion
 # bridge target is the workstation running Fusion (see CLAUDE.md gap 1); the workstation is a confirm-first
 # box, so standing up an outbound relay to it is a GATED action, not a code edit. Whoever holds
