@@ -53,7 +53,7 @@ The owner measured the glass at **5.7 mm** and supplied a known-good project of 
 Support layout matches v6 (the same leg-tip trees and small islands, plus one 2 mm fragment).
 
 ## v7b: the same mount, re-sliced as "High Temp Plate" (2026-12-28, ACCEPTED, SUPERSEDES v7's mount)
-The owner's plate is a **WhamBam 258×258 PEX** plate, which maps to Bambu's **High Temp Plate** (the owner's own
+The owner's plate is a third-party **PEX** plate, which maps to Bambu's **High Temp Plate** (the owner's own
 reference project already declared it). v7's Textured PEI label tripped the printer's plate-mismatch check.
 The project differs from v7's in **one key** (`curr_bed_type`).
 - ⚠ **The plate label is NOT purely cosmetic.** For Textured PEI, the start G-code also applies `G29.1 Z-0.04`

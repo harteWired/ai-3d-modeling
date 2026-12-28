@@ -4,8 +4,8 @@
     project_3mf.py coupons --settings-from <ref.3mf> [--overlay <tuning.json>] --bed-type <name> --out <dst.3mf>
 
 * `--bed-type` is REQUIRED, never defaulted: the declared plate must match what is physically on the
-  printer, or the X1C's plate check flags the print. The owner's plate is a WhamBam 258x258 Flexi Plate
-  with a PEX surface -> Bambu "High Temp Plate" (see ../print-tuning.json `_plate`).
+  printer, or the X1C's plate check flags the print. A third-party PEX plate maps to Bambu
+  "High Temp Plate" (see ../print-tuning.json `_plate`).
 
 * `--settings-from`: a REFERENCE project (Bambu Studio or OrcaSlicer). Its fully-resolved
   Metadata/project_settings.config is embedded, so the slice runs in the owner's real environment
