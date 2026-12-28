@@ -43,3 +43,13 @@ height, a corexy machine) and the start sequence (G29 bed levelling, M620 AMS ha
 temperature). Reason: the first headless slices silently fell back to the CLI's **defaults**, because
 the machine profile's `inherits` chain was not resolved. That gave a 200×200 bed, a 35 °C Cool-Plate bed
 temperature, no bed levelling and no AMS load, and the file looked perfectly normal.
+
+## ⚠ Reading the labels: FLIP THE COUPON (known defect, fix in the next generation)
+Each coupon's clearance (0.30 / 0.40 / 0.50) is debossed 0.6 mm into the bridge. The coupon prints
+**bridge-down**, so the label is on the **bed-side face**, hidden from a top view. On the first real print
+it was read as "not marked". **Flip the coupon over to read it.** On the plate they print left to right as
+0.30 / 0.40 / 0.50.
+Next generation: put the mark on a face that is visible as printed and clear of the glass-contact faces
+(the outer face of the outside leg, or the top of a leg), and add a notch count (1/2/3) so it reads on
+same-colour PLA by touch or at a glance. That is a geometry change, so the locked coupon tests must be
+re-derived, re-reviewed and re-tagged.

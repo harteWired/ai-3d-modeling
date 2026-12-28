@@ -64,3 +64,8 @@ The project differs from v7's in **one key** (`curr_bed_type`).
 - **The toolpaths differ in ~4.4k lines (path order and start points, z 14.9–104.5)**, and the filament per
   (layer, feature) is identical in all 2,905 cells (to < 0.005 mm), so the geometry is unchanged. Two slices of the
   same project are **not byte-reproducible** in this slicer; compare extrusion per layer, not bytes.
+
+### v7 coupons, as printed: label usability (2026-12-28)
+The coupons printed fine, but their labels were read as **"not marked"**: the deboss is on the **bed-side**
+face, because the coupon prints bridge-down. They are correct and readable once flipped. Logged as a
+next-generation fix in `glass-fit-coupon.md` and `glass_clip_coupon.py`: a mark on a visible face, plus a notch count.

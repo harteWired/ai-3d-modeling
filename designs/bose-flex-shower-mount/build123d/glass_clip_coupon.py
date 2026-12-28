@@ -4,6 +4,15 @@ Three short slices of the exact glass-clip profile, one per fit_clearance, each 
 its clearance. Slide each onto the real door's top edge and pick the one that goes on with firm hand
 pressure, holds without rattling, and comes off without a tool. That value becomes `fit_clearance`
 for the full part. Same GlassClipParams code path as the mount, so the coupon cannot drift from it.
+
+⚠ KNOWN USABILITY DEFECT (first real print, 2026-12-28): the label is debossed into the TOP of the
+bridge in this model frame, and the coupon prints BRIDGE-DOWN (print_orient.py), so the label ends up
+on the BED face: correct, but invisible from above, and read as "not marked". Flip the coupon to read it.
+NEXT GENERATION: put the mark on a face that is visible as printed, and away from the glass-contact
+faces: the OUTER face of the outside leg (a vertical wall prints text cleanly), or the top of a leg.
+On same-colour PLA, also add a NOTCH COUNT (1/2/3 notches on the outer leg tip for 0.30/0.40/0.50):
+legible by touch and at a glance. Changing the label changes the coupon geometry, so re-derive the
+locked coupon tests and get them re-reviewed and re-tagged.
 """
 import sys
 from dataclasses import replace
@@ -37,11 +46,18 @@ def coupon(clearance: float):
 
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent / "output"
+    # export_part() always writes output/build-report.json, which is the MOUNT's report in this shared
+    # output dir. Each coupon's report is renamed away below, so without this the mount's report was
+    # silently deleted on every coupon build. Keep it and put it back.
+    mount_report = out / "build-report.json"
+    kept = mount_report.read_bytes() if mount_report.exists() else None
     plate = None
     for i, c in enumerate(CLEARANCES):
         part, p = coupon(c)
         export_part(part, out, f"glass-coupon-{c:.2f}")
         (out / "build-report.json").rename(out / f"glass-coupon-{c:.2f}.build-report.json")
+        if kept is not None:
+            mount_report.write_bytes(kept)
         placed = Pos((i - 1) * SPACING, 0, 0) * part
         plate = placed if plate is None else plate + placed
         print(f"coupon {c:.2f}: gap {p.gap:.2f} mm, rib gap {p.rib_gap:.2f} mm "
