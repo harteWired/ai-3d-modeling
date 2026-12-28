@@ -51,3 +51,16 @@ The owner measured the glass at **5.7 mm** and supplied a known-good project of 
 | estimate | 4 h 08 min, 100.9 g, 671 layers @ 0.16 | 35 min, 9.5 g |
 
 Support layout matches v6 (the same leg-tip trees and small islands, plus one 2 mm fragment).
+
+## v7b: the same mount, re-sliced as "High Temp Plate" (2026-12-28, ACCEPTED, SUPERSEDES v7's mount)
+The owner's plate is a **WhamBam 258×258 PEX** plate, which maps to Bambu's **High Temp Plate** (the owner's own
+reference project already declared it). v7's Textured PEI label tripped the printer's plate-mismatch check.
+The project differs from v7's in **one key** (`curr_bed_type`).
+- ⚠ **The plate label is NOT purely cosmetic.** For Textured PEI, the start G-code also applies `G29.1 Z-0.04`
+  (a textured-plate Z offset), and the High Temp version does not. Same 55 °C bed. The v7 coupons, already
+  printing, carry that −0.04 mm first-layer offset. Their glass-contact walls start 3 mm up, so the fit is unaffected.
+- **Re-gated:** `machine --expect-plate "High Temp Plate"` 7/7 (control: expecting Textured PEI on the same file
+  FAILS), `slot --glass 5.7` 0 support segments in every band with leg tips supported (1550 / 1552), `legs` 99.5 %.
+- **The toolpaths differ in ~4.4k lines (path order and start points, z 14.9–104.5)**, and the filament per
+  (layer, feature) is identical in all 2,905 cells (to < 0.005 mm), so the geometry is unchanged. Two slices of the
+  same project are **not byte-reproducible** in this slicer; compare extrusion per layer, not bytes.
