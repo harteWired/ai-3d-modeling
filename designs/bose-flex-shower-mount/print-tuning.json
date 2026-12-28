@@ -1,4 +1,5 @@
 {
+  "_plate": "NOT an overlay key (pass it as project_3mf.py --bed-type, which is required). The owner's plate is a WhamBam 258x258 Flexi Plate with a PEX build surface; per WhamBam's Bambu setup guide PEX maps to the Bambu 'High Temp Plate' profile (bed ~55 C for PLA; Textured PEI is only for their powder-coated ULTEM plates). It is third-party, so the X1C cannot auto-detect it: build-plate detection must be dismissed at print start, or disabled (disabling has a Z-offset-on-resume trade-off). Declaring Textured PEI triggered the printer's plate-mismatch flag.",
   "_why": "Part tuning for the upright Bose mount (WM#5992, accepted v6 slice), applied ON TOP of the owner's reference process. Everything not listed rides his settings unchanged.",
   "layer_height": "0.16",
   "wall_loops": "5",

@@ -1,7 +1,11 @@
 """Build slicer PROJECT .3mf files for the Bose mount and the glass-fit coupons.
 
-    project_3mf.py mount   --settings-from <ref.3mf> [--overlay <tuning.json>] [--bed-type <name>] --out <dst.3mf>
-    project_3mf.py coupons --settings-from <ref.3mf> [--bed-type <name>] --out <dst.3mf>
+    project_3mf.py mount   --settings-from <ref.3mf> [--overlay <tuning.json>] --bed-type <name> --out <dst.3mf>
+    project_3mf.py coupons --settings-from <ref.3mf> [--overlay <tuning.json>] --bed-type <name> --out <dst.3mf>
+
+* `--bed-type` is REQUIRED, never defaulted: the declared plate must match what is physically on the
+  printer, or the X1C's plate check flags the print. The owner's plate is a WhamBam 258x258 Flexi Plate
+  with a PEX surface -> Bambu "High Temp Plate" (see ../print-tuning.json `_plate`).
 
 * `--settings-from`: a REFERENCE project (Bambu Studio or OrcaSlicer). Its fully-resolved
   Metadata/project_settings.config is embedded, so the slice runs in the owner's real environment
@@ -164,7 +168,8 @@ def arg(name, default=None):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("mount", "coupons") or not arg("--settings-from") or not arg("--out"):
+    if (len(sys.argv) < 2 or sys.argv[1] not in ("mount", "coupons") or not arg("--settings-from")
+            or not arg("--out") or not arg("--bed-type")):
         print(__doc__, file=sys.stderr); return 2
     overlay = json.loads(Path(arg("--overlay")).read_text()) if arg("--overlay") else {}
     overlay = {k: v for k, v in overlay.items() if not k.startswith("_")}       # "_why" etc. are notes

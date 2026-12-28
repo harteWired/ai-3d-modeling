@@ -12,6 +12,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 | Glass thickness | **5.7 mm, MEASURED by Matt** (WM#5997, consistent at several spots) — PARAMETRIC `glass_thickness` | was the 6.35 (1/4") placeholder |
 | Speaker | **SoundLink Flex (2nd Gen)** (Matt's, confirmed): **201.4 W × 90.4 H × 52.3 D mm**, ~0.6 kg | Bose's own spec, 7.93 × 3.56 × 2.06 in, converted exactly (NOT rounded down, which would eat the fit). The original 2021 Flex is ~200 × 91 × 53. All PARAMETRIC: Matt measures his unit |
 | Printer | Bambu X1C, 0.4 nozzle | repo default |
+| Build plate | **WhamBam 258×258 Flexi Plate, PEX surface → Bambu "High Temp Plate"** (~55 °C for PLA) | identified from Matt's receipt (WM#6016). Per WhamBam's Bambu setup guide, PEX maps to High Temp Plate (or Smooth PEI); Textured PEI is only for their powder-coated ULTEM plates. Declaring Textured PEI tripped the X1C's plate-mismatch flag. ⚠ Third-party plate: the X1C cannot auto-detect it, so build-plate detection must be dismissed at print start, or disabled (disabling has a Z-offset-on-resume trade-off). Pass it explicitly: `project_3mf.py --bed-type "High Temp Plate"` (required, never defaulted) |
 
 ## Parametric knobs (`GlassClipParams` in `build123d/glass_clip.py`)
 
