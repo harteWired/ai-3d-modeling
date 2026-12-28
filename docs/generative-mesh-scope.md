@@ -20,12 +20,12 @@ A generated mesh is never trusted for geometry that has to fit something. Concre
 
 | stage | tool | status |
 |---|---|---|
-| image → raw mesh (local, free) | Hunyuan3D shape-only on **Hephaestus** (M4 Max, MPS/MLX), run by hephaestus-master | **GO given; waiting on first run.** Env staged in a throwaway dir; launch gated on ≥80 GB free and no co-resident 122b/72b. Model order: MLX 2.1 port → official 2.0 shapegen → community Mac port. **Not TRELLIS.2** (CUDA-only). |
-| transfer | fleet scp → `designs/genmesh-proof/inbox/hunyuan3d/run-NN/` (gitignored) + `SHA256SUMS` | agreed |
-| cleanup ("Blender" step) | `python/mesh_ingest.py`: trimesh + manifold3d + voxel remesh | **built, RED-proven on a synthetic stand-in.** Blender is installed on **neither** Grimnir nor Hephaestus. A scripted, deterministic cleanup replaces it, and Blender stays optional for hand sculpting. |
+| image → raw mesh (local, free) | Hunyuan3D shape-only on **the Mac** (Apple silicon, MPS/MLX) | **GO given; waiting on first run.** Env staged in a throwaway dir; launch gated on ≥80 GB free and no co-resident 122b/72b. Model order: MLX 2.1 port → official 2.0 shapegen → community Mac port. **Not TRELLIS.2** (CUDA-only). |
+| transfer | scp → `designs/genmesh-proof/inbox/hunyuan3d/run-NN/` (gitignored) + `SHA256SUMS` | agreed |
+| cleanup ("Blender" step) | `python/mesh_ingest.py`: trimesh + manifold3d + voxel remesh | **built, RED-proven on a synthetic stand-in.** Blender is installed on **neither** the build server nor the Mac. A scripted, deterministic cleanup replaces it, and Blender stays optional for hand sculpting. |
 | + mechanical interface | `designs/genmesh-proof/build123d/genmesh_proof.py` (40 mm plinth, 2× 6×3 mm magnet pockets, +0.15 press-fit, 0.6 bed chamfer) | **built**, chamfer verified by volume (22.39 mm³ removed = analytic) |
 | validate | `python/geomtest.py` (locked interface tests) + `python/geometry_analyze.py` | **16/16 PASS on stand-in.** RED: pockets not cut → 5 FAIL, rc=1. Overhangs on 20% of surface → supports needed (expected for organic). |
-| slice | Bambu Studio 2.9.2.65 headless CLI on **Hephaestus** (run by hephaestus-master) | **Control slice of the stand-in PASSES, cross-checked from Grimnir:** 243 layers (counted in the G-code), Z 0.2→48.6, 12.30 g, 28 min, tree supports, embedded md5 OK. The mesh inside the 3mf is identical to ours (102,024 tris, 27,691.9 mm³) and the only transform is a Z-rotation, so orientation is kept. **Real part (run-01): sliced, interface verified in toolpaths** (below). |
+| slice | Bambu Studio 2.9.2.65 headless CLI on **the Mac** | **Control slice of the stand-in PASSES, cross-checked from the build server:** 243 layers (counted in the G-code), Z 0.2→48.6, 12.30 g, 28 min, tree supports, embedded md5 OK. The mesh inside the 3mf is identical to ours (102,024 tris, 27,691.9 mm³) and the only transform is a Z-rotation, so orientation is kept. **Real part (run-01): sliced, interface verified in toolpaths** (below). |
 
 Texturing is out of scope by design. FDM here is single-colour, and Hunyuan's texture stage needs
 CUDA (custom rasterizer + xformers) anyway.
@@ -41,7 +41,7 @@ CUDA (custom rasterizer + xformers) anyway.
    when solid/surface voxels < 3. RED-proven: `--close-mm 0.5` exits rc=3 `ERR:fill-leaked`, and
    no file is written. The normal run reads 15.4.
 
-## Slicing is blocked on Grimnir, and has never run here
+## Slicing is blocked on the build server, and has never run here
 
 `python/slicer_analyze.py` has never found a slicer on this host. It fails loudly (rc=2) rather
 than passing, so this is a known gap, not a false green. Every current Linux build of the candidate
@@ -54,27 +54,26 @@ installed:
   **Staged** at `.tools/orcaslicer-2.5.5/` (gitignored). It ships native **Bambu X1C** profiles,
   and `slicer_analyze.py` already searches `orca-slicer`.
 
-Unblock options, for persona/Matt to choose:
+Unblock options, for the owner to choose:
 - **(a) Root lane installs the runtime libraries** (`libwebkit2gtk-4.1-0`, GStreamer, ffmpeg and
   libsecret runtimes), then the staged Orca runs headless. This gives every design a real slice
   gate. It is a root change on a server and pulls in a browser engine, so it needs an owner decision.
-- **(b) Slice on Hephaestus**, if Bambu Studio or Orca is installed there (asked; macOS has the
+- **(b) Slice on the Mac**, if Bambu Studio or Orca is installed there (asked; macOS has the
   frameworks).
 - **(c) Status quo:** Matt slices in Bambu Studio by hand. The gate's slice step stays manual.
 
-**DECIDED 2026-12-27 (wintermute-persona): (b), slice on Hephaestus with Bambu Studio 2.9.2.65** (macOS-native, so it avoids the WebKitGTK problem). The installer is persona's archive at `/opt/fleet/archive/bambu-studio-20261227/` (sha256 `9e7b79a3…`, matches SHA256SUMS). The reason for not taking (a) is to keep WebKitGTK and a browser engine **off the Grimnir server**. (a) remains a fallback, with its footprint trade-off to go to Matt only if Grimnir itself must slice. (c) hand-slicing is the stopgap until (b) is wired. Plan: hephaestus-master installs it, then slices the stand-in as a CLI control, then the real proof part. Results return to `designs/genmesh-proof/inbox/slice/` with SHA256SUMS, and a slice with 0 layers or 0 g counts as a FAIL. (I had recommended (a), on the grounds that it would activate the slice gate on the host where every design is validated.)
+**DECIDED 2026-12-27: (b), slice on the Mac with Bambu Studio 2.9.2.65** (macOS-native, so it avoids the WebKitGTK problem). The installer is held in an internal archive with a recorded checksum. The reason for not taking (a) is to keep WebKitGTK and a browser engine **off the build server**. (a) remains a fallback, with its footprint trade-off to go to Matt only if the build server itself must slice. (c) hand-slicing is the stopgap until (b) is wired. Plan: the Mac gets it installed, then slices the stand-in as a CLI control, then the real proof part. Results return to `designs/genmesh-proof/inbox/slice/` with SHA256SUMS, and a slice with 0 layers or 0 g counts as a FAIL. (I had recommended (a), on the grounds that it would activate the slice gate on the host where every design is validated.)
 
 ### Run-01: the first real generated mesh (2026-12-27)
 
-- **Generation (hephaestus-master, measured, not assumed):** official Tencent Hunyuan3D-2.0 shapegen
+- **Generation (measured, not assumed):** official Tencent Hunyuan3D-2.0 shapegen
   (`hunyuan3d-dit-v2-0`, HF snapshot `9cd649ba`), octree 256, 50 steps, seed 1234. Input: the repo's
   `demo.png` (a penguin holding an "HY3D" sign on two poles). Device **`mps:0`**, **0** MPS→CPU fallback
   warnings, generation **150 s**, peak RSS 15.1 GB. Raw mesh: 316,616 faces.
 - ⛔ **Dependency pin is required:** `transformers==4.49.0`, `diffusers==0.32.2`. transformers 5.x
   renamed DINOv2's attention projections, so the checkpoint's image-encoder `state_dict` fails to load.
   Option (c), the MLX 2.1 port, is dead: its loader 404s on GitHub and PyPI.
-- **Transfer:** pulled over the tailnet. Tar sha plus all 6 per-file sums matched the values sent on
-  belfry.
+- **Transfer:** pulled over a private network. Tar sha plus all 6 per-file sums matched the values sent out of band.
 - **Ingest:** light repair was enough (2 degenerate faces and one 0.01% floater dropped). The result was
   a valid manifold, so **no voxel remesh** was needed and the surface is the generator's own, simplified
   316k → 38.9k tris (organic only). `--close-mm 0.5`, deliberately small: the mesh had 0 open edges, and
@@ -93,10 +92,10 @@ Unblock options, for persona/Matt to choose:
 
 ### Run-01 slice: the end-to-end proof is CLOSED (2026-12-27)
 
-**Pipeline:** image → Hunyuan3D-2.0 shape (Hephaestus, MPS) → `mesh_ingest.py` (Grimnir) → locked
-tests 16/16 → Bambu Studio X1C slice (Hephaestus) → toolpath verification (Grimnir).
+**Pipeline:** image → Hunyuan3D-2.0 shape (the Mac, MPS) → `mesh_ingest.py` (the build server) → locked
+tests 16/16 → Bambu Studio X1C slice (the Mac) → toolpath verification (the build server).
 
-- **The slicer's report** (relayed by hephaestus-master, and matching the files): exit 0, **242
+- **The slicer's report** (matching the files): exit 0, **242
   layers**, 27 min 17 s, **10.05 g = 8.75 g model + 1.30 g support**, tree supports. The 3mf embeds our
   exact mesh (38,860 tris, 16,551.89 mm³, 40 × 40 × 48.499). Its transforms are pure rotations (scale 1,
   det 1), so nothing was scaled. The slicer's object bbox of 55.94 mm is **supports standing on the bed
@@ -161,7 +160,7 @@ footprint. Only added material is unioned on, so never-thin regions keep the gen
   the union**: negligible islands are dropped and reported; a substantial disconnected body still
   refuses.
 
-### Slicing recipe (Hephaestus) and the false-success trap it avoids
+### Slicing recipe (the Mac) and the false-success trap it avoids
 
 ```
 BambuStudio --orient 0 --arrange 1 --slice 0 \
@@ -171,7 +170,7 @@ BambuStudio --orient 0 --arrange 1 --slice 0 \
 ```
 - ⛔ **The filament profile MUST be flattened.** Loaded by path, the leaf filament's `inherits` chain
   is NOT resolved, so `filament_density` is null and the slice **succeeds with 0.00 g**. That's a
-  plausible, wrong result at exit code 0. hephaestus-master caught it and fixed it by merging
+  plausible, wrong result at exit code 0. It was caught and fixed by merging
   `fdm_filament_common → fdm_filament_pla → Bambu PLA Basic @base → @BBL X1C` (child non-null wins,
   `inherits` dropped). Machine and process inherits do resolve.
 - `--orient 0` keeps our orientation (the plinth and magnet pockets are the bed face). `--arrange 1`
@@ -179,11 +178,8 @@ BambuStudio --orient 0 --arrange 1 --slice 0 \
 - **Acceptance is read from the `.gcode.3mf`, not from the slicer's log:** layer count (`; CHANGE_LAYER`),
   top Z, grams (`slice_info.config` weight), `support_used`, the embedded md5, and the embedded mesh
   compared against the STL we sent. A slice with 0 layers or 0 g is a FAIL.
-- Transfer: Grimnir→Hephaestus is a commit-pinned raw GitHub URL (the repo is public).
-  Hephaestus→Grimnir is a brief read-only tailnet HTTP serve that I pull from, with SHA256SUMS sent over
-  belfry. Taildrop was declined: receiving would need `tailscale set --operator=fleet`, which hands every
-  agent control of Grimnir's Tailscale. A durable write-only rrsync inbox will be scoped with persona
-  once routine slicing begins.
+- Transfer: build server to Mac is a commit-pinned raw GitHub URL (the repo is public).
+  Mac to build server is a brief read-only HTTP serve that the build server pulls from, with checksums sent out of band. A durable write-only inbox will be scoped once routine slicing begins.
 
 ## Cloud options: FLAGGED for Matt, not signed up
 
@@ -192,7 +188,7 @@ BambuStudio --orient 0 --arrange 1 --slice 0 \
 | access | API requires a **Pro-tier or higher subscription**; prepaid credits | API key; credit packs. Also resold per-run via fal.ai / WaveSpeed |
 | image→3D cost | **20 credits** mesh-only, 30 with 2K/4K texture, 35 with 8K (API docs). Newer-model pages show 25–30. **The docs disagree with each other.** | official blog: **40 credits** standard (+10 texture). Resellers: **$0.30–$1.00 per run**. Sources disagree. |
 | we'd need | an account + subscription, API key stored via `secrets set <ns> <key> -`, a monthly cap | same, or a fal.ai account |
-| trade-offs vs local | likely better shape quality and faster; **source images leave the fleet** (privacy); texture is paid-for but unused for FDM | same |
+| trade-offs vs local | likely better shape quality and faster; **source images leave our machines** (privacy); texture is paid-for but unused for FDM | same |
 
 ⚠ **Prices are not verified on an official live price page.** The figures come from docs and
 reseller listings that disagree. Check meshy.ai/pricing and Tripo's developer console before
@@ -208,6 +204,6 @@ budgeting. Decide only after the free local path shows whether its quality is en
   must state the intended height.
 - **Thin features:** whiskers, fingers and similar may fall under 0.4 mm nozzle width. The remesh
   pitch is 0.25 mm. Gate on `geometry_analyze.py` thin_walls once real meshes arrive.
-- **Not done yet:** a real generated mesh (waiting on the Hephaestus run); a slice (blocked);
+- **Not done yet:** a real generated mesh (waiting on the Mac run); a slice (blocked);
   non-author review of `geometry-tests/genmesh-proof.json` (same as the pilot tags). **No
-  `geomtest-approved/genmesh-proof` tag was created**, per persona's "don't self-promote".
+  `geomtest-approved/genmesh-proof` tag was created**, per the review rule against self-approval.
