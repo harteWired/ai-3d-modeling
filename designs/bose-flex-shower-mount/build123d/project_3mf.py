@@ -20,7 +20,7 @@
   them as overhanging walls and fills the slot with tree support; measured across five slices. The
   blocker spans each slot from just above the outside-leg tips (model z -19.8) to just above the ceiling,
   so the leg tips' own support stays allowed. Generated from the SAME parameters as the part.
-* COUPONS: the three fit coupons (0.30/0.40/0.50 clearance), bridge-down, in a row on one plate.
+* COUPONS: the fit coupons (glass_clip_coupon.CLEARANCES, low to high, left to right), bridge-down, in a row.
 Deterministic: UUIDs derive from names and zip timestamps are fixed, so equal inputs give equal bytes.
 """
 import json
@@ -41,7 +41,8 @@ CONNECTION_KEYS = {"print_host", "print_host_webui", "printhost_apikey", "printh
                    "printhost_user", "printhost_password", "printhost_authorization_type",
                    "printhost_ssl_ignore_revoke", "host_type", "bbl_use_printhost", "dev_id", "access_code",
                    "printer_sn", "device_id"}
-COUPON_CLEARANCES = ("0.30", "0.40", "0.50")
+from glass_clip_coupon import CLEARANCES  # noqa: E402  (single source for the coupon set)
+COUPON_CLEARANCES = tuple(f"{c:.2f}" for c in CLEARANCES)
 COUPON_PITCH = 40.0                                    # mm between coupon centres: 15 mm part + 2 x 10 mm brim (his setting) + 5 mm, so brims do not fuse
 
 

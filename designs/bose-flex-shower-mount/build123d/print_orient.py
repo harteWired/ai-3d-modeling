@@ -6,13 +6,17 @@
 * Mount: already upright as installed (cradle floors are the bed face). Copied as-is.
 A rigid rotation only: volume and extents are asserted unchanged, and z_min is asserted on the bed.
 """
+import sys
 from pathlib import Path
 import numpy as np
 import trimesh
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glass_clip_coupon import CLEARANCES  # noqa: E402  (single source for the coupon set)
+
 out = Path(__file__).resolve().parent / "output"
 pr = out / "print"; pr.mkdir(exist_ok=True)
-for c in ("0.30", "0.40", "0.50"):
+for c in (f"{v:.2f}" for v in CLEARANCES):
     m = trimesh.load(out / f"glass-coupon-{c}.stl")
     f = m.copy(); f.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
     f.apply_translation([0, 0, -f.bounds[0][2]])

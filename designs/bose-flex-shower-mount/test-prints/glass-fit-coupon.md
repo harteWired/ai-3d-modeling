@@ -6,14 +6,14 @@ accuracy. Three 15 mm slices of the exact production profile (`glass_clip.py`, s
 it in ~25 min of printing, for a few grams instead of a full part.
 
 ## Measure first
-Caliper the glass at the top edge, in 3 places along the door. If it isn't 6.35 ± 0.05, regenerate
-with the real value:
+Caliper the glass at the top edge, in 3 places along the door. The default is the owner's measured
+5.7 mm; for another pane, regenerate with the real value:
 `.venv/bin/python designs/bose-flex-shower-mount/build123d/glass_clip_coupon.py --glass <mm>`
 
 ## Print
 | | |
 |---|---|
-| Files | `build123d/output/glass-coupon-0.30.stl`, `-0.40.stl`, `-0.50.stl` (the value is debossed on top) |
+| Files | `build123d/output/glass-coupon-<c>.stl` for each `CLEARANCES` value in `glass_clip_coupon.py` (generation 2: **0.15 / 0.20 / 0.25**). The value is debossed on the outside leg's outer face, upright as printed |
 | Orientation | **bridge DOWN on the bed** (U opening upward), so the channel walls print as clean vertical perimeters and the gap is set by XY accuracy, not by layer stair-stepping |
 | Material | PETG ideally (that's what the real part is). PLA is fine for a first pass, but it's stiffer (see Read) |
 | Settings | 0.20 mm layers, 4+ walls, 40% infill, no supports needed (only the 45° lead-ins overhang) |
@@ -27,14 +27,16 @@ For each coupon, slide it straight down over the top edge, at the spot where the
 | Slides freely, rattles, or tilts | too loose |
 
 **Read:** take the tightest coupon that still installs and removes by hand. Its label is your
-`fit_clearance`. If 0.30 is still loose, or 0.50 still tight, regenerate around the edge value
-(e.g. `CLEARANCES = (0.20, 0.25, 0.30)`). If you picked in PLA and it was borderline, print that one
+`fit_clearance`. If the tightest is still loose, or the loosest still tight, regenerate around the edge
+value by editing `CLEARANCES` (then re-derive the locked coupon test, below). If you picked in PLA and it was borderline, print that one
 value in PETG and confirm, because PETG flexes more.
 
 ## Locked dimensional gate (before printing anything)
-`.venv/bin/python -I python/geomtest.py geometry-tests/bose-glass-coupon.json --stl <coupon-0.40.stl> --step <...step>`
-pins the 0.40 coupon's gap faces and rib faces at ±0.03 mm. It is **discriminating:** the 0.30 and
-0.50 coupons FAIL it (5 checks each), so a wrong-clearance file can't pass as the right one.
+`bin/geomtest.sh bose-glass-coupon <coupon-0.20.stl> <...step>` pins the MIDDLE coupon (`COUPON_CLR` in
+`python/derive_bose_tests.py`, generation 2: 0.20) at ±0.01 mm on its gap and rib faces, and its outer width at ±0.02.
+It is **discriminating:** the neighbouring coupons FAIL it (5 checks each, in opposite directions), so a
+wrong-clearance file can't pass as the right one. The probe offset must stay below the per-face step
+between coupons (0.025 mm for 0.05 mm steps). Changing `CLEARANCES` means re-deriving this file and moving the tag.
 
 ## ⛔ Before printing ANY sliced file: machine-config acceptance
 `python -I python/verify_slice.py machine <file.gcode.3mf>` must exit **0** ("ACCEPTABLE FOR A REAL
@@ -44,12 +46,11 @@ temperature). Reason: the first headless slices silently fell back to the CLI's 
 the machine profile's `inherits` chain was not resolved. That gave a 200×200 bed, a 35 °C Cool-Plate bed
 temperature, no bed levelling and no AMS load, and the file looked perfectly normal.
 
-## ⚠ Reading the labels: FLIP THE COUPON (known defect, fix in the next generation)
-Each coupon's clearance (0.30 / 0.40 / 0.50) is debossed 0.6 mm into the bridge. The coupon prints
-**bridge-down**, so the label is on the **bed-side face**, hidden from a top view. On the first real print
-it was read as "not marked". **Flip the coupon over to read it.** On the plate they print left to right as
-0.30 / 0.40 / 0.50.
-Next generation: put the mark on a face that is visible as printed and clear of the glass-contact faces
-(the outer face of the outside leg, or the top of a leg), and add a notch count (1/2/3) so it reads on
-same-colour PLA by touch or at a glance. That is a geometry change, so the locked coupon tests must be
-re-derived, re-reviewed and re-tagged.
+## Labels and the fit history
+- **Generation 1 (0.30 / 0.40 / 0.50):** the label was debossed into the bridge, which prints on the **bed side**
+  (bridge-down), so it read as "not marked" until flipped. On 5.7 mm glass the owner picked **0.30 as the
+  tightest, and still a little loose**: the grip rib held at one line and the clip rocked in the free channel
+  (0.15 mm/side). One rib line per leg near the tip is a pivot; the walls must take out the rock.
+- **Generation 2 (0.15 / 0.20 / 0.25):** a tighter sweep, and the label moved to the **outer face of the outside
+  leg** (0.4 mm deboss), clear of every glass-contact face and readable as printed. Left to right on the plate:
+  0.15 / 0.20 / 0.25. All three keep the rib squeeze inside the glass guard (rib gap > glass − 0.5 mm).

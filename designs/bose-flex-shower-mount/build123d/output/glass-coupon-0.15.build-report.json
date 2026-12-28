@@ -1,31 +1,31 @@
 {
-  "name": "glass-coupon-0.50",
+  "name": "glass-coupon-0.15",
   "backend": "build123d",
   "brep": {
     "valid": true,
-    "volume_mm3": 2448.7594,
+    "volume_mm3": 2434.5064,
     "bbox": {
       "x": 15.0,
-      "y": 12.6,
+      "y": 12.25,
       "z": 23.0
     },
     "bbox_min": [
       -7.5,
-      -6.3,
+      -6.125,
       -20.0
     ],
-    "faces": 84
+    "faces": 78
   },
   "mesh": {
     "angular_tolerance_rad": 0.05,
     "max_chord_sag_per_mm_radius": 0.000312,
-    "triangles": 25680,
+    "triangles": 12586,
     "degenerate_faces_dropped": 0,
     "watertight": true,
-    "volume_mm3": 2448.7575
+    "volume_mm3": 2434.504
   },
   "files": {
-    "step": "glass-coupon-0.50.step",
-    "stl": "glass-coupon-0.50.stl"
+    "step": "glass-coupon-0.15.step",
+    "stl": "glass-coupon-0.15.stl"
   }
 }

@@ -1,6 +1,6 @@
 {
   "design": "bose-glass-coupon",
-  "provenance": "DERIVED by python/derive_bose_tests.py: the 0.40 coupon at glass_thickness 5.7 (Matt's MEASURED pane): gap 6.10 (half 3.0500000000000003), rib gap 5.60; fit faces +/-0.03, tighter than the 0.05 mm/face step between coupon variants, so the 0.30 and 0.50 coupons must FAIL this file.",
+  "provenance": "DERIVED by python/derive_bose_tests.py: the 0.20 coupon (generation 2: 0.15 / 0.20 / 0.25) at glass_thickness 5.7 (Matt's MEASURED pane): gap 5.90 (half 2.950), rib gap 5.40; fit faces +/-0.01, tighter than the 0.025 mm/face step between gen-2 coupons, so the 0.15 and 0.25 coupons must FAIL this file. The label moved to the outside leg's outer face (0.4 mm deboss, clear of every probe).",
   "checks": [
     {
       "id": "watertight",
@@ -14,11 +14,11 @@
       "tol": 0.05
     },
     {
-      "id": "bbox.y outer width = 6.10 + 2x3.2",
+      "id": "bbox.y outer width = 5.90 + 2x3.2",
       "type": "bbox",
       "axis": "y",
-      "expect": 12.5,
-      "tol": 0.05
+      "expect": 12.3,
+      "tol": 0.02
     },
     {
       "id": "bbox.z = 20 leg + 3 bridge",
@@ -32,7 +32,7 @@
       "type": "point",
       "p": [
         0,
-        -3.02,
+        -2.94,
         -10
       ],
       "inside": false
@@ -42,7 +42,7 @@
       "type": "point",
       "p": [
         0,
-        -3.08,
+        -2.96,
         -10
       ],
       "inside": true
@@ -52,7 +52,7 @@
       "type": "point",
       "p": [
         0,
-        3.02,
+        2.94,
         -10
       ],
       "inside": false
@@ -62,7 +62,7 @@
       "type": "point",
       "p": [
         0,
-        3.08,
+        2.96,
         -10
       ],
       "inside": true
@@ -72,7 +72,7 @@
       "type": "point",
       "p": [
         0,
-        -2.77,
+        -2.69,
         -16.0
       ],
       "inside": false
@@ -82,7 +82,7 @@
       "type": "point",
       "p": [
         0,
-        -2.83,
+        -2.71,
         -16.0
       ],
       "inside": true
@@ -92,7 +92,7 @@
       "type": "point",
       "p": [
         0,
-        2.77,
+        2.69,
         -16.0
       ],
       "inside": false
@@ -102,7 +102,7 @@
       "type": "point",
       "p": [
         0,
-        2.83,
+        2.71,
         -16.0
       ],
       "inside": true
@@ -132,7 +132,7 @@
       "type": "point",
       "p": [
         0,
-        3.2,
+        3.1,
         -0.15
       ],
       "inside": false
@@ -142,7 +142,7 @@
       "type": "point",
       "p": [
         0,
-        3.2,
+        3.1,
         0.15
       ],
       "inside": true
@@ -152,7 +152,7 @@
       "type": "point",
       "p": [
         0,
-        -3.2,
+        -3.1,
         -0.15
       ],
       "inside": false
@@ -162,7 +162,7 @@
       "type": "point",
       "p": [
         0,
-        -3.2,
+        -3.1,
         0.15
       ],
       "inside": true
@@ -172,7 +172,7 @@
       "type": "point",
       "p": [
         0,
-        -3.65,
+        -3.55,
         -19.6
       ],
       "inside": false
@@ -182,7 +182,7 @@
       "type": "point",
       "p": [
         0,
-        3.65,
+        3.55,
         -19.6
       ],
       "inside": false
@@ -192,7 +192,7 @@
       "type": "point",
       "p": [
         0,
-        -4.95,
+        -4.85,
         -15
       ],
       "inside": true

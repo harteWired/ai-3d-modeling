@@ -16,7 +16,9 @@ OUT = Path(__file__).resolve().parents[1] / "geometry-tests"
 
 # ---------------------------------------------------------------- PARAMETERS (the spec)
 G = 5.7            # glass_thickness: MEASURED by Matt (WM#5997); was the 6.35 placeholder
-CLR = 0.40         # fit_clearance (total free gap)
+CLR = 0.40         # fit_clearance (total free gap) of the MOUNT
+COUPON_CLR = 0.20  # the coupon set's MIDDLE value (gen 2 = 0.15 / 0.20 / 0.25); the locked file pins this one
+COUPON_TOL = 0.01  # fit-face probe offset: < the 0.025 mm/face step between gen-2 coupons, so neighbours FAIL
 RIB = 0.25         # grip_rib protrusion per side
 LEG = 3.2          # leg_thickness
 BRIDGE = 3.0       # bridge_thickness
@@ -49,13 +51,13 @@ P = lambda i, x, y, z, ins: {"id": i, "type": "point", "p": [E(x), E(y), E(z)], 
 B = lambda i, ax, exp, tol: {"id": i, "type": "bbox", "axis": ax, "expect": E(exp), "tol": tol}
 
 
-def glass_checks(x):
+def glass_checks(x, h=h, rh=rh, t=0.03):
     zr = -LEG_DEPTH + RIB_FROM_TIP
     return [
-        P("GLASS gap outside face: air", x, -(h - 0.03), -10, False), P("GLASS gap outside face: leg", x, -(h + 0.03), -10, True),
-        P("GLASS gap inside face: air", x, h - 0.03, -10, False),     P("GLASS gap inside face: leg", x, h + 0.03, -10, True),
-        P("GLASS rib outside: air", -x, -(rh - 0.03), zr, False), P("GLASS rib outside: rib", -x, -(rh + 0.03), zr, True),
-        P("GLASS rib inside: air", -x, rh - 0.03, zr, False),     P("GLASS rib inside: rib", -x, rh + 0.03, zr, True),
+        P("GLASS gap outside face: air", x, -(h - t), -10, False), P("GLASS gap outside face: leg", x, -(h + t), -10, True),
+        P("GLASS gap inside face: air", x, h - t, -10, False),     P("GLASS gap inside face: leg", x, h + t, -10, True),
+        P("GLASS rib outside: air", -x, -(rh - t), zr, False), P("GLASS rib outside: rib", -x, -(rh + t), zr, True),
+        P("GLASS rib inside: air", -x, rh - t, zr, False),     P("GLASS rib inside: rib", -x, rh + t, zr, True),
         P("GLASS channel ceiling: open z=-0.1", x, 0, -0.1, False), P("GLASS bridge solid z=+0.1", x, 0, 0.1, True),
         P("GLASS inside corner NOTCH open just below the ceiling", x, h + 0.15, -0.15, False),
         P("GLASS ceiling ANCHORED over the inside notch (the bridge anchor)", x, h + 0.15, 0.15, True),
@@ -119,18 +121,20 @@ def mount():
 
 
 def coupon():
+    h = (G + COUPON_CLR) / 2; rh = h - RIB          # the COUPON's own slot, not the mount's
     c = [{"id": "watertight", "type": "watertight"},
          B("bbox.x coupon length", "x", 15.0, 0.05),
-         B(f"bbox.y outer width = {2 * h:.2f} + 2x{LEG}", "y", 2 * h + 2 * LEG, 0.05),
+         B(f"bbox.y outer width = {2 * h:.2f} + 2x{LEG}", "y", 2 * h + 2 * LEG, 0.02),
          B("bbox.z = 20 leg + 3 bridge", "z", LEG_DEPTH + BRIDGE, 0.05)]
-    c += glass_checks(0)
+    c += glass_checks(0, h, rh, COUPON_TOL)
     c += [P("LEAD-IN outside: air", 0, -(h + LEAD_IN / 2), -LEG_DEPTH + 0.4, False),
           P("LEAD-IN inside: air", 0, h + LEAD_IN / 2, -LEG_DEPTH + 0.4, False),
           P("leg solid above the lead-in", 0, -(h + LEG / 2 + 0.3), -15, True),
           {"id": "STEP exact solid agrees with STL", "type": "brep", "rel_tol": 0.005}]
-    prov = (f"DERIVED by python/derive_bose_tests.py: the 0.40 coupon at glass_thickness {G} (Matt's MEASURED pane): gap {2 * h:.2f} "
-            f"(half {h}), rib gap {2 * rh:.2f}; fit faces +/-0.03, tighter than the 0.05 mm/face step between coupon variants, so the "
-            f"0.30 and 0.50 coupons must FAIL this file.")
+    prov = (f"DERIVED by python/derive_bose_tests.py: the {COUPON_CLR:.2f} coupon (generation 2: 0.15 / 0.20 / 0.25) at glass_thickness "
+            f"{G} (Matt's MEASURED pane): gap {2 * h:.2f} (half {h:.3f}), rib gap {2 * rh:.2f}; fit faces +/-{COUPON_TOL}, tighter than "
+            f"the 0.025 mm/face step between gen-2 coupons, so the 0.15 and 0.25 coupons must FAIL this file. The label moved to "
+            f"the outside leg's outer face (0.4 mm deboss, clear of every probe).")
     return {"design": "bose-glass-coupon", "provenance": prov, "checks": c}
 
 
