@@ -12,7 +12,7 @@ cd ai-3d-modeling
 sudo bash setup.sh        # OpenSCAD + Xvfb + PrusaSlicer + Python venv
 uv pip install --python .venv/bin/python \
   -r requirements.txt -r requirements-build123d.txt -r requirements-genmesh.txt
-npm install && npm test   # Node tooling + verify the repo is healthy
+npm install            # Node tooling
 claude                    # launch Claude Code in the repo root
 ```
 
@@ -23,6 +23,9 @@ Design a wall bracket for a 35 mm conduit, two M4 screw holes 60 mm apart.
 ```
 
 Claude reads `CLAUDE.md` on launch, runs the spec, model, gate, review pipeline, and writes the result to `designs/<name>/`. Ask it to render or ship when you're happy.
+
+> [!NOTE]
+> `npm test` does not run the suite on Node 24, where `node --test test/` resolves the directory as a module. Use `node --test test/*.test.js`. The cube fixture is gitignored, so render it first: `xvfb-run -a openscad -o test/fixtures/cube-10mm.stl test/fixtures/cube-10mm.scad`.
 
 > [!NOTE]
 > `setup.sh` uses `apt-get`, so it targets Debian and Ubuntu. On other systems, install OpenSCAD, PrusaSlicer, and Python 3 yourself, then run `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` by hand. The build123d step needs [uv](https://docs.astral.sh/uv/).
@@ -125,7 +128,7 @@ node bin/validate.js designs/<name> --analyze-only   # analysis, skip render
 node bin/geometry-analyze.js designs/<name>          # mesh + slicer analysis
 node bin/strain-analyze.js designs/<name>            # closed-form bending stress (opt-in)
 node bin/check-assembly.js assemblies/<name>.json    # multi-part interference + fit
-npm test                                             # run the test suite
+node --test test/*.test.js                           # unit tests (render test/fixtures/cube-10mm.stl first)
 ```
 
 ## The printer
