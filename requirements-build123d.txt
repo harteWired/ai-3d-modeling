@@ -1,0 +1,8 @@
+# build123d pilot (WM#5971) — exact B-rep solids + STEP export, parallel to OpenSCAD.
+# Install:  uv pip install --python .venv/bin/python -r requirements.txt -r requirements-build123d.txt
+# Pinned EXACTLY: a CAD kernel upgrade can move geometry; bump deliberately and
+# re-run bin/b123d.sh on every build123d design (outputs are byte-reproducible,
+# so `git diff --stat designs/*/build123d/output` shows exactly what moved).
+# Note: 0.15.0 ships its own OCCT binding (`nanocct`), not `cadquery-ocp`.
+build123d==0.15.0
+nanocct==8.0.2.2      # the OCCT kernel binding itself — pinned so geometry cannot move under us

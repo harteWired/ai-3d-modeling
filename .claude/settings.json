@@ -4,5 +4,15 @@
       "command": "/workspace/projects/3d-printing/scripts/fusion-mcp-wrapper.sh",
       "args": []
     }
+  },
+  "permissions": {
+    "deny": [
+      "Edit(geometry-tests/**)",
+      "Write(geometry-tests/**)",
+      "Edit(python/geomtest.py)",
+      "Write(python/geomtest.py)",
+      "Edit(bin/geomtest.sh)",
+      "Write(bin/geomtest.sh)"
+    ]
   }
 }

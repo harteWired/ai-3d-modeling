@@ -1,0 +1,28 @@
+{
+  "design": "humidity-output-v2",
+  "provenance": "Values from designs/humidity-output-v2/spec.json (tolerances: spigotOD 0.3, boreID 0.5, foamGrooveDepth 0.2 -> 0.4 on diameter, z 1.0, default 2.0) and requirements.md lines 40-139 (OD 106, ID 96, taper 106->100 over z 54..62, ridge OD 114 with 45 deg underside, groove 2.5 deep z 25..44 + 45 deg top chamfer). Section-z expectations are linear interpolations of those stated profiles. NOT derived from any model output. External shark-fin tangential position is deliberately NOT pinned (not functional; the .scad has them 3 mm off-centre).",
+  "checks": [
+    {"id": "watertight", "type": "watertight"},
+    {"id": "bbox.x footprint", "type": "bbox", "axis": "x", "expect": 196.2, "tol": 2.0},
+    {"id": "bbox.y footprint", "type": "bbox", "axis": "y", "expect": 196.2, "tol": 2.0},
+    {"id": "bbox.z height", "type": "bbox", "axis": "z", "expect": 62.0, "tol": 1.0},
+    {"id": "flat on bed (z min)", "type": "bbox_min", "axis": "z", "expect": 0.0, "tol": 0.05},
+    {"id": "volume", "type": "volume_cm3", "min": 75, "max": 300},
+    {"id": "SPIGOT OD @z=50 (duct mating, < 107.6 ring ID)", "type": "radial", "z": 50, "band": [51, 56], "expect": 106.0, "tol": 0.3},
+    {"id": "SPIGOT OD @z=19 (above shark fins, below ridge)", "type": "radial", "z": 19, "band": [51, 54], "expect": 106.0, "tol": 0.3},
+    {"id": "BORE ID @z=50", "type": "radial", "z": 50, "band": [47.9, 49.0], "expect": 96.0, "tol": 0.5},
+    {"id": "ridge underside 45deg: OD @z=22 = 110", "type": "radial", "z": 22, "band": [53.5, 56.5], "expect": 110.0, "tol": 0.3},
+    {"id": "ridge OD @z=24.5 (stop, > 107.6)", "type": "radial", "z": 24.5, "band": [55, 58.5], "expect": 114.0, "tol": 0.3},
+    {"id": "foam groove floor OD @z=35", "type": "radial", "z": 35, "band": [49.5, 52.5], "expect": 101.0, "tol": 0.4},
+    {"id": "groove top chamfer 45deg: OD @z=45.25 = 103.5", "type": "radial", "z": 45.25, "band": [49.5, 53], "expect": 103.5, "tol": 0.4},
+    {"id": "lead-in taper OD @z=58 = 103", "type": "radial", "z": 58, "band": [49.5, 53], "expect": 103.0, "tol": 0.3},
+    {"id": "lead-in taper OD @z=61.5 = 100.375", "type": "radial", "z": 61.5, "band": [49.5, 52], "expect": 100.375, "tol": 0.3},
+    {"id": "bore open through plate", "type": "point", "p": [0, 0, 2], "inside": false},
+    {"id": "bore open mid-spigot", "type": "point", "p": [0, 0, 30], "inside": false},
+    {"id": "internal fin present @0deg", "type": "point", "p": [45, 0, 30], "inside": true},
+    {"id": "internal fin is 2 mm thick (air at 1.5 mm off-line)", "type": "point", "p": [45, 1.5, 30], "inside": false},
+    {"id": "plate solid", "type": "point", "p": [70, 0, 2], "inside": true},
+    {"id": "Y-branch arm reaches into channel", "type": "point", "p": [95, 73.1, 2], "inside": true},
+    {"id": "STEP exact solid agrees with STL", "type": "brep", "rel_tol": 0.005}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "cutters",
+  "backend": "build123d",
+  "brep": {
+    "valid": true,
+    "volume_mm3": 16000190.1166,
+    "bbox": {
+      "x": 400.0,
+      "y": 400.0,
+      "z": 103.2
+    },
+    "bbox_min": [
+      -200.0,
+      -200.0,
+      -100.0
+    ],
+    "faces": 10
+  },
+  "mesh": {
+    "angular_tolerance_rad": 0.05,
+    "max_chord_sag_per_mm_radius": 0.000312,
+    "triangles": 2028,
+    "degenerate_faces_dropped": 0,
+    "watertight": true,
+    "volume_mm3": 16000190.0969
+  },
+  "files": {
+    "step": "cutters.step",
+    "stl": "cutters.stl"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "input": "standin-raw.glb",
+  "steps": [
+    "rotated Y-up -> Z-up",
+    "dropped 1 floater(s) < 1.0% of surface (sizes ['0.31%']); kept 3 shell(s)",
+    "VOXEL REMESH at pitch 0.25 mm (fill + marching cubes + Taubin x10)",
+    "simplified ORGANIC mesh only (manifold, tolerance 0.02 mm)"
+  ],
+  "raw": {
+    "vertices": 11688,
+    "faces": 23316,
+    "watertight": false
+  },
+  "scale_factor": 20.729222,
+  "placed": {
+    "footprint_xy_mm": [
+      35.26,
+      26.98
+    ],
+    "base_footprint_xy_mm": [
+      40.0,
+      40.0
+    ]
+  },
+  "voxel_fill": {
+    "pitch_mm": 0.25,
+    "close_mm": 4.0,
+    "surface_voxels": 90055,
+    "solid_voxels": 1389943,
+    "solid_over_surface": 15.43
+  },
+  "organic_volume_mm3": 21714.76,
+  "bodies_after_boolean": 1,
+  "result": {
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 102024,
+    "volume_mm3": 27691.9,
+    "bbox_mm": [
+      40.0,
+      40.0,
+      48.638
+    ],
+    "z_min": 0.0
+  }
+}

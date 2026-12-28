@@ -41,3 +41,14 @@ CLAUDE.md
 
 # Local-only fleet hooks
 .git-hooks/
+
+# Local tool installs (e.g. OrcaSlicer AppImage, sha-verified) — never commit binaries.
+.tools/
+
+# Generated-mesh inbox (raw vendor/model output + source images; licence-encumbered, public repo).
+designs/*/inbox/
+# Outputs DERIVED from licence-encumbered generated meshes (e.g. Hunyuan3D run-NN) stay out of this public repo.
+designs/genmesh-proof/output/*-run[0-9]*
+
+# Infra proposals naming hosts/addresses/ssh layout — never in this PUBLIC repo.
+.private/

@@ -1,0 +1,31 @@
+{
+  "name": "humidity-output-v2",
+  "backend": "build123d",
+  "brep": {
+    "valid": true,
+    "volume_mm3": 155740.8621,
+    "bbox": {
+      "x": 196.2,
+      "y": 196.2,
+      "z": 62.0
+    },
+    "bbox_min": [
+      -98.1,
+      -98.1,
+      0.0
+    ],
+    "faces": 104
+  },
+  "mesh": {
+    "angular_tolerance_rad": 0.05,
+    "max_chord_sag_per_mm_radius": 0.000312,
+    "triangles": 12692,
+    "degenerate_faces_dropped": 0,
+    "watertight": true,
+    "volume_mm3": 155708.5929
+  },
+  "files": {
+    "step": "humidity-output-v2.step",
+    "stl": "humidity-output-v2.stl"
+  }
+}

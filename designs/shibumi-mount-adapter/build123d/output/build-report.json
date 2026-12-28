@@ -1,0 +1,31 @@
+{
+  "name": "shibumi-mount-adapter",
+  "backend": "build123d",
+  "brep": {
+    "valid": true,
+    "volume_mm3": 7329.4911,
+    "bbox": {
+      "x": 28.2,
+      "y": 40.1,
+      "z": 12.5
+    },
+    "bbox_min": [
+      -14.1,
+      -20.05,
+      -2.5
+    ],
+    "faces": 46
+  },
+  "mesh": {
+    "angular_tolerance_rad": 0.05,
+    "max_chord_sag_per_mm_radius": 0.000312,
+    "triangles": 4136,
+    "degenerate_faces_dropped": 0,
+    "watertight": true,
+    "volume_mm3": 7329.4646
+  },
+  "files": {
+    "step": "shibumi-mount-adapter.step",
+    "stl": "shibumi-mount-adapter.stl"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "design": "waffle-caulk-spudger",
+  "provenance": "Values + tolerances from designs/waffle-caulk-spudger/spec.json and requirements.md (lines 25-49) as committed before WM#5971; NOT derived from any model output. Tip width 8.8 +/-0.2 = 9.4 channel - 2x0.3 clearance.",
+  "checks": [
+    {"id": "watertight", "type": "watertight"},
+    {"id": "bbox.x overall length", "type": "bbox", "axis": "x", "expect": 145.0, "tol": 0.5},
+    {"id": "bbox.y overall width", "type": "bbox", "axis": "y", "expect": 18.0, "tol": 0.5},
+    {"id": "bbox.z overall height", "type": "bbox", "axis": "z", "expect": 10.0, "tol": 0.5},
+    {"id": "flat on bed (z min)", "type": "bbox_min", "axis": "z", "expect": 0.0, "tol": 0.05},
+    {"id": "volume", "type": "volume_cm3", "min": 8, "max": 30},
+    {"id": "tip width @x=12 (channel fit)", "type": "section_extent", "origin": [12, 0, 0], "normal": [1, 0, 0], "axis": "y", "expect": 8.8, "tol": 0.2},
+    {"id": "tip height @x=12", "type": "section_extent", "origin": [12, 0, 0], "normal": [1, 0, 0], "axis": "z", "expect": 5.4, "tol": 0.5},
+    {"id": "handle width @x=90", "type": "section_extent", "origin": [90, 0, 0], "normal": [1, 0, 0], "axis": "y", "expect": 18.0, "tol": 0.5},
+    {"id": "handle height @x=90", "type": "section_extent", "origin": [90, 0, 0], "normal": [1, 0, 0], "axis": "z", "expect": 10.0, "tol": 0.5},
+    {"id": "tip arc: shoulder is air (convex, not square)", "type": "point", "p": [12, 4.3, 4.0], "inside": false},
+    {"id": "tip core solid", "type": "point", "p": [12, 0, 4.5], "inside": true},
+    {"id": "nose rounded in plan (corner is air)", "type": "point", "p": [0.6, 4.0, 0.6], "inside": false},
+    {"id": "nose solid on axis", "type": "point", "p": [2.0, 0, 1.0], "inside": true},
+    {"id": "handle top edges filleted (corner is air)", "type": "point", "p": [90, 8.8, 9.8], "inside": false},
+    {"id": "STEP exact solid agrees with STL", "type": "brep", "rel_tol": 0.005}
+  ]
+}
