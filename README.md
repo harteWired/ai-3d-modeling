@@ -118,7 +118,7 @@ flowchart LR
 
 The order of operations carries the guarantee. `python/mesh_ingest.py` simplifies the organic mesh before the boolean and subtracts the CAD cutters last, so the interface reaches the STL exactly as build123d tessellated it. A magnet pocket measured 6.1495 to 6.150 mm against a 6.15 mm nominal. When simplification ran after the union, the same pocket measured 6.11. Locked tests pin the interface only (pockets, flat bed face, footprint, height, a not-hollow volume). Appearance is left untested on purpose.
 
-**The first real mesh went all the way to toolpaths.** Hunyuan3D-2.0 generated it on the Mac in 150 seconds, on the Apple GPU. Ingest, 16 of 16 locked interface tests, a Bambu Studio slice (242 layers, 10.05 g including 1.30 g of support), and a toolpath check followed. The mechanical interface, read from the printer's own G-code:
+**The first real mesh went all the way to toolpaths.** Hunyuan3D-2.0 generated it on the Mac in 150 seconds, on the Apple GPU. Ingest, 16 of 16 locked interface tests on that real mesh (run-01, not published because of its licence), a Bambu Studio slice (242 layers, 10.05 g including 1.30 g of support), and a toolpath check followed. The mechanical interface, read from the printer's own G-code:
 
 | Feature | CAD | Toolpaths |
 |---|---|---|
