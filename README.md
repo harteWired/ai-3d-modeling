@@ -127,6 +127,8 @@ The order of operations carries the guarantee. `python/mesh_ingest.py` simplifie
 | Pocket closes | z = 3.2 mm | open at 3.2, closed at 3.4 |
 | Enclosed holes on layer 1 | 2 | 2 |
 
+The real mesh is licence-encumbered and stays out of this repo. The tracked, reproducible subject is a synthetic stand-in (`designs/genmesh-proof/output/genmesh-proof-standin.stl`), which passes the same 16 interface tests, so you can run the gate yourself with `bin/geomtest.sh genmesh-proof designs/genmesh-proof/output/genmesh-proof-standin.stl`.
+
 The ingest step guards against the failure modes found on a synthetic stand-in. A leaked voxel fill produces a hollow skin that passes watertight, single-body, and above-the-bed checks, so ingest refuses when the solid-to-surface voxel ratio falls below 3. Overlapping shells are features, so "keep the largest component" is out. A thicken pass lifts sub-1.2 mm features to printable girth.
 
 > [!NOTE]
