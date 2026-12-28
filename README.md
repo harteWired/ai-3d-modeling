@@ -28,21 +28,7 @@ Three routes produce the geometry. All three end at the same gate.
 
 **OpenSCAD** stays in the tree for simple prismatic parts and the Gridfinity library.
 
-```mermaid
-flowchart LR
-    accTitle: Modeling routes
-    accDescr: A spec routes to SolidCraft, build123d, or the generative branch. All three export to the locked-test gate. A pass continues to slicing and a failure returns to the route choice.
-    S["Spec"] --> Q{"Part type"}
-    Q -->|"One-off, hands-on"| SC["SolidCraft<br/>MCP-driven CAD"]
-    Q -->|"Repeatable, mating surfaces"| B["build123d<br/>code-CAD"]
-    Q -->|"Organic, decorative"| G["Generative branch"]
-    SC --> X["STEP / STL"]
-    B --> X
-    G --> X
-    X --> T{"Locked-test gate"}
-    T -->|pass| SL["Slice"]
-    T -->|fail| Q
-```
+![Modeling routes. A spec routes to one of three modeling routes: interactive SolidCraft driven over MCP for one-off hands-on parts, automated build123d code-CAD for repeatable parts with mating surfaces, or the generative branch for organic and decorative parts. All three export STEP or STL to the locked-test gate. A pass continues to slicing. A failure returns to the route choice.](docs/images/routes.svg)
 
 ## The Locked-Test Gate
 
@@ -52,19 +38,7 @@ Every route passes through one gate. Each design has a test file whose values co
 - **Tamper-evident.** `bin/geomtest.sh` runs the checker and tests from an approved git tag, never the working tree. An edit shows up as `DRIFT`, and changing a test means moving the tag, which is a reviewer's act. Every agent shares one Unix user, so this makes tampering visible without preventing a deliberate tag move.
 - **Backend-agnostic.** The same tests gate an OpenSCAD STL and a build123d STL plus STEP.
 
-```mermaid
-flowchart TD
-    accTitle: Locked-test gate
-    accDescr: Test values come from the spec and are pinned to an approved git tag. The runner executes the checker and tests from the tag against the model output and exits 0 on pass, 1 on a failed check, 3 when it cannot run, and 4 when the working tree has drifted from the approved tests.
-    SPEC["spec.json + requirements.md"] --> TESTS["geometry-tests/design.json<br/>values copied from the spec"]
-    TESTS --> TAG["Approved tag<br/>geomtest-approved/design"]
-    MODEL["Model output<br/>STL + STEP"] --> RUN["bin/geomtest.sh<br/>runs checker and tests from the tag"]
-    TAG --> RUN
-    RUN -->|"all checks pass"| P["exit 0<br/>pass"]
-    RUN -->|"a check fails"| F["exit 1<br/>fail"]
-    RUN -->|"no tag or no STL"| E["exit 3<br/>could not run"]
-    RUN -->|"passes, but tests or checker edited"| D["exit 4<br/>DRIFT, needs re-approval"]
-```
+![The locked-test gate. Test values come from spec.json and requirements.md into a geometry-tests file for the design, which is pinned to an approved git tag. The runner, bin/geomtest.sh, executes the checker and the tests from the tag against the model output, STL and STEP. It exits 0 when all checks pass, 1 when a check fails, 3 when it could not run because there is no tag or no STL, and 4 when the checks pass but the working-tree tests or checker were edited, reported as DRIFT and needing re-approval.](docs/images/gate.svg)
 
 After the gate, a geometry analyzer slices the mesh at every layer height and a reviewer checks overhangs, bridges, walls, and mating clearances against FDM and PLA limits. Worked examples and proofs: [`docs/case-studies.md`](docs/case-studies.md).
 
@@ -72,22 +46,7 @@ After the gate, a geometry analyzer slices the mesh at every layer height and a 
 
 Appearance comes from a generated mesh. Fit comes from dimensioned CAD. A generated mesh never supplies a hole and never fills one.
 
-```mermaid
-flowchart LR
-    accTitle: Generative-mesh chain
-    accDescr: A reference image goes to Hunyuan3D on the Mac. The raw mesh is oriented, scaled, repaired, and simplified, then unioned onto a build123d base. The build123d cutters are subtracted last. The locked interface tests gate the result, which is sliced and verified in the toolpaths.
-    IMG["Reference image"] --> H["Hunyuan3D-2.0<br/>on the Mac, local"]
-    H --> R["Raw mesh<br/>untouched"]
-    R --> I["mesh_ingest<br/>orient, scale, repair, simplify"]
-    CAD["build123d<br/>base + cutters"] --> U
-    I --> U["Union onto CAD base"]
-    U --> C["Subtract CAD cutters last"]
-    CAD --> C
-    C --> G{"Locked interface tests"}
-    G -->|pass| SL["Bambu Studio slice"]
-    G -->|fail| I
-    SL --> TP["Toolpath check"]
-```
+![The generative-mesh chain. A reference image goes to Hunyuan3D-2.0 running locally on the Mac, which produces a raw mesh. mesh_ingest orients, scales, repairs, and simplifies the mesh, then unions it onto a build123d base. The build123d cutters are subtracted last, so every hole and mating face comes from CAD. The locked interface tests gate the result. A pass is sliced with Bambu Studio and verified in the toolpaths. A failure returns to ingest.](docs/images/generative.svg)
 
 Hunyuan3D-2.0 runs locally on the Mac. `python/mesh_ingest.py` repairs and simplifies the mesh, unions it onto a build123d base, and subtracts the CAD cutters last, so every hole, pocket, and mating face comes from CAD. Locked tests pin the interface (pockets, bed face, footprint, height) and leave appearance untested. Ingest refuses a hollow fill, keeps overlapping shells, and thickens features below the printable minimum.
 
