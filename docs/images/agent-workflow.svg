@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" role="img" aria-labelledby="t d">
+  <title id="t">The Agent Workflow</title>
+  <desc id="d">The user describes a part and the spec-writer produces the spec. An optional id-designer sets the aesthetic brief when requiresId is set. The part is modeled with SolidCraft, build123d, or the modeler agent, then passes the locked-test gate; a failure returns to the model stage. Geometry analysis follows, then an optional strain analysis when requiresStrainAnalysis is set, then print review and fit review. Test-print planning and shipping come last, and a human approves the physical print.</desc>
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e6a562"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#b48be0"/></marker>
+    <filter id="editorialGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0"/>
+    </filter>
+    <radialGradient id="editorialTopGlow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.12"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gateGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.16"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+    text { font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', 'DejaVu Sans', sans-serif; }
+    .title { font-size: 48px; font-weight: 700; fill: #f5efe0; font-family: 'Playfair Display', 'Noto Serif Display', 'DejaVu Serif', Georgia, serif; }
+    .subtitle { font-size: 12px; font-weight: 500; fill: #e6a562; letter-spacing: 0.3em; text-transform: uppercase; }
+    .section-num { font-size: 13px; font-weight: 700; fill: #e6a562; letter-spacing: 0.16em; }
+    .section-name { font-size: 13px; font-weight: 700; fill: #f5efe0; letter-spacing: 0.22em; text-transform: uppercase; }
+    .section-desc { font-size: 11px; font-weight: 500; fill: #b5b3a8; font-style: italic; }
+    .node-title { font-size: 17px; font-weight: 700; fill: #f5efe0; }
+    .node-tool { font-size: 11px; font-weight: 600; fill: #c9c5b6; letter-spacing: 0.04em; }
+    .node-type { font-size: 10px; font-weight: 700; fill: #b5b3a8; letter-spacing: 0.10em; }
+    .node-type-gen { font-size: 10px; font-weight: 700; fill: #b48be0; letter-spacing: 0.10em; }
+    .arrow-label { font-size: 11px; font-weight: 600; fill: #c9c5b6; }
+    .arrow-label-fail { font-size: 11px; font-weight: 600; fill: #b48be0; }
+    .legend { font-size: 12px; font-weight: 500; fill: #d4cfbf; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #b5b3a8; }
+    </style>
+  </defs>
+  <rect width="1280" height="960" fill="#15151e"/>
+  <rect width="1280" height="400" fill="url(#editorialTopGlow)"/>
+  <rect width="1280" height="960" filter="url(#editorialGrain)" opacity="0.6"/>
+  <text x="640.0" y="58" text-anchor="middle" class="title">The Agent Workflow</text>
+  <text x="640.0" y="86" text-anchor="middle" class="subtitle">Brief · build · gate · review · ship</text>
+
+  <rect x="40" y="130" width="1200" height="150" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="156" class="section-num">01</text>
+  <text x="86" y="156" class="section-name">// SPEC</text>
+  <text x="58" y="174" class="section-desc">Your brief becomes requirements and a spec</text>
+
+  <g><rect x="70" y="186" width="300" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="220.0" y="208" text-anchor="middle" class="node-type">YOU</text>
+  <text x="220.0" y="230" text-anchor="middle" class="node-title">Describe a part</text>
+  <text x="220.0" y="250" text-anchor="middle" class="node-tool">dimensions, constraints, how it mates</text></g>
+
+  <g><rect x="490" y="186" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="640.0" y="208" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="640.0" y="230" text-anchor="middle" class="node-title">spec-writer</text>
+  <text x="640.0" y="250" text-anchor="middle" class="node-tool">requirements.md · spec.json</text></g>
+
+  <g opacity="0.6"><rect x="910" y="186" width="300" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="1060.0" y="208" text-anchor="middle" class="node-type">OPTIONAL · requiresId</text>
+  <text x="1060.0" y="230" text-anchor="middle" class="node-title">id-designer</text>
+  <text x="1060.0" y="250" text-anchor="middle" class="node-tool">mockup-first aesthetic brief</text></g>
+  <path d="M 370 228 L 488 228" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 790 228 L 908 228" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+
+  <rect x="40" y="300" width="1200" height="190" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="326" class="section-num">02</text>
+  <text x="86" y="326" class="section-name">// BUILD</text>
+  <text x="58" y="344" class="section-desc">One model, then the locked gate</text>
+
+  <g><rect x="910" y="346" width="300" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <rect x="916" y="352" width="288" height="72" rx="5" fill="none" stroke="#6fd1b4" stroke-width="1.2" opacity="0.65"/>
+  <text x="1060.0" y="368" text-anchor="middle" class="node-type">MODEL</text>
+  <text x="1060.0" y="390" text-anchor="middle" class="node-title">One model</text>
+  <text x="1060.0" y="410" text-anchor="middle" class="node-tool">SolidCraft · build123d · modeler</text></g>
+
+  <g><rect x="490" y="346" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="496" y="352" width="288" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="640.0" y="368" text-anchor="middle" class="node-type">LOCKED-TEST GATE</text>
+  <text x="640.0" y="390" text-anchor="middle" class="node-title">geomtest</text>
+  <text x="640.0" y="410" text-anchor="middle" class="node-tool">spec-sourced · run from an approved tag</text></g>
+  <path d="M 1060 270 L 1060 344" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 640 270 L 640 316 L 1000 316 L 1000 344" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 908 388 L 792 388" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <path d="M 640 432 L 640 452 L 1130 452 L 1130 432" fill="none" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowR)"/>
+  <text x="880" y="446" text-anchor="middle" class="arrow-label-fail">FAIL: back to the model</text>
+
+  <rect x="40" y="510" width="1200" height="200" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="536" class="section-num">03</text>
+  <text x="86" y="536" class="section-name">// REVIEW</text>
+  <text x="58" y="554" class="section-desc">Ground truth, then review</text>
+
+  <g><rect x="70" y="566" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="220.0" y="588" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="220.0" y="610" text-anchor="middle" class="node-title">geometry-analyzer</text>
+  <text x="220.0" y="630" text-anchor="middle" class="node-tool">layer slices · overhangs · walls</text></g>
+
+  <g opacity="0.6"><rect x="490" y="566" width="300" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="640.0" y="588" text-anchor="middle" class="node-type">OPTIONAL · requiresStrainAnalysis</text>
+  <text x="640.0" y="610" text-anchor="middle" class="node-title">strain-analyzer</text>
+  <text x="640.0" y="630" text-anchor="middle" class="node-tool">closed-form safety factors</text></g>
+
+  <g><rect x="910" y="566" width="300" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="1060.0" y="588" text-anchor="middle" class="node-type">AGENTS</text>
+  <text x="1060.0" y="610" text-anchor="middle" class="node-title">print-reviewer + fit-reviewer</text>
+  <text x="1060.0" y="630" text-anchor="middle" class="node-tool">FDM / PLA limits · read-only</text></g>
+  <path d="M 490 388 L 220 388 L 220 564" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <path d="M 370 608 L 488 608" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 790 608 L 908 608" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 220 652 L 220 680 L 1060 680 L 1060 652" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <text x="640" y="674" text-anchor="middle" class="arrow-label">strain analysis is skipped unless flagged</text>
+
+  <rect x="40" y="730" width="1200" height="160" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="756" class="section-num">04</text>
+  <text x="86" y="756" class="section-name">// SHIP</text>
+  <text x="58" y="774" class="section-desc">Fit tests, then your approval</text>
+
+  <g><rect x="910" y="780" width="300" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="1060.0" y="802" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="1060.0" y="824" text-anchor="middle" class="node-title">test-print-planner</text>
+  <text x="1060.0" y="844" text-anchor="middle" class="node-tool">hollow fit coupons first</text></g>
+
+  <g><rect x="490" y="780" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="640.0" y="802" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="640.0" y="824" text-anchor="middle" class="node-title">shipper</text>
+  <text x="640.0" y="844" text-anchor="middle" class="node-tool">commit · tag · push</text></g>
+
+  <g><rect x="70" y="780" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="76" y="786" width="288" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="220.0" y="802" text-anchor="middle" class="node-type">HUMAN GATE</text>
+  <text x="220.0" y="824" text-anchor="middle" class="node-title">You approve the print</text>
+  <text x="220.0" y="844" text-anchor="middle" class="node-tool">Bambu Lab X1 Carbon</text></g>
+  <path d="M 1180 652 L 1180 778" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 908 822 L 792 822" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 488 822 L 372 822" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="90" y1="915" x2="130" y2="915" stroke="#e6a562" stroke-width="2"/>
+  <text x="140" y="919" class="legend">Agent or gate</text>
+  <line x1="297" y1="915" x2="337" y2="915" stroke="#c9c5b6" stroke-width="2"/>
+  <text x="347" y="919" class="legend">Optional stage (dimmed)</text>
+  <line x1="594" y1="915" x2="634" y2="915" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="644" y="919" class="legend">Failure loop</text>
+</svg>
