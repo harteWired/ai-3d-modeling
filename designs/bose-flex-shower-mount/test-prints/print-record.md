@@ -27,5 +27,27 @@
 | v6 | ✅ | `support_blocker` volumes in a generated project 3MF (an earlier hand-built project crashed the CLI because it lacked `project_settings.config`) |
 
 After Matt measures (glass, speaker, grille) or picks a coupon: change the parameters, rebuild, re-run the locked
-tests, regenerate the project 3MF (`project_3mf.py --settings-from <a Bambu-written project>`), re-slice, and re-run
-all three acceptance checks.
+tests, regenerate the project 3MF, re-slice, and re-run all the acceptance checks.
+
+## v7: 5.7 mm glass, sliced in the owner's own environment (2026-12-28, ACCEPTED)
+The owner measured the glass at **5.7 mm** and supplied a known-good project of their own. The slice now runs in
+**that** environment rather than a reconstructed one:
+- **Slicer:** OrcaSlicer **2.3.1** (the owner's version), on the Mac, headless, slicing the project 3MFs as-is.
+- **Settings:** `project_3mf.py {mount,coupons} --settings-from <owner's project> --overlay print-tuning.json
+  --bed-type "Textured PEI Plate" --out <dst>` embeds the owner's fully-resolved settings, strips every
+  printer-connection key, and applies the 11-key part tuning in `../print-tuning.json`. **Everything else is theirs.**
+- ⚠ **The coupons get the SAME overlay as the mount** (the projects' settings are equal on all 539 keys). A coupon
+  exists to predict the mount's slot fit, and layer height, wall count and outer-wall speed move a printed slot's
+  width by about as much as the 0.10 mm steps between coupons. An earlier draft put the coupons on the owner's
+  plain process; that would have calibrated the gauge to a different print than the part.
+
+| check | mount | coupons |
+|---|---|---|
+| `machine --expect-plate "Textured PEI Plate"` | **7/7** | **7/7** |
+| `slot --glass 5.7 --clearance 0.40` | **0** support segments in all four slot bands; leg tips supported (1550 / 1552) | — |
+| `legs` | 99.5 % extruded | — |
+| `coupons` (toolpath gap) | — | **6.000 / 6.100 / 6.200 mm** (0.30 / 0.40 / 0.50) |
+| prime tower | none | none |
+| estimate | 4 h 08 min, 100.9 g, 671 layers @ 0.16 | 35 min, 9.5 g |
+
+Support layout matches v6 (the same leg-tip trees and small islands, plus one 2 mm fragment).
