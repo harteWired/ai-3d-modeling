@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" role="img" aria-labelledby="t d">
+  <title id="t">The Locked-Test Gate</title>
+  <desc id="d">Test values come from spec.json and requirements.md into a geometry-tests file for the design, which is pinned to an approved git tag. The runner, bin/geomtest.sh, executes the checker and the tests from the tag against the model output, STL and STEP. It exits 0 when all checks pass, 1 when a check fails, 3 when it could not run because there is no tag or no STL, and 4 when the checks pass but the working-tree tests or checker were edited, reported as DRIFT and needing re-approval.</desc>
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e6a562"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#b48be0"/></marker>
+    <filter id="editorialGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0"/>
+    </filter>
+    <radialGradient id="editorialTopGlow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.12"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gateGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.16"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+    text { font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', 'DejaVu Sans', sans-serif; }
+    .title { font-size: 48px; font-weight: 700; fill: #f5efe0; font-family: 'Playfair Display', 'Noto Serif Display', 'DejaVu Serif', Georgia, serif; }
+    .subtitle { font-size: 12px; font-weight: 500; fill: #e6a562; letter-spacing: 0.3em; text-transform: uppercase; }
+    .section-num { font-size: 13px; font-weight: 700; fill: #e6a562; letter-spacing: 0.16em; }
+    .section-name { font-size: 13px; font-weight: 700; fill: #f5efe0; letter-spacing: 0.22em; text-transform: uppercase; }
+    .section-desc { font-size: 11px; font-weight: 500; fill: #b5b3a8; font-style: italic; }
+    .node-title { font-size: 17px; font-weight: 700; fill: #f5efe0; }
+    .node-tool { font-size: 11px; font-weight: 600; fill: #c9c5b6; letter-spacing: 0.04em; }
+    .node-type { font-size: 10px; font-weight: 700; fill: #b5b3a8; letter-spacing: 0.10em; }
+    .node-type-gen { font-size: 10px; font-weight: 700; fill: #b48be0; letter-spacing: 0.10em; }
+    .arrow-label { font-size: 11px; font-weight: 600; fill: #c9c5b6; }
+    .arrow-label-fail { font-size: 11px; font-weight: 600; fill: #b48be0; }
+    .legend { font-size: 12px; font-weight: 500; fill: #d4cfbf; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #b5b3a8; }
+    </style>
+  </defs>
+  <rect width="1280" height="780" fill="#15151e"/>
+  <rect width="1280" height="400" fill="url(#editorialTopGlow)"/>
+  <rect width="1280" height="780" filter="url(#editorialGrain)" opacity="0.6"/>
+  <text x="640.0" y="58" text-anchor="middle" class="title">The Locked-Test Gate</text>
+  <text x="640.0" y="86" text-anchor="middle" class="subtitle">Spec-sourced · tamper-evident · backend-agnostic</text>
+
+  <rect x="40" y="130" width="1200" height="150" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="156" class="section-num">01</text>
+  <text x="86" y="156" class="section-name">// PIN</text>
+  <text x="58" y="174" class="section-desc">Test values come from the spec and are pinned to an approved tag</text>
+
+  <g><rect x="70" y="186" width="300" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="220.0" y="208" text-anchor="middle" class="node-type">INPUT</text>
+  <text x="220.0" y="230" text-anchor="middle" class="node-title">spec.json + requirements.md</text>
+  <text x="220.0" y="250" text-anchor="middle" class="node-tool">the only source of test values</text></g>
+
+  <g><rect x="490" y="186" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="640.0" y="208" text-anchor="middle" class="node-type">TEST FILE</text>
+  <text x="640.0" y="230" text-anchor="middle" class="node-title">geometry-tests/design.json</text>
+  <text x="640.0" y="250" text-anchor="middle" class="node-tool">values copied from the spec</text></g>
+
+  <g><rect x="910" y="186" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="916" y="192" width="288" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="1060.0" y="208" text-anchor="middle" class="node-type">APPROVED TAG</text>
+  <text x="1060.0" y="230" text-anchor="middle" class="node-title">geomtest-approved/design</text>
+  <text x="1060.0" y="250" text-anchor="middle" class="node-tool">moving it is a reviewer's act</text></g>
+  <path d="M 370 228 L 488 228" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <path d="M 790 228 L 908 228" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+
+  <rect x="40" y="300" width="1200" height="170" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="326" class="section-num">02</text>
+  <text x="86" y="326" class="section-name">// RUN</text>
+  <text x="58" y="344" class="section-desc">Checker and tests run from the tag, never the working tree</text>
+
+  <g><rect x="70" y="356" width="300" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="220.0" y="378" text-anchor="middle" class="node-type">MODEL OUTPUT</text>
+  <text x="220.0" y="400" text-anchor="middle" class="node-title">STL + STEP</text>
+  <text x="220.0" y="420" text-anchor="middle" class="node-tool">any backend, any route</text></g>
+
+  <g><rect x="490" y="356" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="496" y="362" width="288" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="640.0" y="378" text-anchor="middle" class="node-type">RUNNER</text>
+  <text x="640.0" y="400" text-anchor="middle" class="node-title">bin/geomtest.sh</text>
+  <text x="640.0" y="420" text-anchor="middle" class="node-tool">geometry only · reads no reports</text></g>
+  <path d="M 370 398 L 488 398" fill="none" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
+  <path d="M 1060 270 L 1060 398 L 792 398" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <text x="930" y="388" text-anchor="middle" class="arrow-label">checker + tests, from the tag</text>
+
+  <rect x="40" y="490" width="1200" height="200" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="516" class="section-num">03</text>
+  <text x="86" y="516" class="section-name">// VERDICT</text>
+  <text x="58" y="534" class="section-desc">Exit codes</text>
+
+  <g><rect x="70" y="550" width="260" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="200.0" y="572" text-anchor="middle" class="node-type">EXIT 0</text>
+  <text x="200.0" y="594" text-anchor="middle" class="node-title">pass</text>
+  <text x="200.0" y="614" text-anchor="middle" class="node-tool">all checks pass</text></g>
+
+  <g><rect x="370" y="550" width="260" height="84" rx="8" fill="#24222f" stroke="#b48be0" stroke-width="2"/>
+  <text x="500.0" y="572" text-anchor="middle" class="node-type">EXIT 1</text>
+  <text x="500.0" y="594" text-anchor="middle" class="node-title">fail</text>
+  <text x="500.0" y="614" text-anchor="middle" class="node-tool">a check fails</text></g>
+
+  <g><rect x="670" y="550" width="260" height="84" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
+  <text x="800.0" y="572" text-anchor="middle" class="node-type">EXIT 3</text>
+  <text x="800.0" y="594" text-anchor="middle" class="node-title">could not run</text>
+  <text x="800.0" y="614" text-anchor="middle" class="node-tool">no tag or no STL</text></g>
+
+  <g><rect x="970" y="550" width="260" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="976" y="556" width="248" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="1100.0" y="572" text-anchor="middle" class="node-type">EXIT 4</text>
+  <text x="1100.0" y="594" text-anchor="middle" class="node-title">DRIFT</text>
+  <text x="1100.0" y="614" text-anchor="middle" class="node-tool">passes, but tests or checker edited</text></g>
+  <path d="M 640 440 L 640 470 L 200 470 L 200 548" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 640 440 L 640 470 L 500 470 L 500 548" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 640 440 L 640 470 L 800 470 L 800 548" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 640 440 L 640 470 L 1100 470 L 1100 548" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <text x="640" y="666" text-anchor="middle" class="footnote">Exit 4 needs a reviewer to re-approve the tag. Nothing in the working tree can loosen a test.</text>
+  <line x1="90" y1="720" x2="130" y2="720" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="140" y="724" class="legend">Pass and model output</text>
+  <line x1="369" y1="720" x2="409" y2="720" stroke="#e6a562" stroke-width="2"/>
+  <text x="419" y="724" class="legend">Pinned inputs and drift</text>
+  <line x1="666" y1="720" x2="706" y2="720" stroke="#b48be0" stroke-width="2"/>
+  <text x="716" y="724" class="legend">Failure</text>
+</svg>

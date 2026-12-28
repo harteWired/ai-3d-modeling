@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-labelledby="t d">
+  <title id="t">Modeling Routes</title>
+  <desc id="d">A spec routes to one of three modeling routes: interactive SolidCraft driven over MCP for one-off hands-on parts, automated build123d code-CAD for repeatable parts with mating surfaces, or the generative branch for organic and decorative parts. All three export STEP or STL to the locked-test gate. A pass continues to slicing. A failure returns to the route choice.</desc>
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e6a562"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#b48be0"/></marker>
+    <filter id="editorialGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0"/>
+    </filter>
+    <radialGradient id="editorialTopGlow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.12"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gateGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e6a562" stop-opacity="0.16"/><stop offset="100%" stop-color="#e6a562" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+    text { font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', 'DejaVu Sans', sans-serif; }
+    .title { font-size: 48px; font-weight: 700; fill: #f5efe0; font-family: 'Playfair Display', 'Noto Serif Display', 'DejaVu Serif', Georgia, serif; }
+    .subtitle { font-size: 12px; font-weight: 500; fill: #e6a562; letter-spacing: 0.3em; text-transform: uppercase; }
+    .section-num { font-size: 13px; font-weight: 700; fill: #e6a562; letter-spacing: 0.16em; }
+    .section-name { font-size: 13px; font-weight: 700; fill: #f5efe0; letter-spacing: 0.22em; text-transform: uppercase; }
+    .section-desc { font-size: 11px; font-weight: 500; fill: #b5b3a8; font-style: italic; }
+    .node-title { font-size: 17px; font-weight: 700; fill: #f5efe0; }
+    .node-tool { font-size: 11px; font-weight: 600; fill: #c9c5b6; letter-spacing: 0.04em; }
+    .node-type { font-size: 10px; font-weight: 700; fill: #b5b3a8; letter-spacing: 0.10em; }
+    .node-type-gen { font-size: 10px; font-weight: 700; fill: #b48be0; letter-spacing: 0.10em; }
+    .arrow-label { font-size: 11px; font-weight: 600; fill: #c9c5b6; }
+    .arrow-label-fail { font-size: 11px; font-weight: 600; fill: #b48be0; }
+    .legend { font-size: 12px; font-weight: 500; fill: #d4cfbf; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #b5b3a8; }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#15151e"/>
+  <rect width="1280" height="400" fill="url(#editorialTopGlow)"/>
+  <rect width="1280" height="760" filter="url(#editorialGrain)" opacity="0.6"/>
+  <text x="640.0" y="58" text-anchor="middle" class="title">Modeling Routes</text>
+  <text x="640.0" y="86" text-anchor="middle" class="subtitle">Three routes · one gate</text>
+
+  <rect x="40" y="130" width="1200" height="130" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="156" class="section-num">01</text>
+  <text x="86" y="156" class="section-name">// SPEC</text>
+  <text x="58" y="174" class="section-desc">Intent to structured requirements · the route is chosen by the part</text>
+
+  <g><rect x="540" y="182" width="200" height="76" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <text x="640.0" y="204" text-anchor="middle" class="node-type">AGENT</text>
+  <text x="640.0" y="226" text-anchor="middle" class="node-title">spec-writer</text>
+  <text x="640.0" y="246" text-anchor="middle" class="node-tool">spec.json · requirements.md</text></g>
+
+  <rect x="40" y="280" width="1200" height="230" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="306" class="section-num">02</text>
+  <text x="86" y="306" class="section-name">// ROUTE</text>
+  <text x="58" y="324" class="section-desc">Each route exports STEP or STL</text>
+
+  <g><rect x="70" y="340" width="340" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="240.0" y="362" text-anchor="middle" class="node-type">INTERACTIVE · ONE-OFF PARTS</text>
+  <text x="240.0" y="384" text-anchor="middle" class="node-title">SolidCraft</text>
+  <text x="240.0" y="404" text-anchor="middle" class="node-tool">MCP-driven CAD · Claude drives</text></g>
+
+  <g><rect x="470" y="340" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="476" y="346" width="328" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="640.0" y="362" text-anchor="middle" class="node-type">AUTOMATED · REPEATABLE PARTS</text>
+  <text x="640.0" y="384" text-anchor="middle" class="node-title">build123d</text>
+  <text x="640.0" y="404" text-anchor="middle" class="node-tool">code-CAD · exact B-rep solids</text></g>
+
+  <g><rect x="870" y="340" width="340" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="1040.0" y="362" text-anchor="middle" class="node-type-gen">GENERATIVE · ORGANIC PARTS</text>
+  <text x="1040.0" y="384" text-anchor="middle" class="node-title">Generative branch</text>
+  <text x="1040.0" y="404" text-anchor="middle" class="node-tool">mesh merged onto a CAD base</text></g>
+  <path d="M 600 258 C 600 296, 240.0 290, 240.0 338" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 640 258 L 640.0 338" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <path d="M 680 258 C 680 296, 1040.0 290, 1040.0 338" fill="none" stroke="#c9c5b6" stroke-width="2" marker-end="url(#arrowA)"/>
+  <text x="310.0" y="324" text-anchor="start" class="arrow-label">hands-on</text>
+  <text x="650.0" y="324" text-anchor="start" class="arrow-label">repeatable</text>
+  <text x="1054.0" y="324" text-anchor="start" class="arrow-label">organic</text>
+
+  <rect x="40" y="530" width="1200" height="150" rx="16" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1.4"/>
+  <text x="58" y="556" class="section-num">03</text>
+  <text x="86" y="556" class="section-name">// GATE</text>
+  <text x="58" y="574" class="section-desc">Locked tests decide · a pass slices, a failure returns to the route</text>
+
+  <g><rect x="470" y="586" width="340" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
+  <rect x="476" y="592" width="328" height="72" rx="5" fill="none" stroke="#e6a562" stroke-width="1.2" opacity="0.65"/>
+  <text x="640.0" y="608" text-anchor="middle" class="node-type">LOCKED-TEST GATE</text>
+  <text x="640.0" y="630" text-anchor="middle" class="node-title">geomtest</text>
+  <text x="640.0" y="650" text-anchor="middle" class="node-tool">spec-sourced · run from an approved tag</text></g>
+  <path d="M 240.0 424 L 240.0 466 L 560 466 L 560 584" fill="none" stroke="#6fd1b4" stroke-width="2" marker-end="url(#arrowB)"/>
+  <path d="M 640.0 424 L 640.0 584" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <path d="M 1040.0 424 L 1040.0 466 L 720 466 L 720 584" fill="none" stroke="#b48be0" stroke-width="2" marker-end="url(#arrowR)"/>
+  <text x="650.0" y="466" text-anchor="start" class="arrow-label">STEP / STL</text>
+
+  <g><rect x="900" y="586" width="310" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="1055.0" y="608" text-anchor="middle" class="node-type">NEXT STAGE</text>
+  <text x="1055.0" y="630" text-anchor="middle" class="node-title">Slice</text>
+  <text x="1055.0" y="650" text-anchor="middle" class="node-tool">Bambu Studio on the Mac</text></g>
+  <path d="M 810 628 L 898 628" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
+  <text x="822" y="618" text-anchor="start" class="arrow-label">pass</text>
+  <path d="M 470 628 L 52 628 L 52 312" fill="none" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowR)"/>
+  <text x="250" y="620" text-anchor="start" class="arrow-label-fail">FAIL: back to the route choice</text>
+  <line x1="90" y1="720" x2="130" y2="720" stroke="#e6a562" stroke-width="2"/>
+  <text x="140" y="724" class="legend">Automated route</text>
+  <line x1="315" y1="720" x2="355" y2="720" stroke="#6fd1b4" stroke-width="2"/>
+  <text x="365" y="724" class="legend">Interactive and slicing</text>
+  <line x1="612" y1="720" x2="652" y2="720" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="662" y="724" class="legend">Failure loop</text>
+</svg>

@@ -87,25 +87,7 @@ Start by reading one finished design. `designs/humidity-output-v2/` has both an 
 
 You describe a part. An orchestrator dispatches specialized agents, each with its own context window, handing off through files instead of chat history. Simple parts take a short path; assemblies take the long one.
 
-```mermaid
-flowchart LR
-    accTitle: Agent workflow
-    accDescr: The user describes a part. The spec-writer produces the spec, an optional id-designer sets the aesthetic brief, the model is built, then the locked-test gate runs. Geometry analysis, an optional strain analysis, and print review follow. Test-print planning and shipping come last, and a human approves the physical print.
-    U["You describe a part"] --> SW["spec-writer"]
-    SW -->|requiresId| ID["id-designer"]
-    SW --> M["Model<br/>SolidCraft, build123d, or modeler"]
-    ID --> M
-    M --> G{"Locked-test gate"}
-    G -->|fail| M
-    G -->|pass| GA["geometry-analyzer"]
-    GA -->|requiresStrainAnalysis| SA["strain-analyzer"]
-    GA --> PR["print-reviewer + fit-reviewer"]
-    SA --> PR
-    PR --> TP["test-print-planner"]
-    TP --> SH["shipper"]
-    SH --> OUT["Validated STL + docs, committed"]
-    OUT --> HU["You approve the print"]
-```
+![The agent workflow. The user describes a part and the spec-writer produces the spec. An optional id-designer sets the aesthetic brief when requiresId is set. The part is modeled with SolidCraft, build123d, or the modeler agent, then passes the locked-test gate; a failure returns to the model stage. Geometry analysis follows, then an optional strain analysis when requiresStrainAnalysis is set, then print review and fit review. Test-print planning and shipping come last, and a human approves the physical print.](images/agent-workflow.svg)
 
 - **spec-writer** turns your brief into `requirements.md` and `spec.json`, screening for printability conflicts. The locked tests take their values from these files.
 - **id-designer** runs only for parts with a face or motif (`requiresId: true`). It is a conversational, mockup-first aesthetic pass.
