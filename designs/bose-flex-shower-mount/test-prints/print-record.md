@@ -83,3 +83,15 @@ leg's outer face (readable as printed).
 | toolpath gaps at mid-leg (design 5.85 / 5.90 / 5.95) | 5.86 / 5.90 / 5.94 (`verify_slice`), 5.84 / 5.89 / 5.95 (layer probe) |
 | rib crests (design 5.35 / 5.40 / 5.45) | 5.34 / 5.39 / 5.45, ~1.4 mm tall over 9 layers |
 | estimate | 34 min, 9.4 g |
+
+## FINAL: mount at fit_clearance 0.10 (2026-12-28, ACCEPTED, DELIVERED)
+The owner's pick after two coupon rounds (gen 2's 0.15 was "good but a hair loose"). Channel 5.80 on 5.7 mm glass,
+rib gap 5.30 (0.40 mm squeeze; the 0.15 coupon was 0.35, 0.36 as printed). Two 25 mm clip segments carry 50 mm of
+rib against a coupon's 15 mm, so seating takes about 3x the push. Push straight down, never hammer.
+| check | result |
+|---|---|
+| locked mount test (re-derived at CLR 0.10, non-author reviewed, tag moved) | **65/65** from the tag; the 0.40 mount FAILS 8 (glass-interface and depth checks) |
+| `machine --expect-plate "High Temp Plate"` | **7/7**, no prime tower |
+| `slot --glass 5.7 --clearance 0.10` | calibration 12.200 = 5.80 + 2×3.2; **0** support in all four slot bands; leg tips supported (1551 / 1552). Control: `--clearance 0.40` on the same file REFUSES |
+| `legs` | 99.5 % solid |
+| estimate | 4 h 08 min, 100.8 g |
