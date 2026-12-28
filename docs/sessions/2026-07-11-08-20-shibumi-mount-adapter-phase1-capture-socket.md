@@ -7,7 +7,7 @@ type: session-log
 # 2026-07-11 — Shibumi Mount Adapter: Phase 1 capture-socket fit test (reverse-engineered from photos)
 
 > **Backfill note.** This log was reconstructed from git (commits `90c4f10`→`f94245c`) + design
-> files after a Jinn container crash (~15:00 UTC 2026-07-11) interrupted a `compress fast`. No live
+> files after a devcontainer crash (~15:00 UTC 2026-07-11) interrupted a `compress fast`. No live
 > transcript survived; the "Raw Session Log" section is therefore a git-derived reconstruction, not a
 > verbatim capture. All work described was committed and pushed before the crash — nothing was lost.
 
@@ -72,6 +72,6 @@ across seven commits on 2026-07-10 evening through 2026-07-11 07:12 PT: photos i
 3-piece clearance ladder (`31b1b38` + merge `da6031b`); proof renders added (`3c9da77`); two
 capture-lip corrections — mouth-bridging band flip (`ca402c0`) then contiguous open-U rebuild at
 measured 2.1 overhang (`7138c0d`); and finally debossed 1/2/3 variant labels (`f94245c`). A
-`compress fast` was in flight when the Jinn container hung and crashed (~15:00 UTC 2026-07-11);
+`compress fast` was in flight when the devcontainer hung and crashed (~15:00 UTC 2026-07-11);
 the box was rebooted, session recovered via /resume, and this log was backfilled from the
 committed state.
