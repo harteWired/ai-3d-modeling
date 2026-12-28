@@ -22,7 +22,7 @@
   },
   "params": {
     "glass_thickness": 5.7,
-    "fit_clearance": 0.4,
+    "fit_clearance": 0.1,
     "grip_rib": 0.25,
     "rib_radius": 1.2,
     "leg_thickness": 3.2,

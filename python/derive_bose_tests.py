@@ -16,7 +16,7 @@ OUT = Path(__file__).resolve().parents[1] / "geometry-tests"
 
 # ---------------------------------------------------------------- PARAMETERS (the spec)
 G = 5.7            # glass_thickness: MEASURED by Matt (WM#5997); was the 6.35 placeholder
-CLR = 0.40         # fit_clearance (total free gap) of the MOUNT
+CLR = 0.10         # fit_clearance (total free gap) of the MOUNT: FINAL, Matt's pick (WM#6050); was 0.40
 COUPON_CLR = 0.20  # the coupon set's MIDDLE value (gen 2 = 0.15 / 0.20 / 0.25); the locked file pins this one
 COUPON_TOL = 0.01  # fit-face probe offset: < the 0.025 mm/face step between gen-2 coupons, so neighbours FAIL
 RIB = 0.25         # grip_rib protrusion per side

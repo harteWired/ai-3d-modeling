@@ -19,7 +19,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 | Parameter | Default | Meaning |
 |---|---|---|
 | `glass_thickness` | **5.7** (measured) | the pane |
-| `fit_clearance` | 0.40 | total FREE gap over the glass (channel = glass + clearance) |
+| `fit_clearance` | **0.10** (FINAL, Matt's pick from the coupons, WM#6050) | total FREE gap over the glass (channel = glass + clearance = 5.80 on 5.7 mm glass; rib gap 5.30, i.e. 0.40 mm squeeze). Coupon history: gen 1 0.30/0.40/0.50 (0.30 tightest, still loose, rocked on the rib), gen 2 0.15/0.20/0.25 (0.15 good but a hair loose) |
 | `grip_rib` | 0.25 | each rounded rib's protrusion into the gap. Rib gap = glass + clearance − 2·rib = **6.25 → 0.10 mm interference**, taken up by the legs flexing |
 | `rib_radius` | 1.2 | rounded LINE contact, never a corner on the glass |
 | `leg_thickness` | 3.2 | 8 perimeters at 0.4 |
@@ -112,7 +112,7 @@ the corner relief can't eat the leg root.
 ## Deliverables
 
 - `build123d/glass_clip.py`: the shared clip profile (one code path for coupon and mount)
-- `build123d/glass_clip_coupon.py`: 3 fit coupons (0.30 / 0.40 / 0.50), labelled
+- `build123d/glass_clip_coupon.py`: 3 fit coupons (`CLEARANCES`, generation 2: 0.15 / 0.20 / 0.25), labelled
 - `build123d/bose_flex_shower_mount.py`: the full integrated part. Every boolean cut goes through `cut()`, which **refuses a
   cut that removed nothing** (a missed tool returns the part unchanged with no error; that happened twice here)
 - `build123d/speaker_proxy.py`: the nominal speaker envelope, for renders and checks only

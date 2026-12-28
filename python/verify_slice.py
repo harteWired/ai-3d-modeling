@@ -6,7 +6,7 @@ not from the slicer's report.
   python -I python/verify_slice.py coupons <file>   # glass-coupon leg gaps from the toolpaths
   python -I python/verify_slice.py mount   <file>   # where support actually landed
   python -I python/verify_slice.py legs    <file>   # clip legs printed solid
-  python -I python/verify_slice.py slot    <file> [--glass 5.7 --clearance 0.40]   # BOSE: slots support-free + leg tips supported
+  python -I python/verify_slice.py slot    <file> [--glass 5.7 --clearance 0.10]   # BOSE: slots support-free + leg tips supported
 """
 import sys, re, zipfile, math
 import numpy as np
@@ -159,7 +159,7 @@ def machine_check(path, expect_plate=None):
     print("MACHINE CONFIG:", "ACCEPTABLE FOR A REAL PRINTER" if ok else "NOT ACCEPTABLE: do not print")
     sys.exit(0 if ok else 1)
 
-def slot_check(path, glass=5.7, clearance=0.40, rib=0.25, leg=3.2):
+def slot_check(path, glass=5.7, clearance=0.10, rib=0.25, leg=3.2):
     """BOSE MOUNT: support must NOT fill the glass slots. Frame CALIBRATED from the part's own toolpaths (a
     3MF-bbox offset was ~2 mm wrong in Y and manufactured 'support inside the leg' readings). Only the
     clip segments' x-span is examined (tree branches legitimately cross the free air between segments),

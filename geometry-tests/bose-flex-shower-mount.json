@@ -1,6 +1,6 @@
 {
   "design": "bose-flex-shower-mount",
-  "provenance": "DERIVED by python/derive_bose_tests.py from the WM#5978 PARAMETERS (standalone arithmetic, NOT importing the model). glass_thickness 5.7 (Matt's MEASURED pane, WM#5997) + fit_clearance 0.4 -> slot half-gap 3.0500000000000003; grip_rib 0.25 -> rib half-gap 2.8000000000000003; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments 25.0 at x=+/-92.40. Speaker Flex 2nd Gen 201.4 x 90.4 x 52.3 + fit 1.0 -> cavity 203.4 x 54.3 x 92.4. Rear radiator window 155.0x65.0+2.0, open to the top; standoff 15.0 -> 19.40 mm of radiator air. Crossbar 12.0 (Y) x 14.5 (Z), 6.0 chamfer. Fit faces +/-0.03 (glass), +/-0.075 (speaker). Pre-approval change history: git log.",
+  "provenance": "DERIVED by python/derive_bose_tests.py from the WM#5978 PARAMETERS (standalone arithmetic, NOT importing the model). glass_thickness 5.7 (Matt's MEASURED pane, WM#5997) + fit_clearance 0.1 -> slot half-gap 2.9; grip_rib 0.25 -> rib half-gap 2.65; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments 25.0 at x=+/-92.40. Speaker Flex 2nd Gen 201.4 x 90.4 x 52.3 + fit 1.0 -> cavity 203.4 x 54.3 x 92.4. Rear radiator window 155.0x65.0+2.0, open to the top; standoff 15.0 -> 19.25 mm of radiator air. Crossbar 12.0 (Y) x 14.5 (Z), 6.0 chamfer. Fit faces +/-0.03 (glass), +/-0.075 (speaker). Pre-approval change history: git log.",
   "checks": [
     {
       "id": "watertight",
@@ -17,7 +17,7 @@
       "id": "bbox.y outside leg to front lip (incl. standoff)",
       "type": "bbox",
       "axis": "y",
-      "expect": 85.0,
+      "expect": 84.7,
       "tol": 0.05
     },
     {
@@ -39,7 +39,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.02,
+        -2.87,
         -10
       ],
       "inside": false
@@ -49,7 +49,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.08,
+        -2.93,
         -10
       ],
       "inside": true
@@ -59,7 +59,7 @@
       "type": "point",
       "p": [
         92.4,
-        3.02,
+        2.87,
         -10
       ],
       "inside": false
@@ -69,7 +69,7 @@
       "type": "point",
       "p": [
         92.4,
-        3.08,
+        2.93,
         -10
       ],
       "inside": true
@@ -79,7 +79,7 @@
       "type": "point",
       "p": [
         -92.4,
-        -2.77,
+        -2.62,
         -16.0
       ],
       "inside": false
@@ -89,7 +89,7 @@
       "type": "point",
       "p": [
         -92.4,
-        -2.83,
+        -2.68,
         -16.0
       ],
       "inside": true
@@ -99,7 +99,7 @@
       "type": "point",
       "p": [
         -92.4,
-        2.77,
+        2.62,
         -16.0
       ],
       "inside": false
@@ -109,7 +109,7 @@
       "type": "point",
       "p": [
         -92.4,
-        2.83,
+        2.68,
         -16.0
       ],
       "inside": true
@@ -139,7 +139,7 @@
       "type": "point",
       "p": [
         92.4,
-        3.2,
+        3.05,
         -0.15
       ],
       "inside": false
@@ -149,7 +149,7 @@
       "type": "point",
       "p": [
         92.4,
-        3.2,
+        3.05,
         0.15
       ],
       "inside": true
@@ -159,7 +159,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.2,
+        -3.05,
         -0.15
       ],
       "inside": false
@@ -169,7 +169,7 @@
       "type": "point",
       "p": [
         92.4,
-        -3.2,
+        -3.05,
         0.15
       ],
       "inside": true
@@ -189,7 +189,7 @@
       "type": "point",
       "p": [
         80.2,
-        4.65,
+        4.5,
         -19
       ],
       "inside": true
@@ -199,7 +199,7 @@
       "type": "point",
       "p": [
         90,
-        2.975,
+        2.825,
         -50
       ],
       "inside": false
@@ -209,7 +209,7 @@
       "type": "point",
       "p": [
         90,
-        3.125,
+        2.975,
         -50
       ],
       "inside": true
@@ -239,7 +239,7 @@
       "type": "point",
       "p": [
         101.625,
-        48.4,
+        48.25,
         -98.4
       ],
       "inside": false
@@ -249,7 +249,7 @@
       "type": "point",
       "p": [
         101.775,
-        48.4,
+        48.25,
         -98.4
       ],
       "inside": true
@@ -259,7 +259,7 @@
       "type": "point",
       "p": [
         -101.625,
-        48.4,
+        48.25,
         -98.4
       ],
       "inside": false
@@ -269,27 +269,27 @@
       "type": "point",
       "p": [
         -101.775,
-        48.4,
+        48.25,
         -98.4
       ],
       "inside": true
     },
     {
-      "id": "STANDOFF PIN (lower): back wall solid at y=21.175 (19.40 mm radiator air; fails at standoff 0)",
+      "id": "STANDOFF PIN (lower): back wall solid at y=21.025 (19.25 mm radiator air; fails at standoff 0)",
       "type": "point",
       "p": [
         95.0,
-        21.175,
+        21.025,
         -80
       ],
       "inside": true
     },
     {
-      "id": "STANDOFF PIN (upper): cavity open at y=21.325 (standoff not larger than designed)",
+      "id": "STANDOFF PIN (upper): cavity open at y=21.175 (standoff not larger than designed)",
       "type": "point",
       "p": [
         95.0,
-        21.325,
+        21.175,
         -80
       ],
       "inside": false
@@ -299,7 +299,7 @@
       "type": "point",
       "p": [
         95.0,
-        75.475,
+        75.325,
         -80
       ],
       "inside": false
@@ -309,7 +309,7 @@
       "type": "point",
       "p": [
         95.0,
-        75.625,
+        75.475,
         -80
       ],
       "inside": true
@@ -319,7 +319,7 @@
       "type": "point",
       "p": [
         95.0,
-        48.4,
+        48.25,
         -101.325
       ],
       "inside": false
@@ -329,7 +329,7 @@
       "type": "point",
       "p": [
         95.0,
-        29.65,
+        29.5,
         -101.475
       ],
       "inside": true
@@ -339,7 +339,7 @@
       "type": "point",
       "p": [
         95.0,
-        77.15,
+        77.0,
         -61.5
       ],
       "inside": true
@@ -349,7 +349,7 @@
       "type": "point",
       "p": [
         95.0,
-        77.15,
+        77.0,
         -61.3
       ],
       "inside": false
@@ -359,7 +359,7 @@
       "type": "point",
       "p": [
         95.0,
-        48.4,
+        48.25,
         -50
       ],
       "inside": false
@@ -369,7 +369,7 @@
       "type": "point",
       "p": [
         0,
-        77.15,
+        77.0,
         -80
       ],
       "inside": false
@@ -379,7 +379,7 @@
       "type": "point",
       "p": [
         103.3,
-        48.4,
+        48.25,
         -80
       ],
       "inside": false
@@ -389,7 +389,7 @@
       "type": "point",
       "p": [
         90.7,
-        48.4,
+        48.25,
         -102.9
       ],
       "inside": false
@@ -399,7 +399,7 @@
       "type": "point",
       "p": [
         -75.5,
-        4.65,
+        4.5,
         -85.7
       ],
       "inside": false
@@ -409,7 +409,7 @@
       "type": "point",
       "p": [
         -75.5,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": false
@@ -419,7 +419,7 @@
       "type": "point",
       "p": [
         -75.5,
-        4.65,
+        4.5,
         -24.7
       ],
       "inside": false
@@ -429,7 +429,7 @@
       "type": "point",
       "p": [
         0.0,
-        4.65,
+        4.5,
         -85.7
       ],
       "inside": false
@@ -439,7 +439,7 @@
       "type": "point",
       "p": [
         0.0,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": false
@@ -449,7 +449,7 @@
       "type": "point",
       "p": [
         0.0,
-        4.65,
+        4.5,
         -24.7
       ],
       "inside": false
@@ -459,7 +459,7 @@
       "type": "point",
       "p": [
         75.5,
-        4.65,
+        4.5,
         -85.7
       ],
       "inside": false
@@ -469,7 +469,7 @@
       "type": "point",
       "p": [
         75.5,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": false
@@ -479,7 +479,7 @@
       "type": "point",
       "p": [
         75.5,
-        4.65,
+        4.5,
         -24.7
       ],
       "inside": false
@@ -489,7 +489,7 @@
       "type": "point",
       "p": [
         79.3,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": false
@@ -499,7 +499,7 @@
       "type": "point",
       "p": [
         79.7,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": true
@@ -509,7 +509,7 @@
       "type": "point",
       "p": [
         -79.3,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": false
@@ -519,7 +519,7 @@
       "type": "point",
       "p": [
         -79.7,
-        4.65,
+        4.5,
         -55.2
       ],
       "inside": true
@@ -529,7 +529,7 @@
       "type": "point",
       "p": [
         0,
-        4.65,
+        4.5,
         -89.6
       ],
       "inside": false
@@ -539,7 +539,7 @@
       "type": "point",
       "p": [
         0,
-        4.65,
+        4.5,
         -3
       ],
       "inside": false
@@ -555,21 +555,21 @@
       "inside": false
     },
     {
-      "id": "CROSSBAR depth (Y): solid at y=14.85",
+      "id": "CROSSBAR depth (Y): solid at y=14.70",
       "type": "point",
       "p": [
         0,
-        14.85,
+        14.7,
         -100.4
       ],
       "inside": true
     },
     {
-      "id": "CROSSBAR depth (Y): air at y=15.25",
+      "id": "CROSSBAR depth (Y): air at y=15.10",
       "type": "point",
       "p": [
         0,
-        15.25,
+        15.1,
         -100.4
       ],
       "inside": false
@@ -579,7 +579,7 @@
       "type": "point",
       "p": [
         0,
-        8.25,
+        8.1,
         -90.1
       ],
       "inside": true
@@ -589,7 +589,7 @@
       "type": "point",
       "p": [
         0,
-        8.25,
+        8.1,
         -89.7
       ],
       "inside": false
@@ -599,7 +599,7 @@
       "type": "point",
       "p": [
         0,
-        14.05,
+        13.9,
         -90.9
       ],
       "inside": false
@@ -609,7 +609,7 @@
       "type": "point",
       "p": [
         0,
-        14.05,
+        13.9,
         -96.9
       ],
       "inside": true
@@ -619,7 +619,7 @@
       "type": "point",
       "p": [
         0,
-        8.25,
+        8.1,
         -89.8
       ],
       "inside": false
