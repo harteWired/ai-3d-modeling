@@ -69,3 +69,17 @@ The project differs from v7's in **one key** (`curr_bed_type`).
 The coupons printed fine, but their labels were read as **"not marked"**: the deboss is on the **bed-side**
 face, because the coupon prints bridge-down. They are correct and readable once flipped. Logged as a
 next-generation fix in `glass-fit-coupon.md` and `glass_clip_coupon.py`: a mark on a visible face, plus a notch count.
+
+## Coupons generation 2: tighter sweep 0.15 / 0.20 / 0.25 (2026-12-28, ACCEPTED)
+Round 1 on 5.7 mm glass: **0.30 was the tightest and still a little loose**, holding at "one point". From the
+toolpaths of the 0.30 coupon as printed: the channel is 6.000 mm and narrows only at the **grip rib** (deliberate),
+5.54–5.60 mm over ~1.4 mm of height. One rib line per leg near the tip is a **pivot**, and 0.15 mm/side of free
+channel lets the clip rock about it. Fix: a tighter channel, **clip profile unchanged**. Labels moved to the outside
+leg's outer face (readable as printed).
+| check | result |
+|---|---|
+| locked coupon test (re-derived for the 0.20 middle coupon, probes ±0.01, non-author reviewed, tag moved) | 0.20 **22/22** from the tag; 0.15 and 0.25 FAIL 5 each (opposite directions); mount test byte-identical, 65/65 |
+| `machine --expect-plate "High Temp Plate"` | **7/7**, no prime tower |
+| toolpath gaps at mid-leg (design 5.85 / 5.90 / 5.95) | 5.86 / 5.90 / 5.94 (`verify_slice`), 5.84 / 5.89 / 5.95 (layer probe) |
+| rib crests (design 5.35 / 5.40 / 5.45) | 5.34 / 5.39 / 5.45, ~1.4 mm tall over 9 layers |
+| estimate | 34 min, 9.4 g |
