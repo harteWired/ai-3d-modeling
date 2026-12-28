@@ -20,7 +20,7 @@ type: session-log
 - Two-color: built 4 letter glyphs, boolean-split each tile base=tile-glyph / letter=tile∩glyph (trimesh manifold). Per-tile -base.stl + -letter.stl, print-oriented; bundled into single -bicolor.3mf per tile.
 - Leg fix: inner foot was at |y|=40 (asymmetric) → moved to |y|=30 for a clean rectangle. Front-row offset (135 vs 150) kept — functional (lip clearance).
 - Material reduction (user wanted ~50% less): pivoted to **uniformly perforated deck** (holes everywhere) split by color — but that dissolved letter legibility. Switched to user's "hollow middle / negative letter": **shapely-eroded glyph → solid OUTLINE ring (3.5mm wall, hollow center)** = legible + drains + 64% less letter material (9.3 vs 26cc). Field perforated (~40% open). Tile ~57cc vs 79 = ~30% lighter. User: "Lock it, build all four."
-- Sent renders to user's Telegram throughout (via telegram plugin, NOT belfry which is text-only).
+- Sent renders to user's Telegram throughout (via telegram plugin, NOT the agent message bus which is text-only).
 
 ## Decisions & Trade-offs
 | Decision | Rationale |
@@ -34,13 +34,13 @@ type: session-log
 
 ## Key Learnings
 - Fusion MCP `execute_code` returns ONLY geometry deltas (no stdout/return). Read data back via the vault bind-mount side-channel, or export STL + measure in trimesh.
-- `/workspace` ↔ Windows `C:\Users\aes\Documents\AI\Claude Code in Container` (host daedalus). Export STLs to that Windows path → appear in-container.
+- `/workspace` ↔ Windows `C:\Users\<user>\Documents\AI\Claude Code in Container` (host: the workstation). Export STLs to that Windows path → appear in-container.
 - Fusion Combine-Join keeps DISJOINT tool bodies separate (doesn't weld non-touching). Letter glyphs + severed slivers stay separate.
 - 30s per-call limit; build each tile in a FRESH doc (documents.add) to avoid stale-sketch slowdown/timeouts.
 - Cutting a letter VOID after dense holes severs thin field slivers (loose bits) — avoid by margin, or perforate uniformly then split by color.
 - trimesh manifold boolean rejects concatenated multi-body meshes ("not all volumes") — boolean per single watertight body.
 - Renamed Fusion bodies' order != creation order — map glyphs to tiles by centroid, not index (mis-pairing left H/H2 letters empty once).
-- telegram plugin reply needs chat_id=8471234222 (from ~/.claude/channels/telegram/access.json); belfry reply is text-only.
+- telegram plugin reply needs chat_id=<redacted> (from ~/.claude/channels/telegram/access.json); the agent message bus reply is text-only.
 - Added reusable `--overlay-stl`/`--overlay-rgb` + `top` angle to scripts/render-part.py for two-color previews.
 
 ## Files Modified
