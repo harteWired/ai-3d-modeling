@@ -21,7 +21,7 @@ each quadrant — **M / H / H / K**.
   <img src="images/mailbox-standoff-grate/mailbox-standoff-grate-print.jpg" width="480" alt="Photo of the printed grate on a wooden table: four tan cross-hatch tiles locked together along their dovetail seams, with teal letters M, H, H and K, one per tile, and drain holes in the M and the upper H">
 </p>
 
-*The real print: four tiles in tan PLA, joined along the dovetail seams, with the teal two-color letters. In this print, the lower H and the K have no drain holes.*
+*The real print: four tiles in tan PLA, joined along the dovetail seams, with the teal two-color letters. In this print, the lower H and the K have no drain holes: a slicing quirk the owner kept. The design has holes in all four letters.*
 
 ## Renders
 
