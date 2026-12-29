@@ -1,4 +1,4 @@
-"""Waffle Caulk Spudger — build123d re-model (pilot, WM#5971).
+"""Waffle Caulk Spudger — build123d re-model (pilot).
 
 Parity target: ../waffle-caulk-spudger.scad (same parameters, same frame).
 Frame: tool along +X (tip at X=0), Y = width (centred), Z up, flat bottom on Z=0.

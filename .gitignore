@@ -36,7 +36,7 @@ designs/*/reference/crops*/
 pr-draft/
 designs/battery-capsule-holder/reference/
 
-# Operational charter is maintained privately and is not tracked here (WM#1864).
+# Operational charter is maintained privately and is not tracked here.
 CLAUDE.md
 
 # Local-only fleet hooks

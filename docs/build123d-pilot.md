@@ -1,4 +1,4 @@
-# build123d pilot (WM#5971, 2026-12-27)
+# build123d pilot (2026-12-27)
 
 Parallel to OpenSCAD, **not** a rip-and-replace. OpenSCAD stays for simple procedural parts.
 

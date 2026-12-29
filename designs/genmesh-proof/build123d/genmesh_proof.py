@@ -1,4 +1,4 @@
-"""genmesh-proof — the DIMENSIONED half of a generative-mesh part (WM#5971 phase 2).
+"""genmesh-proof — the DIMENSIONED half of a generative-mesh part (generative-mesh branch).
 
 Rule this file exists to enforce: a generated mesh supplies APPEARANCE only. Every
 mechanical interface is modelled here, exactly, and applied AFTER the mesh is

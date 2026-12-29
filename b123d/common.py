@@ -1,4 +1,4 @@
-"""Shared build123d helpers for the 3d-printing pipeline (pilot, WM#5971).
+"""Shared build123d helpers for the 3d-printing pipeline (pilot).
 
 Mirrors scad-lib/fdm-pla.scad so a build123d model and an OpenSCAD model read the
 same tolerances. Export goes through `export_part()` only — it is where the two
