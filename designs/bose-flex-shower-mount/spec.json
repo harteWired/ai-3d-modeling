@@ -1,0 +1,59 @@
+{
+  "name": "bose-flex-shower-mount",
+  "description": "Frameless shower-glass mount for a Bose SoundLink Flex: two parametric U-channel clips over the door's top edge, a backplate down the inside face, and mirrored drop-in end cradles modelled from the speaker's published dimensions; the backplate is open over the speaker's rear passive radiator with 19.4 mm of air to the glass.",
+  "modelingBackend": "build123d",
+  "model": "build123d/bose_flex_shower_mount.py",
+  "lockedTests": [
+    "geometry-tests/bose-flex-shower-mount.json",
+    "geometry-tests/bose-glass-coupon.json"
+  ],
+  "material": "PLA for the first print (the owner's call: above the spray); PETG/ASA is the upgrade for steam/creep. Coupons PLA.",
+  "printOrientation": "upright as installed; tree supports ONLY under the two outside clip-leg tips",
+  "dimensions": {
+    "x": 209.8,
+    "y": 85.0,
+    "z": 107.4
+  },
+  "watertight": true,
+  "maxDimensions": {
+    "x": 256,
+    "y": 256,
+    "z": 256
+  },
+  "params": {
+    "glass_thickness": 5.7,
+    "fit_clearance": 0.1,
+    "grip_rib": 0.25,
+    "rib_radius": 1.2,
+    "leg_thickness": 3.2,
+    "bridge_thickness": 3.0,
+    "leg_depth": 20,
+    "lead_in": 1.2,
+    "corner_relief": 0.6,
+    "speaker": "SoundLink Flex (2nd Gen), Bose spec 7.93 x 3.56 x 2.06 in; all parametric",
+    "speaker_width": 201.4,
+    "speaker_height": 90.4,
+    "speaker_depth": 52.3,
+    "speaker_corner_radius": 8,
+    "speaker_fit": 1.0,
+    "cradle_length": 22,
+    "cradle_height": 40,
+    "end_rim": 6,
+    "speaker_top_drop": 10,
+    "clip_segment_width": 25,
+    "bumper_from_bottom": 8,
+    "rear_radiator_width": 155,
+    "rear_radiator_height": 65,
+    "rear_radiator_offset_x": 0,
+    "rear_radiator_offset_z": 0,
+    "radiator_margin": 2,
+    "backplate_standoff": 15,
+    "crossbar_depth": 12.0,
+    "crossbar_height": 14.5,
+    "crossbar_chamfer": 6.0
+  },
+  "testPrints": [
+    "test-prints/glass-fit-coupon.md"
+  ],
+  "credits": "CREDITS.md (idea-only courtesy credit; no third-party geometry)"
+}

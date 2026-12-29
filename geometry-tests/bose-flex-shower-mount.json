@@ -1,0 +1,633 @@
+{
+  "design": "bose-flex-shower-mount",
+  "provenance": "DERIVED by python/derive_bose_tests.py from the design PARAMETERS (standalone arithmetic, NOT importing the model). glass_thickness 5.7 (the owner's measured pane) + fit_clearance 0.1 -> slot half-gap 2.9; grip_rib 0.25 -> rib half-gap 2.65; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments 25.0 at x=+/-92.40. Speaker Flex 2nd Gen 201.4 x 90.4 x 52.3 + fit 1.0 -> cavity 203.4 x 54.3 x 92.4. Rear radiator window 155.0x65.0+2.0, open to the top; standoff 15.0 -> 19.25 mm of radiator air. Crossbar 12.0 (Y) x 14.5 (Z), 6.0 chamfer. Fit faces +/-0.03 (glass), +/-0.075 (speaker). Pre-approval change history: git log.",
+  "checks": [
+    {
+      "id": "watertight",
+      "type": "watertight"
+    },
+    {
+      "id": "bbox.x overall = cavity 203.4 + 2x3.2",
+      "type": "bbox",
+      "axis": "x",
+      "expect": 209.8,
+      "tol": 0.05
+    },
+    {
+      "id": "bbox.y outside leg to front lip (incl. standoff)",
+      "type": "bbox",
+      "axis": "y",
+      "expect": 84.7,
+      "tol": 0.05
+    },
+    {
+      "id": "bbox.z cradle floor to bridge top",
+      "type": "bbox",
+      "axis": "z",
+      "expect": 107.4,
+      "tol": 0.05
+    },
+    {
+      "id": "prints upright: flat bottom at z=-104.40",
+      "type": "bbox_min",
+      "axis": "z",
+      "expect": -104.4,
+      "tol": 0.02
+    },
+    {
+      "id": "GLASS gap outside face: air",
+      "type": "point",
+      "p": [
+        92.4,
+        -2.87,
+        -10
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS gap outside face: leg",
+      "type": "point",
+      "p": [
+        92.4,
+        -2.93,
+        -10
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS gap inside face: air",
+      "type": "point",
+      "p": [
+        92.4,
+        2.87,
+        -10
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS gap inside face: leg",
+      "type": "point",
+      "p": [
+        92.4,
+        2.93,
+        -10
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS rib outside: air",
+      "type": "point",
+      "p": [
+        -92.4,
+        -2.62,
+        -16.0
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS rib outside: rib",
+      "type": "point",
+      "p": [
+        -92.4,
+        -2.68,
+        -16.0
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS rib inside: air",
+      "type": "point",
+      "p": [
+        -92.4,
+        2.62,
+        -16.0
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS rib inside: rib",
+      "type": "point",
+      "p": [
+        -92.4,
+        2.68,
+        -16.0
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS channel ceiling: open z=-0.1",
+      "type": "point",
+      "p": [
+        92.4,
+        0,
+        -0.1
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS bridge solid z=+0.1",
+      "type": "point",
+      "p": [
+        92.4,
+        0,
+        0.1
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS inside corner NOTCH open just below the ceiling",
+      "type": "point",
+      "p": [
+        92.4,
+        3.05,
+        -0.15
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS ceiling ANCHORED over the inside notch (the bridge anchor)",
+      "type": "point",
+      "p": [
+        92.4,
+        3.05,
+        0.15
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS outside corner NOTCH open just below the ceiling",
+      "type": "point",
+      "p": [
+        92.4,
+        -3.05,
+        -0.15
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS ceiling ANCHORED over the outside notch",
+      "type": "point",
+      "p": [
+        92.4,
+        -3.05,
+        0.15
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS path clear between the segments (mid-door)",
+      "type": "point",
+      "p": [
+        0,
+        0,
+        -5
+      ],
+      "inside": false
+    },
+    {
+      "id": "CLIP segment fully over its strap: inside leg backed at its inner end",
+      "type": "point",
+      "p": [
+        80.2,
+        4.5,
+        -19
+      ],
+      "inside": true
+    },
+    {
+      "id": "backplate strap glass face: air (x=90, z=-50)",
+      "type": "point",
+      "p": [
+        90,
+        2.825,
+        -50
+      ],
+      "inside": false
+    },
+    {
+      "id": "backplate strap glass face: plate (x=90, z=-50)",
+      "type": "point",
+      "p": [
+        90,
+        2.975,
+        -50
+      ],
+      "inside": true
+    },
+    {
+      "id": "BUMPER reaches the glass face",
+      "type": "point",
+      "p": [
+        0,
+        2.925,
+        -96.4
+      ],
+      "inside": true
+    },
+    {
+      "id": "BUMPER does not cross into the glass",
+      "type": "point",
+      "p": [
+        0,
+        2.775,
+        -96.4
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER end face +X: cavity air",
+      "type": "point",
+      "p": [
+        101.625,
+        48.25,
+        -98.4
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER end face +X: rim",
+      "type": "point",
+      "p": [
+        101.775,
+        48.25,
+        -98.4
+      ],
+      "inside": true
+    },
+    {
+      "id": "SPEAKER end face -X: cavity air",
+      "type": "point",
+      "p": [
+        -101.625,
+        48.25,
+        -98.4
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER end face -X: rim",
+      "type": "point",
+      "p": [
+        -101.775,
+        48.25,
+        -98.4
+      ],
+      "inside": true
+    },
+    {
+      "id": "STANDOFF PIN (lower): back wall solid at y=21.025 (19.25 mm radiator air; fails at standoff 0)",
+      "type": "point",
+      "p": [
+        95.0,
+        21.025,
+        -80
+      ],
+      "inside": true
+    },
+    {
+      "id": "STANDOFF PIN (upper): cavity open at y=21.175 (standoff not larger than designed)",
+      "type": "point",
+      "p": [
+        95.0,
+        21.175,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER front face: cavity air",
+      "type": "point",
+      "p": [
+        95.0,
+        75.325,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER front face: lip",
+      "type": "point",
+      "p": [
+        95.0,
+        75.475,
+        -80
+      ],
+      "inside": true
+    },
+    {
+      "id": "SPEAKER floor: cavity air",
+      "type": "point",
+      "p": [
+        95.0,
+        48.25,
+        -101.325
+      ],
+      "inside": false
+    },
+    {
+      "id": "SPEAKER floor: solid",
+      "type": "point",
+      "p": [
+        95.0,
+        29.5,
+        -101.475
+      ],
+      "inside": true
+    },
+    {
+      "id": "cradle front-lip top: solid",
+      "type": "point",
+      "p": [
+        95.0,
+        77.0,
+        -61.5
+      ],
+      "inside": true
+    },
+    {
+      "id": "cradle front-lip top: air",
+      "type": "point",
+      "p": [
+        95.0,
+        77.0,
+        -61.3
+      ],
+      "inside": false
+    },
+    {
+      "id": "LIFT-OUT: open above the cradle",
+      "type": "point",
+      "p": [
+        95.0,
+        48.25,
+        -50
+      ],
+      "inside": false
+    },
+    {
+      "id": "GRILLE (front) clear: no lip mid-speaker",
+      "type": "point",
+      "p": [
+        0,
+        77.0,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "END WINDOW open (loop + drain)",
+      "type": "point",
+      "p": [
+        103.3,
+        48.25,
+        -80
+      ],
+      "inside": false
+    },
+    {
+      "id": "FLOOR DRAIN open",
+      "type": "point",
+      "p": [
+        90.7,
+        48.25,
+        -102.9
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-75.5, z=-85.7)",
+      "type": "point",
+      "p": [
+        -75.5,
+        4.5,
+        -85.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-75.5, z=-55.2)",
+      "type": "point",
+      "p": [
+        -75.5,
+        4.5,
+        -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=-75.5, z=-24.7)",
+      "type": "point",
+      "p": [
+        -75.5,
+        4.5,
+        -24.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0.0, z=-85.7)",
+      "type": "point",
+      "p": [
+        0.0,
+        4.5,
+        -85.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0.0, z=-55.2)",
+      "type": "point",
+      "p": [
+        0.0,
+        4.5,
+        -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+0.0, z=-24.7)",
+      "type": "point",
+      "p": [
+        0.0,
+        4.5,
+        -24.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+75.5, z=-85.7)",
+      "type": "point",
+      "p": [
+        75.5,
+        4.5,
+        -85.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+75.5, z=-55.2)",
+      "type": "point",
+      "p": [
+        75.5,
+        4.5,
+        -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "REAR RADIATOR footprint OPEN in the backplate (x=+75.5, z=-24.7)",
+      "type": "point",
+      "p": [
+        75.5,
+        4.5,
+        -24.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "radiator window edge: open just inside (+X)",
+      "type": "point",
+      "p": [
+        79.3,
+        4.5,
+        -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "radiator window edge: strap just outside (+X)",
+      "type": "point",
+      "p": [
+        79.7,
+        4.5,
+        -55.2
+      ],
+      "inside": true
+    },
+    {
+      "id": "radiator window edge: open just inside (-X)",
+      "type": "point",
+      "p": [
+        -79.3,
+        4.5,
+        -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "radiator window edge: strap just outside (-X)",
+      "type": "point",
+      "p": [
+        -79.7,
+        4.5,
+        -55.2
+      ],
+      "inside": true
+    },
+    {
+      "id": "radiator window bottom: open just above",
+      "type": "point",
+      "p": [
+        0,
+        4.5,
+        -89.6
+      ],
+      "inside": false
+    },
+    {
+      "id": "window OPEN TO THE TOP (no bridged top bar)",
+      "type": "point",
+      "p": [
+        0,
+        4.5,
+        -3
+      ],
+      "inside": false
+    },
+    {
+      "id": "RADIATOR AIR PATH: backplate OPEN at the glass face behind the radiator",
+      "type": "point",
+      "p": [
+        0,
+        3.35,
+        -55.2
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR depth (Y): solid at y=14.70",
+      "type": "point",
+      "p": [
+        0,
+        14.7,
+        -100.4
+      ],
+      "inside": true
+    },
+    {
+      "id": "CROSSBAR depth (Y): air at y=15.10",
+      "type": "point",
+      "p": [
+        0,
+        15.1,
+        -100.4
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR height (Z): solid at z=-90.10 (beyond the plate)",
+      "type": "point",
+      "p": [
+        0,
+        8.1,
+        -90.1
+      ],
+      "inside": true
+    },
+    {
+      "id": "CROSSBAR height (Z): air at z=-89.70 (beyond the plate)",
+      "type": "point",
+      "p": [
+        0,
+        8.1,
+        -89.7
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR top-front 45deg chamfer present (sheds water)",
+      "type": "point",
+      "p": [
+        0,
+        13.9,
+        -90.9
+      ],
+      "inside": false
+    },
+    {
+      "id": "CROSSBAR below the chamfer is solid",
+      "type": "point",
+      "p": [
+        0,
+        13.9,
+        -96.9
+      ],
+      "inside": true
+    },
+    {
+      "id": "CROSSBAR clear of the radiator window",
+      "type": "point",
+      "p": [
+        0,
+        8.1,
+        -89.8
+      ],
+      "inside": false
+    },
+    {
+      "id": "STEP exact solid agrees with STL",
+      "type": "brep",
+      "rel_tol": 0.005
+    }
+  ]
+}
