@@ -10,7 +10,7 @@ An AI-native modeling pipeline built on [Claude Code](https://docs.anthropic.com
 
 **New here?** The [Getting Started guide](docs/GETTING-STARTED.md) takes you from a fresh clone to your first shipped part.
 
-![AI 3D Modeling Pipeline. A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on the X1 Carbon.](docs/images/pipeline.svg)
+![AI 3D Modeling Pipeline. A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio or OrcaSlicer on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on the X1 Carbon.](docs/images/pipeline.svg)
 
 ## Latest Build: a Speaker Mount Built From a Spec Sheet
 
@@ -56,7 +56,7 @@ After the gate, a geometry analyzer slices the mesh at every layer height and a 
 
 Appearance comes from a generated mesh. Fit comes from dimensioned CAD. A generated mesh never supplies a hole and never fills one.
 
-![The generative-mesh chain. A reference image goes to Hunyuan3D-2.0 running locally on the Mac, which produces a raw mesh. mesh_ingest orients, scales, repairs, and simplifies the mesh, then unions it onto a build123d base. The build123d cutters are subtracted last, so every hole and mating face comes from CAD. The locked interface tests gate the result. A pass is sliced with Bambu Studio and verified in the toolpaths. A failure returns to ingest.](docs/images/generative.svg)
+![The generative-mesh chain. A reference image goes to Hunyuan3D-2.0 running locally on the Mac, which produces a raw mesh. mesh_ingest orients, scales, repairs, and simplifies the mesh, then unions it onto a build123d base. The build123d cutters are subtracted last, so every hole and mating face comes from CAD. The locked interface tests gate the result. A pass is sliced with Bambu Studio or OrcaSlicer and verified in the toolpaths. A failure returns to ingest.](docs/images/generative.svg)
 
 Hunyuan3D-2.0 runs locally on the Mac. `python/mesh_ingest.py` repairs and simplifies the mesh, unions it onto a build123d base, and subtracts the CAD cutters last, so every hole, pocket, and mating face comes from CAD. Locked tests pin the interface (pockets, bed face, footprint, height) and leave appearance untested. Ingest refuses a hollow fill, keeps overlapping shells, and thickens features below the printable minimum.
 
@@ -71,7 +71,7 @@ Acceptance is read from the `.gcode.3mf` toolpaths and never from the slicer's l
 
 ## Where It Runs
 
-![Architecture diagram. The build server, a headless Linux machine, runs the agent chain, build123d, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. The Apple-silicon Mac runs SolidCraft, local Hunyuan3D generation, and Bambu Studio slicing. Files move between them by commit-pinned URL and a short read-only serve, with checksums. A separate workstation is off the pipeline.](docs/images/architecture.svg)
+![Architecture diagram. The build server, a headless Linux machine, runs the agent chain, build123d, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. The Apple-silicon Mac runs SolidCraft, local Hunyuan3D generation, and Bambu Studio or OrcaSlicer slicing. Files move between them by commit-pinned URL and a short read-only serve, with checksums. A separate workstation is off the pipeline.](docs/images/architecture.svg)
 
 Nothing in the pipeline depends on a desktop workstation.
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-labelledby="t d">
   <title id="t">Where each tool runs</title>
-  <desc id="d">The build server, a headless Linux machine, runs the agents, build123d, OpenSCAD, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. The Apple-silicon Mac runs SolidCraft, local Hunyuan3D generation, and Bambu Studio slicing. Files move between them by commit-pinned URL and a short read-only serve with checksums. A workstation is off the pipeline.</desc>
+  <desc id="d">The build server, a headless Linux machine, runs the agents, build123d, OpenSCAD, the locked-test gate, mesh ingest, geometry analysis, and the toolpath check. The Apple-silicon Mac runs SolidCraft, local Hunyuan3D generation, and Bambu Studio or OrcaSlicer slicing. Files move between them by commit-pinned URL and a short read-only serve with checksums. A workstation is off the pipeline.</desc>
   <defs>
     <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
     <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
@@ -96,8 +96,8 @@
 
   <g><rect x="594" y="356" width="422" height="66" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="1.8"/>
   <text x="805.0" y="375" text-anchor="middle" class="node-type">SLICE HOST</text>
-  <text x="805.0" y="396" text-anchor="middle" class="node-title">Bambu Studio CLI</text>
-  <text x="805.0" y="413" text-anchor="middle" class="node-tool">pinned 2.9.2.65 · X1 Carbon profiles</text></g>
+  <text x="805.0" y="396" text-anchor="middle" class="node-title">Slicer CLI</text>
+  <text x="805.0" y="413" text-anchor="middle" class="node-tool">Bambu Studio or OrcaSlicer · X1C profiles</text></g>
 
   <g><rect x="594" y="436" width="422" height="66" rx="8" fill="#24222f" stroke="rgba(245,239,224,0.18)" stroke-width="1.8"/>
   <text x="805.0" y="455" text-anchor="middle" class="node-type">JOB RUNNER</text>

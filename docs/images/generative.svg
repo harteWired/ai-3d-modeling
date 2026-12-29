@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" role="img" aria-labelledby="t d">
   <title id="t">The Generative-Mesh Chain</title>
-  <desc id="d">A reference image goes to Hunyuan3D-2.0 running locally on the Mac, which produces a raw mesh. mesh_ingest orients, scales, repairs, and simplifies the mesh, then unions it onto a build123d base. The build123d cutters are subtracted last, so every hole and mating face comes from CAD. The locked interface tests gate the result. A pass is sliced with Bambu Studio and verified in the toolpaths. A failure returns to ingest.</desc>
+  <desc id="d">A reference image goes to Hunyuan3D-2.0 running locally on the Mac, which produces a raw mesh. mesh_ingest orients, scales, repairs, and simplifies the mesh, then unions it onto a build123d base. The build123d cutters are subtracted last, so every hole and mating face comes from CAD. The locked interface tests gate the result. A pass is sliced with Bambu Studio or OrcaSlicer and verified in the toolpaths. A failure returns to ingest.</desc>
   <defs>
     <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
     <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
@@ -105,8 +105,8 @@
 
   <g><rect x="490" y="626" width="300" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
   <text x="640.0" y="648" text-anchor="middle" class="node-type">MAC</text>
-  <text x="640.0" y="670" text-anchor="middle" class="node-title">Bambu Studio slice</text>
-  <text x="640.0" y="690" text-anchor="middle" class="node-tool">headless · X1 Carbon profile</text></g>
+  <text x="640.0" y="670" text-anchor="middle" class="node-title">Headless slice</text>
+  <text x="640.0" y="690" text-anchor="middle" class="node-tool">Bambu Studio or OrcaSlicer · X1C profile</text></g>
 
   <g><rect x="70" y="626" width="300" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
   <text x="220.0" y="648" text-anchor="middle" class="node-type">BUILD SERVER</text>

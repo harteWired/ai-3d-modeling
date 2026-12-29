@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1200" width="1280" height="1200" role="img" aria-labelledby="t d">
   <title id="t">AI 3D Modeling Pipeline</title>
-  <desc id="d">A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on a Bambu X1 Carbon.</desc>
+  <desc id="d">A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio or OrcaSlicer on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on a Bambu X1 Carbon.</desc>
   <defs>
     <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c9c5b6"/></marker>
     <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6fd1b4"/></marker>
@@ -134,8 +134,8 @@
   <rect x="290" y="826" width="320" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
   <rect x="296" y="832" width="308" height="72" rx="5" fill="none" stroke="#6fd1b4" stroke-width="1.2" opacity="0.65"/>
   <text x="450.0" y="848" text-anchor="middle" class="node-type">MAC</text>
-  <text x="450.0" y="870" text-anchor="middle" class="node-title">Bambu Studio</text>
-  <text x="450.0" y="890" text-anchor="middle" class="node-tool">headless · X1 Carbon 0.4 mm · PLA</text>
+  <text x="450.0" y="870" text-anchor="middle" class="node-title">Slicer</text>
+  <text x="450.0" y="890" text-anchor="middle" class="node-tool">Bambu Studio or OrcaSlicer · headless</text>
 
   <rect x="670" y="826" width="320" height="84" rx="8" fill="#24222f" stroke="#e6a562" stroke-width="2"/>
   <text x="830.0" y="848" text-anchor="middle" class="node-type">BUILD SERVER</text>
