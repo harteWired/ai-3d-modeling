@@ -1,6 +1,6 @@
 # Bose SoundLink Flex Shower Mount
 
-Nobody put calipers on the speaker. The cradle that holds a Bose SoundLink Flex was modeled from Bose's own published dimensions, printed once, and the speaker dropped in. It printed clean, it fits, and it works.
+Nobody put calipers on the speaker. The cradle that holds a Bose SoundLink Flex was modeled from Bose's own published dimensions, and the printed part fits it. The owner's verdict on the final print: it "printed great and works well" ([print record](../designs/bose-flex-shower-mount/test-prints/print-record.md#the-printed-part-owners-report)).
 
 The part hangs a SoundLink Flex (2nd Gen) on the inside of a frameless glass shower door. Two U-shaped clips hook over the top edge of the glass, a backplate hangs down the inside face, and two mirrored end cradles hold the speaker by its ends. No adhesive, no hardware, nothing drilled.
 
@@ -25,7 +25,7 @@ The only measurement taken was the glass. Everything that touches the speaker ca
 
 The speaker fit is forgiving. The glass fit isn't: too loose and the mount rocks, too tight and you're forcing plastic onto tempered glass. So the clip got its own test prints, 15 mm slices of the exact production profile, sliced with the same settings as the mount.
 
-Each leg carries a rounded **grip rib** near its tip. The channel stays slightly free of the glass, and the ribs do the gripping as a line contact rather than a corner.
+Each leg carries a rounded **grip rib** near its tip. The channel stays slightly free of the glass, and the ribs grip the glass along a rounded line.
 
 | Round | Clearances | Result on the owner's glass |
 |---|---|---|
@@ -51,7 +51,7 @@ bin/geomtest.sh bose-flex-shower-mount designs/bose-flex-shower-mount/build123d/
 
 ## Printing
 
-The mount prints upright, as installed. That makes the clips' end faces cross the open glass slot, and a slicer reads those perimeters as overhangs and fills the slot with tree support. The fix is generated geometry, not a GUI step. `project_3mf.py` writes a slicer project with **support-blocker** volumes filling both slots, built from the same parameters as the part. Tree supports still hold up the clip leg tips.
+The mount prints upright, as installed. That makes the clips' end faces cross the open glass slot, and a slicer reads those perimeters as overhangs and fills the slot with tree support. The fix is generated geometry: `project_3mf.py` writes a slicer project with **support-blocker** volumes filling both slots, built from the same parameters as the part. Tree supports still hold up the clip leg tips.
 
 The final slice ran in the owner's own environment: OrcaSlicer 2.3.1 with the settings from one of their known-good projects, plus 11 part-specific keys (`print-tuning.json`).
 
@@ -64,7 +64,7 @@ The final slice ran in the owner's own environment: OrcaSlicer 2.3.1 with the se
 | Plate | High Temp Plate |
 | Print | about 4 h 08 min, 101 g of PLA |
 
-Acceptance comes from the toolpaths, not the slicer's report (`python/verify_slice.py`):
+Acceptance is read from the toolpaths themselves (`python/verify_slice.py`):
 - the machine config and plate are right;
 - there is zero support inside either glass slot;
 - both leg tips are supported;

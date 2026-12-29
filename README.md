@@ -16,7 +16,7 @@ An AI-native modeling pipeline built on [Claude Code](https://docs.anthropic.com
 
 <img src="docs/images/bose-flex-shower-mount/mount-on-glass.png" width="240" align="right" alt="Render of the Bose speaker mount hooked over a glass shower door, with the speaker resting in its two end cradles">
 
-A shower-glass mount for a Bose SoundLink Flex, and nobody measured the speaker. The cradle was modeled from Bose's published dimensions, printed once, and the speaker fit. The one thing measured was the glass, and two rounds of printed fit coupons dialed the clip onto it. Locked tests and toolpath checks did the rest.
+A shower-glass mount for a Bose SoundLink Flex, and nobody measured the speaker. The cradle was modeled from Bose's published dimensions, and the printed part fits the speaker. The one thing measured was the glass, and two rounds of printed fit coupons dialed the clip onto it. Locked tests and toolpath checks did the rest.
 
 The full story: [the design page](docs/bose-flex-shower-mount.md) and [case study 6](docs/case-studies.md#6-no-measurements-of-the-speaker-and-it-fit).
 

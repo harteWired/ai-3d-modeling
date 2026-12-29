@@ -95,3 +95,13 @@ rib against a coupon's 15 mm, so seating takes about 3x the push. Push straight 
 | `slot --glass 5.7 --clearance 0.10` | calibration 12.200 = 5.80 + 2×3.2; **0** support in all four slot bands; leg tips supported (1551 / 1552). Control: `--clearance 0.40` on the same file REFUSES |
 | `legs` | 99.5 % solid |
 | estimate | 4 h 08 min, 100.8 g |
+
+## The printed part: owner's report
+| | |
+|---|---|
+| date | 2026-12-29 |
+| source | the owner, relayed by the project assistant (request WM#6142) |
+| part | the FINAL mount above (`fit_clearance` 0.10), printed from its accepted slice |
+| report | it "printed great and works well"; the speaker fits the cradle, which was modeled from Bose's published dimensions with no measurement of the speaker |
+| not recorded | a photo, or measurements of the printed part |
+

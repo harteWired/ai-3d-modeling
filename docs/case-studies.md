@@ -70,9 +70,9 @@ Acceptance is read from the `.gcode.3mf`: layer count, top Z, grams, support use
 
 ## 6. No measurements of the speaker, and it fit
 
-The [Bose SoundLink Flex shower mount](bose-flex-shower-mount.md) holds a speaker nobody measured. The cradle comes from Bose's published dimensions (7.93 × 3.56 × 2.06 in), converted exactly, with 1.0 mm of clearance. The one dimension Bose doesn't publish, the rear passive radiator, got a deliberately oversized window. The final part printed once, and the speaker fit.
+The [Bose SoundLink Flex shower mount](bose-flex-shower-mount.md) holds a speaker nobody measured. The cradle comes from Bose's published dimensions (7.93 × 3.56 × 2.06 in), converted exactly, with 1.0 mm of clearance. The one dimension Bose doesn't publish, the rear passive radiator, got a deliberately oversized window. The owner reports that the printed part works well and the speaker fits ([print record](../designs/bose-flex-shower-mount/test-prints/print-record.md#the-printed-part-owners-report)).
 
-The input that was measured was the glass: 5.7 mm. Even that wasn't enough to set the clip fit, because printed channels and real panes both vary. Two rounds of 15 mm coupons settled it (0.30–0.50, then 0.15–0.25, landing on 0.10). The first round's toolpaths showed why the 0.30 coupon rocked: one grip rib per leg near the tip is a pivot in a free channel. So the fix was a tighter channel, not a new rib.
+The input that was measured was the glass: 5.7 mm. Even that wasn't enough to set the clip fit, because printed channels and real panes both vary. Two rounds of 15 mm coupons settled it (0.30–0.50, then 0.15–0.25, landing on 0.10). The first round's toolpaths showed why the 0.30 coupon rocked: one grip rib per leg near the tip is a pivot in a free channel. So the fix was a tighter channel, and the rib stayed as designed.
 
 Three things made a no-measurement part safe to print:
 - **Locked tests from the spec.** 65 checks on the mount and 22 on the coupon, derived by a script that never imports the model, and approved by a non-author reviewer.

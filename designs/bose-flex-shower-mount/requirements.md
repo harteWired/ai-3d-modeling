@@ -116,7 +116,7 @@ the corner relief can't eat the leg root.
 - `build123d/bose_flex_shower_mount.py`: the full integrated part. Every boolean cut goes through `cut()`, which **refuses a
   cut that removed nothing** (a missed tool returns the part unchanged with no error; that happened twice here)
 - `build123d/speaker_proxy.py`: the nominal speaker envelope, for renders and checks only
-- `geometry-tests/bose-flex-shower-mount.json`: 62 locked checks: glass slot, speaker cradle, rear-radiator opening + standoff, crossbar
+- `geometry-tests/bose-flex-shower-mount.json`: 65 locked checks: glass slot, speaker cradle, rear-radiator opening + standoff, crossbar
 - `geometry-tests/bose-glass-coupon.json`: locked fit tests (discriminating: 0.30/0.50 FAIL them)
 - `test-prints/glass-fit-coupon.md`: the coupon print plan
 - render(s), STEP + STL
