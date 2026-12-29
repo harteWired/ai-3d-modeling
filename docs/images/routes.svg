@@ -94,7 +94,7 @@
   <g><rect x="900" y="586" width="310" height="84" rx="8" fill="#24222f" stroke="#6fd1b4" stroke-width="2"/>
   <text x="1055.0" y="608" text-anchor="middle" class="node-type">NEXT STAGE</text>
   <text x="1055.0" y="630" text-anchor="middle" class="node-title">Slice</text>
-  <text x="1055.0" y="650" text-anchor="middle" class="node-tool">Bambu Studio on the Mac</text></g>
+  <text x="1055.0" y="650" text-anchor="middle" class="node-tool">Headless slicer on the Mac</text></g>
   <path d="M 810 628 L 898 628" fill="none" stroke="#e6a562" stroke-width="2" marker-end="url(#arrowG)"/>
   <text x="822" y="618" text-anchor="start" class="arrow-label">pass</text>
   <path d="M 470 628 L 52 628 L 52 312" fill="none" stroke="#b48be0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowR)"/>
