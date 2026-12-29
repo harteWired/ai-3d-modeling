@@ -65,7 +65,9 @@ Hunyuan3D-2.0 runs locally on the Mac. `python/mesh_ingest.py` repairs and simpl
 
 ## Slicing
 
-Bambu Studio slices headless on the Mac, which keeps a browser engine off the Linux server. Acceptance is read from the `.gcode.3mf` and never from the slicer's log: layer count, top Z, grams, support use, the embedded checksum, and the embedded mesh against the STL sent. `python/gcode_layer_check.py` reads the toolpaths to confirm the mechanical interface survived slicing. Printing is a human step. You approve the sliced file and send it to the printer.
+Bambu Studio or OrcaSlicer slices headless on the Mac, which keeps a browser engine off the Linux server. For a real print, the slice runs in the owner's own environment. The project file embeds the fully resolved settings from one of the owner's known-good projects, strips the printer-connection fields, and layers a short, reviewed list of part-specific keys on top. It can also carry generated support-blocker volumes, which keep support out of places it must never go, such as a slot the glass runs through. The Bose mount's [`project_3mf.py`](designs/bose-flex-shower-mount/build123d/project_3mf.py) is the worked example.
+
+Acceptance is read from the `.gcode.3mf` toolpaths and never from the slicer's log. `python/verify_slice.py` checks the machine config and the declared build plate on every real print, plus part-specific checks where a design needs them (for the Bose mount: no support in the glass slots, supported leg tips, solid clip legs). `python/gcode_layer_check.py` confirms a mechanical interface survived slicing. Printing is a human step. You approve the sliced file and send it to the printer.
 
 ## Where It Runs
 
