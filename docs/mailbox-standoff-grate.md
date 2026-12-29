@@ -15,6 +15,14 @@ each quadrant — **M / H / H / K**.
 > shapely + trimesh (`build_perf_tiles.py`, `bundle_bicolor.py`) so the whole field is
 > parametric and reproducible.
 
+## The printed part
+
+<p align="center">
+  <img src="images/mailbox-standoff-grate/mailbox-standoff-grate-print.jpg" width="480" alt="Photo of the printed grate on a wooden table: four tan cross-hatch tiles locked together along their dovetail seams, with teal letters M, H, H and K, one per tile, and drain holes in the M and the upper H">
+</p>
+
+*The real print: four tiles in tan PLA, joined along the dovetail seams, with the teal two-color letters. In this print, the lower H and the K have no drain holes.*
+
 ## Renders
 
 ![Top-down hero of the assembled mailbox grate — a 2×2 grate of four dovetailed tiles forming one continuous 45-degree diamond cross-hatch mesh, with four mostly-solid two-color letters M, H, H, K (one per quadrant) each peppered with small round drain holes, all inside a solid perimeter frame](images/mailbox-standoff-grate/mailbox-standoff-grate-hero.png)
