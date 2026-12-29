@@ -150,7 +150,7 @@ def machine_check(path, expect_plate=None):
     first_bed = next((b for b in bed if b > 0), None)
     checks.append((f"bed temp = {plate} first-layer temp for this filament", want is not None and first_bed == want,
                    f"plate {plate!r}, expected {want}, first bed command {first_bed}"))
-    # Is the declared plate the one actually on the printer? Only an OUTSIDE fact answers that (Matt's own project).
+    # Is the declared plate the one actually on the printer? Only an OUTSIDE fact answers that (the owner's own project).
     if expect_plate:
         checks.append((f"declared plate is the expected {expect_plate!r}", plate == expect_plate, plate))
     ok = True

@@ -26,7 +26,7 @@
 | v5 | the slot still filled (97k segments) | the clip ends' **perimeters must cross the open slot** (overhanging walls), which is inherent to upright printing |
 | v6 | ✅ | `support_blocker` volumes in a generated project 3MF (an earlier hand-built project crashed the CLI because it lacked `project_settings.config`) |
 
-After Matt measures (glass, speaker, grille) or picks a coupon: change the parameters, rebuild, re-run the locked
+After the owner measures (glass, speaker, grille) or picks a coupon: change the parameters, rebuild, re-run the locked
 tests, regenerate the project 3MF, re-slice, and re-run all the acceptance checks.
 
 ## v7: 5.7 mm glass, sliced in the owner's own environment (2026-12-28, ACCEPTED)
@@ -100,8 +100,8 @@ rib against a coupon's 15 mm, so seating takes about 3x the push. Push straight 
 | | |
 |---|---|
 | date | 2026-12-29 |
-| source | the owner, relayed by the project assistant (request WM#6142) |
+| source | the owner, relayed by the project assistant |
 | part | the FINAL mount above (`fit_clearance` 0.10), printed from its accepted slice |
-| report | it "printed great and works well"; the speaker fits the cradle, which was modeled from Bose's published dimensions with no measurement of the speaker |
+| report | "It works great." (the owner's words, about this final printed mount: printed, in use, and the speaker fits the cradle, which was modeled from Bose's published dimensions with no measurement of the speaker) |
 | not recorded | a photo, or measurements of the printed part |
 

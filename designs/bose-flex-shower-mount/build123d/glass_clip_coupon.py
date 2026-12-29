@@ -1,4 +1,4 @@
-"""Glass-slot FIT COUPON — print this BEFORE the full mount (WM#5978).
+"""Glass-slot FIT COUPON — print this BEFORE the full mount.
 
 Three short slices of the exact glass-clip profile, one per fit_clearance, each debossed with its
 clearance on the OUTER face of the outside leg, upright as printed. Slide each onto the real door's top edge and pick the one that goes on with firm hand

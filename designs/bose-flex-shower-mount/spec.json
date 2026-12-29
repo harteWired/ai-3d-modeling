@@ -7,7 +7,7 @@
     "geometry-tests/bose-flex-shower-mount.json",
     "geometry-tests/bose-glass-coupon.json"
   ],
-  "material": "PLA for the first print (Matt, WM#5991: above the spray); PETG/ASA is the upgrade for steam/creep. Coupons PLA.",
+  "material": "PLA for the first print (the owner's call: above the spray); PETG/ASA is the upgrade for steam/creep. Coupons PLA.",
   "printOrientation": "upright as installed; tree supports ONLY under the two outside clip-leg tips",
   "dimensions": {
     "x": 209.8,

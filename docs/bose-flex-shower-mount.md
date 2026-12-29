@@ -1,6 +1,6 @@
 # Bose SoundLink Flex Shower Mount
 
-Nobody put calipers on the speaker. The cradle that holds a Bose SoundLink Flex was modeled from Bose's own published dimensions, and the printed part fits it. The owner's verdict on the final print: it "printed great and works well" ([print record](../designs/bose-flex-shower-mount/test-prints/print-record.md#the-printed-part-owners-report)).
+Nobody put calipers on the speaker. The cradle that holds a Bose SoundLink Flex was modeled from Bose's own published dimensions, and the printed part fits it. The owner's verdict on the final print: "It works great." ([print record](../designs/bose-flex-shower-mount/test-prints/print-record.md#the-printed-part-owners-report)).
 
 The part hangs a SoundLink Flex (2nd Gen) on the inside of a frameless glass shower door. Two U-shaped clips hook over the top edge of the glass, a backplate hangs down the inside face, and two mirrored end cradles hold the speaker by its ends. No adhesive, no hardware, nothing drilled.
 

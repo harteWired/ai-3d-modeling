@@ -1,4 +1,4 @@
-"""Bose SoundLink Flex — frameless shower-glass mount (WM#5978). One printed part.
+"""Bose SoundLink Flex — frameless shower-glass mount. One printed part.
 
 Two short GLASS-CLIP segments hook over the door's top edge (shared profile: glass_clip.py). A
 BACKPLATE hangs down the inside face of the glass, and two mirrored END CRADLES on it hold the
@@ -40,9 +40,9 @@ from glass_clip import GlassClipParams, glass_clip
 @dataclass(frozen=True)
 class MountParams:
     clip: GlassClipParams = field(default_factory=GlassClipParams)
-    # --- speaker: SoundLink Flex (2nd Gen) — Matt's (WM#5978). Bose's own spec: 7.93 x 3.56 x 2.06 in
+    # --- speaker: SoundLink Flex (2nd Gen), the owner's unit. Bose's own spec: 7.93 x 3.56 x 2.06 in
     #     = 201.4 x 90.4 x 52.3 mm (exact conversions; NOT rounded down, which would eat the fit).
-    #     The original 2021 Flex is ~200 x 91 x 53. All parametric: Matt measures his unit. ---
+    #     The original 2021 Flex is ~200 x 91 x 53. All parametric: measure your unit if it differs. ---
     speaker_width: float = 201.4         # X, end to end
     speaker_height: float = 90.4         # Z
     speaker_depth: float = 52.3          # Y, back to grille
@@ -63,7 +63,7 @@ class MountParams:
     # --- REAR PASSIVE RADIATOR (the Flex's back grille: 1 driver + 2 opposing passive radiators,
     #     the smaller one on the BACK). It must move air, so the backplate is OPEN over it and the
     #     speaker stands off the glass. Footprint relative to the centre of the speaker's back face;
-    #     defaults are a generous central opening (Matt to measure the grille extent). ---
+    #     defaults are a generous central opening (measure the grille extent to tighten it). ---
     rear_radiator_width: float = 155.0   # X — size is NOT published (Bose; no teardown gives mm): err LARGE
     rear_radiator_height: float = 65.0   # Z   (the grille covers most of the ~201 x 90 back face)
     rear_radiator_offset_x: float = 0.0

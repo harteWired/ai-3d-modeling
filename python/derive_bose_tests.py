@@ -7,7 +7,7 @@ gate only once the owner tags them (geomtest-approved/<design>); re-running this
 needs that review again.
 
     python3 python/derive_bose_tests.py
-Re-run after any parameter change (e.g. Matt's measured glass), then RED the previous part, GREEN the new.
+Re-run after any parameter change (e.g. a newly measured glass), then RED the previous part, GREEN the new.
 """
 import json
 from pathlib import Path
@@ -15,8 +15,8 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / "geometry-tests"
 
 # ---------------------------------------------------------------- PARAMETERS (the spec)
-G = 5.7            # glass_thickness: MEASURED by Matt (WM#5997); was the 6.35 placeholder
-CLR = 0.10         # fit_clearance (total free gap) of the MOUNT: FINAL, Matt's pick (WM#6050); was 0.40
+G = 5.7            # glass_thickness: measured on the owner's door; was the 6.35 placeholder
+CLR = 0.10         # fit_clearance (total free gap) of the MOUNT: FINAL, picked from the fit coupons; was 0.40
 COUPON_CLR = 0.20  # the coupon set's MIDDLE value (gen 2 = 0.15 / 0.20 / 0.25); the locked file pins this one
 COUPON_TOL = 0.01  # fit-face probe offset: < the 0.025 mm/face step between gen-2 coupons, so neighbours FAIL
 RIB = 0.25         # grip_rib protrusion per side
@@ -111,8 +111,8 @@ def mount():
         P("CROSSBAR clear of the radiator window", 0, h + T_B + 2, (cb_top + wb) / 2, False),
         {"id": "STEP exact solid agrees with STL", "type": "brep", "rel_tol": 0.005},
     ]
-    prov = (f"DERIVED by python/derive_bose_tests.py from the WM#5978 PARAMETERS (standalone arithmetic, NOT importing the model). "
-            f"glass_thickness {G} (Matt's MEASURED pane, WM#5997) + fit_clearance {CLR} -> slot half-gap {h}; grip_rib {RIB} -> rib "
+    prov = (f"DERIVED by python/derive_bose_tests.py from the design PARAMETERS (standalone arithmetic, NOT importing the model). "
+            f"glass_thickness {G} (the owner's measured pane) + fit_clearance {CLR} -> slot half-gap {h}; grip_rib {RIB} -> rib "
             f"half-gap {rh}; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments {SEG} at "
             f"x=+/-{segx:.2f}. Speaker Flex 2nd Gen {W} x {H} x {D} + fit {FIT} -> cavity {cav_w:.1f} x {cav_d:.1f} x {cav_h:.1f}. Rear "
             f"radiator window {RW}x{RH}+{RM}, open to the top; standoff {SO} -> {spk_back - G / 2:.2f} mm of radiator air. Crossbar {CBD} (Y) x "
@@ -132,7 +132,7 @@ def coupon():
           P("leg solid above the lead-in", 0, -(h + LEG / 2 + 0.3), -15, True),
           {"id": "STEP exact solid agrees with STL", "type": "brep", "rel_tol": 0.005}]
     prov = (f"DERIVED by python/derive_bose_tests.py: the {COUPON_CLR:.2f} coupon (generation 2: 0.15 / 0.20 / 0.25) at glass_thickness "
-            f"{G} (Matt's MEASURED pane): gap {2 * h:.2f} (half {h:.3f}), rib gap {2 * rh:.2f}; fit faces +/-{COUPON_TOL}, tighter than "
+            f"{G} (the owner's measured pane): gap {2 * h:.2f} (half {h:.3f}), rib gap {2 * rh:.2f}; fit faces +/-{COUPON_TOL}, tighter than "
             f"the 0.025 mm/face step between gen-2 coupons, so the 0.15 and 0.25 coupons must FAIL this file. The label moved to "
             f"the outside leg's outer face (0.4 mm deboss, clear of every probe).")
     return {"design": "bose-glass-coupon", "provenance": prov, "checks": c}

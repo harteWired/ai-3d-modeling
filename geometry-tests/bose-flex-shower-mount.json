@@ -1,6 +1,6 @@
 {
   "design": "bose-flex-shower-mount",
-  "provenance": "DERIVED by python/derive_bose_tests.py from the WM#5978 PARAMETERS (standalone arithmetic, NOT importing the model). glass_thickness 5.7 (Matt's MEASURED pane, WM#5997) + fit_clearance 0.1 -> slot half-gap 2.9; grip_rib 0.25 -> rib half-gap 2.65; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments 25.0 at x=+/-92.40. Speaker Flex 2nd Gen 201.4 x 90.4 x 52.3 + fit 1.0 -> cavity 203.4 x 54.3 x 92.4. Rear radiator window 155.0x65.0+2.0, open to the top; standoff 15.0 -> 19.25 mm of radiator air. Crossbar 12.0 (Y) x 14.5 (Z), 6.0 chamfer. Fit faces +/-0.03 (glass), +/-0.075 (speaker). Pre-approval change history: git log.",
+  "provenance": "DERIVED by python/derive_bose_tests.py from the design PARAMETERS (standalone arithmetic, NOT importing the model). glass_thickness 5.7 (the owner's measured pane) + fit_clearance 0.1 -> slot half-gap 2.9; grip_rib 0.25 -> rib half-gap 2.65; corner reliefs = 45deg notches BELOW the ceiling (ceiling anchored -> a clean bridge); clip segments 25.0 at x=+/-92.40. Speaker Flex 2nd Gen 201.4 x 90.4 x 52.3 + fit 1.0 -> cavity 203.4 x 54.3 x 92.4. Rear radiator window 155.0x65.0+2.0, open to the top; standoff 15.0 -> 19.25 mm of radiator air. Crossbar 12.0 (Y) x 14.5 (Z), 6.0 chamfer. Fit faces +/-0.03 (glass), +/-0.075 (speaker). Pre-approval change history: git log.",
   "checks": [
     {
       "id": "watertight",

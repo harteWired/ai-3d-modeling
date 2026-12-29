@@ -1,4 +1,4 @@
-# Bose SoundLink Flex — frameless shower-glass mount (WM#5978)
+# Bose SoundLink Flex — frameless shower-glass mount
 
 One printed part. Two short glass-clip segments slide down over the exposed top edge of a frameless
 glass shower door. A backplate hangs down the inside face of the glass, and two mirrored END CRADLES
@@ -9,17 +9,17 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 
 | Item | Value | Source |
 |---|---|---|
-| Glass thickness | **5.7 mm, MEASURED by Matt** (WM#5997, consistent at several spots) — PARAMETRIC `glass_thickness` | was the 6.35 (1/4") placeholder |
-| Speaker | **SoundLink Flex (2nd Gen)** (Matt's, confirmed): **201.4 W × 90.4 H × 52.3 D mm**, ~0.6 kg | Bose's own spec, 7.93 × 3.56 × 2.06 in, converted exactly (NOT rounded down, which would eat the fit). The original 2021 Flex is ~200 × 91 × 53. All PARAMETRIC: Matt measures his unit |
+| Glass thickness | **5.7 mm, measured** on the owner's door (consistent at several spots) — PARAMETRIC `glass_thickness` | was the 6.35 (1/4") placeholder |
+| Speaker | **SoundLink Flex (2nd Gen)** (the owner's unit): **201.4 W × 90.4 H × 52.3 D mm**, ~0.6 kg | Bose's own spec, 7.93 × 3.56 × 2.06 in, converted exactly (NOT rounded down, which would eat the fit). The original 2021 Flex is ~200 × 91 × 53. All PARAMETRIC: measure your unit if it differs |
 | Printer | Bambu X1C, 0.4 nozzle | repo default |
-| Build plate | **Third-party PEX plate → Bambu "High Temp Plate"** (~55 °C for PLA) | WM#6016. Select the matching Bambu plate profile for a third-party plate (a PEX surface → High Temp Plate). Declaring Textured PEI tripped the X1C's plate-mismatch check, and its start G-code also adds `G29.1 Z-0.04`. ⚠ The X1C cannot auto-detect non-Bambu plates: dismiss or disable build-plate detection (disabling trades off Z offset on resume). Pass it explicitly: `project_3mf.py --bed-type "High Temp Plate"` (required, never defaulted) |
+| Build plate | **Third-party PEX plate → Bambu "High Temp Plate"** (~55 °C for PLA) | Select the matching Bambu plate profile for a third-party plate (a PEX surface → High Temp Plate). Declaring Textured PEI tripped the X1C's plate-mismatch check, and its start G-code also adds `G29.1 Z-0.04`. ⚠ The X1C cannot auto-detect non-Bambu plates: dismiss or disable build-plate detection (disabling trades off Z offset on resume). Pass it explicitly: `project_3mf.py --bed-type "High Temp Plate"` (required, never defaulted) |
 
 ## Parametric knobs (`GlassClipParams` in `build123d/glass_clip.py`)
 
 | Parameter | Default | Meaning |
 |---|---|---|
 | `glass_thickness` | **5.7** (measured) | the pane |
-| `fit_clearance` | **0.10** (FINAL, Matt's pick from the coupons, WM#6050) | total FREE gap over the glass (channel = glass + clearance = 5.80 on 5.7 mm glass; rib gap 5.30, i.e. 0.40 mm squeeze). Coupon history: gen 1 0.30/0.40/0.50 (0.30 tightest, still loose, rocked on the rib), gen 2 0.15/0.20/0.25 (0.15 good but a hair loose) |
+| `fit_clearance` | **0.10** (FINAL, picked from the fit coupons) | total FREE gap over the glass (channel = glass + clearance = 5.80 on 5.7 mm glass; rib gap 5.30, i.e. 0.40 mm squeeze). Coupon history: gen 1 0.30/0.40/0.50 (0.30 tightest, still loose, rocked on the rib), gen 2 0.15/0.20/0.25 (0.15 good but a hair loose) |
 | `grip_rib` | 0.25 | each rounded rib's protrusion into the gap. Rib gap = glass + clearance − 2·rib = **6.25 → 0.10 mm interference**, taken up by the legs flexing |
 | `rib_radius` | 1.2 | rounded LINE contact, never a corner on the glass |
 | `leg_thickness` | 3.2 | 8 perimeters at 0.4 |
@@ -40,7 +40,7 @@ speaker's **published dimensions**, so no third-party geometry is used (see `CRE
 | `end_rim` | 6 | rim around the end window (the utility loop passes through; drains) |
 | `speaker_top_drop` | 10 | speaker top below the glass top edge |
 | `clip_segment_width` | 25 | the two glass-clip segments (two short ones tolerate real-glass straightness). Guarded: each must sit **fully over its strap**, or its inside leg would hang over the window |
-| `rear_radiator_width` / `_height` | **155 / 65** | rear passive-radiator footprint. Its size is **not published** (by Bose or any teardown), so the default errs LARGE: most of the ~201 × 90 back face. Matt to measure the back grille |
+| `rear_radiator_width` / `_height` | **155 / 65** | rear passive-radiator footprint. Its size is **not published** (by Bose or any teardown), so the default errs LARGE: most of the ~201 × 90 back face. Measure the back grille to tighten it |
 | `rear_radiator_offset_x` / `_z` | 0 / 0 | footprint offset from the back face's centre |
 | `radiator_margin` | 2 | extra opening around the footprint (window = ±79.5 mm, the most the cradles allow) |
 | `crossbar_depth` / `_height` | **12 / 14.5** | the U's bottom beam: ties the cradles, carries the bumper. Deep in Y because its load is the bumper reaction (horizontal) |
@@ -66,7 +66,7 @@ the corner relief can't eat the leg root.
   `backplate_standoff` (15 mm) off the plate, giving **19.4 mm of air to the glass** (it was 4.4 mm). The
   speaker's back only touches the cradles at its silicone ends. Cost: the centre of mass moves ~15 mm
   further out, so the bumper load goes from ~2 N to ~3 N, still trivial.
-- **Crossbar stiffness (Matt: "reads flimsy").** It was literally true: the old bottom strip was the
+- **Crossbar stiffness (owner: "reads flimsy").** It was literally true: the old bottom strip was the
   3.2 mm plate, 13.2 mm tall, spanning ~159 mm. Its load is the bumper reaction, **horizontal**, so depth
   in Y is what matters: 3.2 → **12 mm** (it fits behind the speaker, inside the standoff, below the
   radiator). The second moment of area goes 36 → 2,088 mm⁴ (~58×), and mid-span deflection under the
@@ -99,7 +99,7 @@ the corner relief can't eat the leg root.
 
 ## Material
 
-- **First print: PLA** (Matt's call, WM#5991). The mount hooks over the top of the door, high above the
+- **First print: PLA** (the owner's call). The mount hooks over the top of the door, high above the
   spray, so it won't be soaked. A bonus: the coupons and the part are now the **same material**, so the
   coupon fit carries straight over to the real part.
 - ⚠ **Watch for creep.** PLA creeps under sustained load in warm, humid air, and the grip ribs hold a

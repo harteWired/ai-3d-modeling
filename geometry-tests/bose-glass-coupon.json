@@ -1,6 +1,6 @@
 {
   "design": "bose-glass-coupon",
-  "provenance": "DERIVED by python/derive_bose_tests.py: the 0.20 coupon (generation 2: 0.15 / 0.20 / 0.25) at glass_thickness 5.7 (Matt's MEASURED pane): gap 5.90 (half 2.950), rib gap 5.40; fit faces +/-0.01, tighter than the 0.025 mm/face step between gen-2 coupons, so the 0.15 and 0.25 coupons must FAIL this file. The label moved to the outside leg's outer face (0.4 mm deboss, clear of every probe).",
+  "provenance": "DERIVED by python/derive_bose_tests.py: the 0.20 coupon (generation 2: 0.15 / 0.20 / 0.25) at glass_thickness 5.7 (the owner's measured pane): gap 5.90 (half 2.950), rib gap 5.40; fit faces +/-0.01, tighter than the 0.025 mm/face step between gen-2 coupons, so the 0.15 and 0.25 coupons must FAIL this file. The label moved to the outside leg's outer face (0.4 mm deboss, clear of every probe).",
   "checks": [
     {
       "id": "watertight",
