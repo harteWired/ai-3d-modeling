@@ -1,4 +1,4 @@
-# Generative-mesh branch: scope (WM#5971 phase 2, 2026-12-27)
+# Generative-mesh branch: scope (phase 2, 2026-12-27)
 
 Organic and decorative prints get their **appearance** from a generated mesh. Their **mechanical
 interfaces** come from dimensioned build123d CAD. This branch is kept separate from the code-CAD

@@ -1,4 +1,4 @@
-"""Humidity-Output V2 duct mount — build123d re-model (pilot, WM#5971).
+"""Humidity-Output V2 duct mount — build123d re-model (pilot).
 
 Parity target: ../humidity-output-v2.scad + scad-lib/humidity-output-v2-params.scad.
 Frame: origin = plate bottom centre, Z up, spigot axis = Z.

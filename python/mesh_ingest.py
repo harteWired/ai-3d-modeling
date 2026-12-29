@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """mesh_ingest — turn a GENERATED mesh (Hunyuan3D / Meshy / Tripo ...) into a printable
-part by combining it with a DIMENSIONED build123d interface (WM#5971 phase 2).
+part by combining it with a DIMENSIONED build123d interface (generative-mesh branch).
 
     mesh_ingest.py <raw.glb|obj|stl> --base base.stl --cutters cutters.stl \
                    --height 45 --sink 1.5 [--up y|z] [--pitch 0.25] --out part.stl

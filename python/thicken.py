@@ -1,5 +1,5 @@
 """thicken — bring thin features of a solid up to a minimum feature size WITHOUT touching
-thick regions (WM#5971 generative-mesh branch).
+thick regions (generative-mesh branch).
 
 Method: see thin_additions() — local thickness by morphological opening, corner-crumb rejection,
 centre-seeded balls. History (measured, both superseded):

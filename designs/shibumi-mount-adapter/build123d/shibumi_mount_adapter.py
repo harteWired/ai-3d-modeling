@@ -1,4 +1,4 @@
-"""Shibumi Mount Adapter (Phase 1 capture socket) — build123d re-model (pilot, WM#5971).
+"""Shibumi Mount Adapter (Phase 1 capture socket) — build123d re-model (pilot).
 
 Parity target: ../shibumi-mount-adapter.scad (v1 nominal; label="" so no deboss).
 Frame: origin = socket FLOOR centre; +Z up; -Y = open mouth; +Y = closed arch end.
