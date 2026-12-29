@@ -12,6 +12,16 @@ An AI-native modeling pipeline built on [Claude Code](https://docs.anthropic.com
 
 ![AI 3D Modeling Pipeline. A spec feeds three modeling routes: interactive SolidCraft over MCP, automated build123d code-CAD, and a generative-mesh branch that merges a Hunyuan3D mesh onto a CAD base. All routes pass a spec-sourced locked-test gate, geometry analysis, and print review, with failures looping back to modeling. Passing parts are sliced with Bambu Studio on an Apple-silicon Mac, accepted from the printer toolpaths, test-printed, and approved by a human before printing on the X1 Carbon.](docs/images/pipeline.svg)
 
+## Latest Build: a Speaker Mount Built From a Spec Sheet
+
+<img src="docs/images/bose-flex-shower-mount/mount-on-glass.png" width="240" align="right" alt="Render of the Bose speaker mount hooked over a glass shower door, with the speaker resting in its two end cradles">
+
+A shower-glass mount for a Bose SoundLink Flex, and nobody measured the speaker. The cradle was modeled from Bose's published dimensions, printed once, and the speaker fit. The one thing measured was the glass, and two rounds of printed fit coupons dialed the clip onto it. Locked tests and toolpath checks did the rest.
+
+The full story: [the design page](docs/bose-flex-shower-mount.md) and [case study 6](docs/case-studies.md#6-no-measurements-of-the-speaker-and-it-fit).
+
+<br clear="right">
+
 ## Modeling Routes
 
 Three routes produce the geometry. All three end at the same gate.
@@ -79,6 +89,7 @@ Nothing in the pipeline depends on a desktop workstation.
 
 | Design | Preview | Arch | Description | STL |
 |--------|---------|:----:|-------------|-----|
+| [Bose Flex Shower Mount](docs/bose-flex-shower-mount.md) | ![Bose Flex Shower Mount](docs/images/bose-flex-shower-mount/mount-on-glass.png) | v4 (build123d) | Hangs a Bose SoundLink Flex on a frameless glass shower door, modeled from the published spec with no speaker measurements. | [STL](designs/bose-flex-shower-mount/build123d/output/print/bose-flex-shower-mount-PRINT-upright.stl) · [STEP](designs/bose-flex-shower-mount/build123d/output/bose-flex-shower-mount.step) |
 | [Shibumi Mount Adapter](docs/shibumi-mount-adapter.md) | ![Shibumi Mount Adapter](docs/images/shibumi-mount-adapter/socket-iso.png) | v1 (OpenSCAD) · _fit-test_ | Capture socket that slides onto a beach-chair cleat. | [A](designs/shibumi-mount-adapter/output/fit-test/socket-A-nominal-gap4.0.stl) · [B](designs/shibumi-mount-adapter/output/fit-test/socket-B-snug-gap4.2.stl) · [C](designs/shibumi-mount-adapter/output/fit-test/socket-C-sliding-gap4.35.stl) |
 | [Mailbox Stand-off Grate](docs/mailbox-standoff-grate.md) | ![Mailbox Stand-off Grate](docs/images/mailbox-standoff-grate/mailbox-standoff-grate-hero.png) | v4 (Fusion + Python) | Four-piece dovetail drainage grate that lifts mail above pooled water. | [STL](designs/mailbox-standoff-grate/output/assembly-perf.stl) · [3MFs](docs/mailbox-standoff-grate.md#downloads) |
 | [Caterpillar 18650 Holder](docs/caterpillar-18650-holder.md) | ![Caterpillar 18650 Holder](docs/images/caterpillar-18650-holder/caterpillar-18650-holder-hero.png) | v4 (Fusion) | Desk caddy for six 18650 cells in a zig-zag caterpillar form. | [STL](designs/caterpillar-18650-holder/output/caterpillar-18650-holder.stl) |

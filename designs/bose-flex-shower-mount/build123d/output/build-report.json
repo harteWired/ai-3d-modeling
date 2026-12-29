@@ -1,0 +1,31 @@
+{
+  "name": "bose-flex-shower-mount",
+  "backend": "build123d",
+  "brep": {
+    "valid": true,
+    "volume_mm3": 104353.5257,
+    "bbox": {
+      "x": 209.8,
+      "y": 84.7,
+      "z": 107.4
+    },
+    "bbox_min": [
+      -104.9,
+      -6.1,
+      -104.4
+    ],
+    "faces": 81
+  },
+  "mesh": {
+    "angular_tolerance_rad": 0.05,
+    "max_chord_sag_per_mm_radius": 0.000312,
+    "triangles": 2244,
+    "degenerate_faces_dropped": 0,
+    "watertight": true,
+    "volume_mm3": 104353.9658
+  },
+  "files": {
+    "step": "bose-flex-shower-mount.step",
+    "stl": "bose-flex-shower-mount.stl"
+  }
+}

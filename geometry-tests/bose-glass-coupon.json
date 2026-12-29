@@ -1,0 +1,206 @@
+{
+  "design": "bose-glass-coupon",
+  "provenance": "DERIVED by python/derive_bose_tests.py: the 0.20 coupon (generation 2: 0.15 / 0.20 / 0.25) at glass_thickness 5.7 (Matt's MEASURED pane): gap 5.90 (half 2.950), rib gap 5.40; fit faces +/-0.01, tighter than the 0.025 mm/face step between gen-2 coupons, so the 0.15 and 0.25 coupons must FAIL this file. The label moved to the outside leg's outer face (0.4 mm deboss, clear of every probe).",
+  "checks": [
+    {
+      "id": "watertight",
+      "type": "watertight"
+    },
+    {
+      "id": "bbox.x coupon length",
+      "type": "bbox",
+      "axis": "x",
+      "expect": 15.0,
+      "tol": 0.05
+    },
+    {
+      "id": "bbox.y outer width = 5.90 + 2x3.2",
+      "type": "bbox",
+      "axis": "y",
+      "expect": 12.3,
+      "tol": 0.02
+    },
+    {
+      "id": "bbox.z = 20 leg + 3 bridge",
+      "type": "bbox",
+      "axis": "z",
+      "expect": 23.0,
+      "tol": 0.05
+    },
+    {
+      "id": "GLASS gap outside face: air",
+      "type": "point",
+      "p": [
+        0,
+        -2.94,
+        -10
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS gap outside face: leg",
+      "type": "point",
+      "p": [
+        0,
+        -2.96,
+        -10
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS gap inside face: air",
+      "type": "point",
+      "p": [
+        0,
+        2.94,
+        -10
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS gap inside face: leg",
+      "type": "point",
+      "p": [
+        0,
+        2.96,
+        -10
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS rib outside: air",
+      "type": "point",
+      "p": [
+        0,
+        -2.69,
+        -16.0
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS rib outside: rib",
+      "type": "point",
+      "p": [
+        0,
+        -2.71,
+        -16.0
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS rib inside: air",
+      "type": "point",
+      "p": [
+        0,
+        2.69,
+        -16.0
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS rib inside: rib",
+      "type": "point",
+      "p": [
+        0,
+        2.71,
+        -16.0
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS channel ceiling: open z=-0.1",
+      "type": "point",
+      "p": [
+        0,
+        0,
+        -0.1
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS bridge solid z=+0.1",
+      "type": "point",
+      "p": [
+        0,
+        0,
+        0.1
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS inside corner NOTCH open just below the ceiling",
+      "type": "point",
+      "p": [
+        0,
+        3.1,
+        -0.15
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS ceiling ANCHORED over the inside notch (the bridge anchor)",
+      "type": "point",
+      "p": [
+        0,
+        3.1,
+        0.15
+      ],
+      "inside": true
+    },
+    {
+      "id": "GLASS outside corner NOTCH open just below the ceiling",
+      "type": "point",
+      "p": [
+        0,
+        -3.1,
+        -0.15
+      ],
+      "inside": false
+    },
+    {
+      "id": "GLASS ceiling ANCHORED over the outside notch",
+      "type": "point",
+      "p": [
+        0,
+        -3.1,
+        0.15
+      ],
+      "inside": true
+    },
+    {
+      "id": "LEAD-IN outside: air",
+      "type": "point",
+      "p": [
+        0,
+        -3.55,
+        -19.6
+      ],
+      "inside": false
+    },
+    {
+      "id": "LEAD-IN inside: air",
+      "type": "point",
+      "p": [
+        0,
+        3.55,
+        -19.6
+      ],
+      "inside": false
+    },
+    {
+      "id": "leg solid above the lead-in",
+      "type": "point",
+      "p": [
+        0,
+        -4.85,
+        -15
+      ],
+      "inside": true
+    },
+    {
+      "id": "STEP exact solid agrees with STL",
+      "type": "brep",
+      "rel_tol": 0.005
+    }
+  ]
+}
