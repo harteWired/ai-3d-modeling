@@ -107,7 +107,6 @@ Nothing in the pipeline depends on a desktop workstation.
 | [Humidity-Output V1](docs/humidity-output.md) | ![Humidity-Output V1](docs/images/humidity-output/humidity-output-iso.png) | v1 | Original duct mount, superseded by V2. | [STL](designs/humidity-output/output/humidity-output.stl) |
 | [Fan-Tub Adapter v2.0](docs/fan-tub-adapter-v2.md) | ![Fan-Tub Adapter v2.0](docs/images/fan-tub-adapter-base/fan-tub-adapter-base-iso.png) | v1 | 119 mm fan mount with a two-part snap-fit and no fasteners. | [Base](designs/fan-tub-adapter-base/output/fan-tub-adapter-base.stl) · [Clip](designs/fan-tub-adapter-clip/output/fan-tub-adapter-clip.stl) |
 | [Fan-Tub Adapter v1.0](docs/fan-tub-adapter.md) *(frozen)* | ![Fan-Tub Adapter v1.0](docs/images/fan-tub-adapter/fan-tub-adapter-iso.png) | v1 | Original bolt-on fan mount, frozen and superseded by v2.0. | [STL](designs/fan-tub-adapter/output/fan-tub-adapter.stl) |
-| [Fan-Tub Adapter v3.0](docs/fan-tub-adapter-v3-proposal.md) *(proposal, stalled)* | — | v4 | Proposed shroud-cap redesign; stalled. | — |
 
 ## How It Works
 
