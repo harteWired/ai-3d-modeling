@@ -22,13 +22,14 @@ ap.add_argument("--extra", nargs=2, action="append", default=[], metavar=("STL",
                 help="additional context mesh (e.g. a speaker proxy), drawn translucent")
 ap.add_argument("--glass-extent", type=float, nargs=2, default=(260.0, 160.0), metavar=("WIDTH", "DEPTH"))
 ap.add_argument("--hero", action="store_true", help="single studio-style isometric view, no label")
+ap.add_argument("--size", type=int, nargs=2, default=(1600, 1200), metavar=("W", "H"), help="--hero image size")
 ap.add_argument("--color", default=None, help="part colour (default: #4f7fc9, or a filament tone with --hero)")
 a = ap.parse_args()
 
 pv.OFF_SCREEN = True
 mesh = pv.read(a.stl)
 if a.hero:
-    p = pv.Plotter(off_screen=True, window_size=(1600, 1200), lighting="light kit")
+    p = pv.Plotter(off_screen=True, window_size=tuple(a.size), lighting="light kit")
     p.set_background("#c9c9c9", top="#f2f2f2")
     p.add_mesh(mesh, color=a.color or "#cdbfae", smooth_shading=False, specular=0.25, specular_power=20,
                ambient=0.32, diffuse=0.8)

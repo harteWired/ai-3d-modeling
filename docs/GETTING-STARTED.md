@@ -57,7 +57,7 @@ Both end at the same gate. A third branch, the generative-mesh route, merges a g
 **Optional:**
 
 - **SolidCraft** for the interactive mode. It is early software with unsigned installers, so verify the source before you run it.
-- **Bambu Studio** on a Mac for slicing. The pipeline slices headless there, and acceptance is read from the `.gcode.3mf`. Without it, slice by hand in any slicer and the gate and reviews still run.
+- **Bambu Studio or OrcaSlicer** on a Mac for slicing. The pipeline slices headless there, in your own environment (the settings from one of your known-good projects; see the Bose mount's `project_3mf.py` for the pattern), and acceptance is read from the `.gcode.3mf`. Without it, slice by hand in any slicer and the gate and reviews still run.
 - **Blender** for the warm studio hero renders: `bash scripts/install-blender.sh`. The pipeline works without it; you skip the gallery renders.
 - **Gemini MCP** to validate renders during iteration. The pipeline degrades gracefully without it.
 - **Autodesk Fusion 360**, a retired backend. See [Where We Came From](../README.md#where-we-came-from).
